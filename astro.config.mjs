@@ -1,10 +1,35 @@
 // @ts-check
 import tailwindcss from "@tailwindcss/vite";
-import { defineConfig } from "astro/config";
+import { defineConfig, fontProviders } from "astro/config";
 
 // https://astro.build/config
 export default defineConfig({
   vite: {
     plugins: [tailwindcss()],
   },
+  fonts: [
+    {
+      provider: fontProviders.local(),
+      name: "AfronautPro",
+      cssVariable: "--font-afronaut",
+      options: {
+        variants: [
+          {
+            src: ["./src/assets/fonts/afronaut-400.otf"],
+            weight: 400,
+            style: "normal",
+          },
+        ],
+      },
+      fallbacks: ["Arial Black", "Impact", "sans-serif"],
+    },
+    {
+      provider: fontProviders.google(),
+      name: "Figtree",
+      cssVariable: "--font-figtree",
+      weights: ["300 900"],
+      styles: ["normal", "italic"],
+      fallbacks: ["system-ui", "Arial", "sans-serif"],
+    },
+  ],
 });

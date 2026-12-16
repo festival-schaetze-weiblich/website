@@ -1,24 +1,36 @@
+---
+import { Font } from "astro:assets";
+
+import "../styles/global.css";
+---
+
 <!doctype html>
 <html lang="de" dir="ltr">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+
+    <!-- favicon -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
+
     <meta name="generator" content={Astro.generator} />
     <title>Title</title>
+
+    <Font cssVariable="--font-afronaut" preload />
+    <Font cssVariable="--font-figtree" preload />
   </head>
-  <body>
-    <slot />
+  <body class="theme-yellow">
+    <a
+      href="#main"
+      class="sr-only-focusable bg-brand-purple text-brand-yellow fixed top-4 left-4 z-50 px-4 py-2"
+    >
+      Zum Hauptinhalt springen
+    </a>
+
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
   </body>
 </html>
-
-<style>
-  html,
-  body {
-    margin: 0;
-    width: 100%;
-    height: 100%;
-  }
-</style>

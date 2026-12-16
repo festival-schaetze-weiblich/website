@@ -1,2 +1,4 @@
 minimumReleaseAgeExclude:
   - astro@7.5.2
+allowBuilds:
+  "@parcel/watcher": true
