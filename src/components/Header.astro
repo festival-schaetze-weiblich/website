@@ -1,0 +1,268 @@
+---
+const links = [
+  { href: "/programm", label: "Programm" },
+  { href: "/festival", label: "Festival" },
+  { href: "/komponistinnen", label: "Komponistinnen" },
+  { href: "/team", label: "Team" },
+  { href: "/kontakt", label: "Kontakt" },
+];
+
+const pathname = Astro.url.pathname.replace(/\/$/, "") || "/";
+const isActive = (href: string) =>
+  pathname === href || pathname.startsWith(`${href}/`);
+---
+
+<header class="text-brand-purple sticky top-0 z-40 bg-white" data-site-header>
+  <div class="page-container flex items-center justify-between">
+    <a
+      href="/"
+      class:list={[
+        "text-lg sm:text-xl lg:text-2xl",
+        "font-display leading-tight text-balance",
+        "inline-block py-1 no-underline hover:opacity-75",
+      ]}
+    >
+      Festival der Komponistinnen
+    </a>
+
+    <!-- Desktop navigation -->
+    <nav aria-label="Hauptnavigation" class="hidden lg:block">
+      <ul class="flex items-center gap-x-10">
+        {links.map(({ href, label }) => (
+          <li>
+            <a
+              href={href}
+              class="nav-link relative inline-block py-2 text-lg hover:opacity-75"
+              aria-current={isActive(href) ? "page" : undefined}
+            >
+              {label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <!-- Mobile menu button -->
+    <button
+      type="button"
+      class="-mr-2 grid size-11 place-items-center outline-offset-0 lg:hidden"
+      aria-label="Menü"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+      data-menu-button
+    >
+      <span class="burger" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+      </span>
+    </button>
+  </div>
+
+  <!-- Mobile menu panel -->
+  <div>
+    <div
+      id="mobile-menu"
+      class="menu absolute top-full right-0 left-0 grid lg:hidden"
+    >
+      <div class="menu__clip min-h-0 overflow-hidden bg-white">
+        <nav aria-label="Hauptnavigation">
+          <ul class="menu__list">
+            {links.map(({ href, label }, i) => (
+              <li style={`--i: ${i}`}>
+                <a
+                  href={href}
+                  class="nav-link relative block p-4 pl-12 text-xl"
+                  aria-current={isActive(href) ? "page" : undefined}
+                >
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style lang="scss">
+  .nav-link {
+    &::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      width: 0.6em;
+      height: 0.75em;
+      background: currentColor;
+      clip-path: polygon(0 0, 100% 50%, 0 100%); // triangle
+      transform: translateY(-50%) scale(0);
+      transform-origin: left center;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    &[aria-current="page"]::before {
+      transform: translateY(-50%) scale(0.65, 1);
+    }
+
+    /* desktop shift */
+    &::before {
+      left: -0.9rem;
+    }
+
+    /* mobile shift */
+    .menu & {
+      &::before {
+        left: 1.5rem;
+      }
+    }
+  }
+</style>
+
+<style lang="scss">
+  .burger {
+    $burger-transition: 0.45s cubic-bezier(0.65, 0, 0.35, 1);
+
+    position: relative;
+    display: block;
+    width: 1.75rem;
+    height: 23px;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.15s ease-out;
+
+    span {
+      position: absolute;
+      right: 0;
+      height: 2px;
+      background: currentColor;
+      transform-origin: center;
+      transition:
+        transform $burger-transition,
+        width $burger-transition,
+        opacity 0.2s ease;
+
+      @for $i from 1 through 4 {
+        &:nth-child(#{$i}) {
+          top: ($i - 1) * 7px;
+          width: if(sass($i % 2 == 1): 100%; else: 60%);
+        }
+      }
+    }
+
+    [data-open] & {
+      > span {
+        &:nth-child(1) {
+          width: 100%;
+          transform: translateY(10.5px) rotate(45deg);
+        }
+        &:nth-child(4) {
+          width: 100%;
+          transform: translateY(-10.5px) rotate(-45deg);
+        }
+        &:nth-child(2),
+        &:nth-child(3) {
+          opacity: 0;
+          transform: scaleX(0);
+          transform-origin: right center;
+        }
+      }
+    }
+  }
+</style>
+
+<style lang="scss">
+  .menu {
+    $menu-easing: cubic-bezier(0.22, 1, 0.36, 1);
+
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.5s $menu-easing;
+
+    [data-open] & {
+      grid-template-rows: 1fr;
+    }
+
+    &__clip {
+      /** Closed menu is removed from tab order and screen readers
+          once the closing animation has finished. */
+      visibility: hidden;
+      transition: visibility 0s linear 0.5s;
+
+      [data-open] & {
+        visibility: visible;
+        transition-delay: 0s;
+      }
+    }
+
+    &__list {
+      /* Links stagger in; closing has no delay */
+      li {
+        opacity: 0;
+        transform: translateY(-0.5rem);
+        transition:
+          opacity 0.25s ease,
+          transform 0.25s ease;
+
+        & + li {
+          border-top: 1px solid var(--color-brand-purple-soft);
+        }
+
+        [data-open] & {
+          opacity: 1;
+          transform: none;
+          transition-duration: 0.4s;
+          transition-delay: calc(var(--i) * 45ms + 120ms);
+        }
+      }
+    }
+  }
+
+  .nav-link {
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 0.1s;
+
+    /* Ring in overflow:hidden box must sit inside it */
+    &:focus-visible {
+      outline-offset: -8px;
+    }
+  }
+</style>
+
+<script>
+  const header = document.querySelector<HTMLElement>("[data-site-header]");
+  const button = header?.querySelector<HTMLButtonElement>("[data-menu-button]");
+
+  if (header && button) {
+    const isOpen = () => button.getAttribute("aria-expanded") === "true";
+
+    const setOpen = (open: boolean) => {
+      header.toggleAttribute("data-open", open);
+      button.setAttribute("aria-expanded", String(open));
+    };
+
+    button.addEventListener("click", () => setOpen(!isOpen()));
+
+    // Close on escape
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && isOpen()) {
+        setOpen(false);
+        button.focus();
+      }
+    });
+
+    // Close on click outside
+    document.addEventListener("click", (e) => {
+      if (isOpen() && !header.contains(e.target as Node)) setOpen(false);
+    });
+
+    // Close on navigation
+    header
+      .querySelectorAll("#mobile-menu a")
+      .forEach((a) => a.addEventListener("click", () => setOpen(false)));
+
+    // Close on window resize
+    window.matchMedia("(min-width: 64rem)").addEventListener("change", (e) => {
+      if (e.matches) setOpen(false);
+    });
+  }
+</script>
