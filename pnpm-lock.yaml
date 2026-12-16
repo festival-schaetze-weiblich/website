@@ -34,8 +34,8 @@ importers:
         specifier: 1.1.2
         version: 1.1.2(prettier@3.10.3)
       prettier-plugin-tailwindcss:
-        specifier: 0.8.1
-        version: 0.8.1(@ianvs/prettier-plugin-sort-imports@4.7.1(prettier@3.10.3))(prettier-plugin-astro@1.1.2(prettier@3.10.3))(prettier@3.10.3)
+        specifier: file:../../prettier-plugin-tailwindcss
+        version: file:../../prettier-plugin-tailwindcss(@ianvs/prettier-plugin-sort-imports@4.7.1(prettier@3.10.3))(prettier-plugin-astro@1.1.2(prettier@3.10.3))(prettier@3.10.3)
       typescript-eslint:
         specifier: 8.76.0
         version: 8.76.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
@@ -1720,8 +1720,8 @@ packages:
     peerDependencies:
       prettier: ^3.5.3
 
-  prettier-plugin-tailwindcss@0.8.1:
-    resolution: {integrity: sha512-iaFMYqDsE4ffdDkn5qup0j5f2aCEBFZrdrZnvu9QKTlWx/iGPeQ4HHu7b7fCPMxeo9nwQBiOAh2nSypdFYWJkw==}
+  prettier-plugin-tailwindcss@file:../../prettier-plugin-tailwindcss:
+    resolution: {directory: ../../prettier-plugin-tailwindcss, type: directory}
     engines: {node: '>=20.19'}
     peerDependencies:
       '@ianvs/prettier-plugin-sort-imports': '*'
@@ -3732,7 +3732,7 @@ snapshots:
       prettier: 3.10.3
       sass-formatter: 0.8.0
 
-  prettier-plugin-tailwindcss@0.8.1(@ianvs/prettier-plugin-sort-imports@4.7.1(prettier@3.10.3))(prettier-plugin-astro@1.1.2(prettier@3.10.3))(prettier@3.10.3):
+  prettier-plugin-tailwindcss@file:../../prettier-plugin-tailwindcss(@ianvs/prettier-plugin-sort-imports@4.7.1(prettier@3.10.3))(prettier-plugin-astro@1.1.2(prettier@3.10.3))(prettier@3.10.3):
     dependencies:
       prettier: 3.10.3
     optionalDependencies:

@@ -25,7 +25,7 @@
     "eslint-plugin-astro": "3.2.3",
     "prettier": "3.10.3",
     "prettier-plugin-astro": "1.1.2",
-    "prettier-plugin-tailwindcss": "0.8.1",
+    "prettier-plugin-tailwindcss": "file:../../prettier-plugin-tailwindcss",
     "typescript-eslint": "8.76.0"
   }
 }
