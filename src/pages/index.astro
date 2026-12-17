@@ -1,5 +1,84 @@
 ---
+import { getEntry, render } from "astro:content";
+
+import img from "@/assets/images/fernanda_von_sachsen-christina_koerte.jpg";
+import TriangulatedImage from "@/components/TriangulatedImage.astro";
 import Layout from "@/layouts/Layout.astro";
+
+const entry = await getEntry("pages", "home-intro");
+if (!entry) {
+  throw new Error("Homepage introduction not found");
+}
+
+const { Content } = await render(entry);
+
+const links = [
+  {
+    href: "/programm",
+    label: "Programm",
+    class: "bg-brand-yellow text-brand-purple",
+  },
+  {
+    href: "/komponistinnen",
+    label: "Komponistinnen",
+    class: "bg-brand-purple text-brand-yellow",
+  },
+];
 ---
 
-<Layout>Start</Layout>
+<Layout>
+  <TriangulatedImage
+    image={img}
+    alt="Fernanda von Sachsen © Christina Koerte"
+    title="Fernanda von Sachsen © Christina Koerte"
+    pos="0% 30%"
+    posSm="0% 15%"
+    size={150}
+    sizeSm={180}
+    density={0.6}
+    seed={6}
+  />
+
+  <section class="section-container">
+    <h1
+      class:list={[
+        "font-display text-4xl lg:text-6xl",
+        "space-y-4 p-4 text-center lg:space-y-6 lg:p-6",
+      ]}
+    >
+      <span class="block">
+        03.—20.
+        <br />
+        März 27
+      </span>
+      <span class="text-brand-pink block">
+        Schätze:
+        <br />
+        weiblich
+      </span>
+    </h1>
+
+    <div class="py-3 text-lg lg:py-5">
+      <Content />
+    </div>
+  </section>
+
+  {links.map((link) => (
+    <div class={link.class}>
+      <a
+        href={link.href}
+        class:list={[
+          "font-display text-2xl lg:text-4xl",
+          "group section-container flex w-full items-center justify-between",
+        ]}
+      >
+        {link.label}
+        <span class="text-[1.4em] transition-transform group-hover:translate-x-2">
+          ›
+        </span>
+      </a>
+    </div>
+  ))}
+
+  <div class="h-175"></div>
+</Layout>

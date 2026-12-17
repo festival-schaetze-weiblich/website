@@ -1,0 +1,191 @@
+---
+import type { ImageMetadata } from "astro";
+import { getImage } from "astro:assets";
+
+interface Props {
+  image: ImageMetadata;
+  alt: string;
+  /** object-position as "x% y%". Put the face here, e.g. "50% 15%" */
+  pos?: string;
+  /** optional different position on phones */
+  posSm?: string;
+  /** triangle side length (viewBox units, ~px on a 1600px-wide screen) */
+  size?: number;
+  /** triangle side length on phones */
+  sizeSm?: number;
+  /** share of triangles that are filled (0 to 1), or [left, right] to fade across the width */
+  density?: number | [number, number];
+  /** change to get a different arrangement */
+  seed?: number;
+  /** relative frequency of the colours among filled triangles */
+  weights?: { purple: number; pink: number; yellow: number };
+  class?: string;
+  title?: string;
+}
+
+const {
+  image,
+  alt,
+  pos = "50% 50%",
+  posSm,
+  size = 200,
+  sizeSm = 240,
+  density = [0.9, 0.35],
+  seed = 7,
+  weights = { purple: 0.45, pink: 0.3, yellow: 0.25 },
+  class: className = "",
+  title = "",
+} = Astro.props;
+
+/* ------------------------------------------------------------------
+   Triangular grid, generated once at build time.
+   Rows are h = side * sqrt(3)/2 tall. In each row, triangles alternate
+   pointing up and down, and the pattern shifts by one half step per row.
+   Every cell is either filled with a brand colour or left empty, so the
+   photo shows through.
+   ------------------------------------------------------------------ */
+const PALETTE = [
+  { key: "purple", color: "var(--color-brand-purple)" },
+  { key: "pink", color: "var(--color-brand-pink)" },
+  { key: "yellow", color: "var(--color-brand-yellow)" },
+] as const;
+
+// Small seeded random generator: same seed gives the same grid every build
+const mulberry32 = (a: number) => () => {
+  a = (a + 0x6d2b79f5) | 0;
+  let t = Math.imul(a ^ (a >>> 15), 1 | a);
+  t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+};
+
+const n = (v: number) => +v.toFixed(2);
+const [dLeft, dRight] = Array.isArray(density) ? density : [density, density];
+const total = weights.purple + weights.pink + weights.yellow;
+
+function pickColor(r: number) {
+  const x = r * total;
+  if (x < weights.purple) return 0;
+  if (x < weights.purple + weights.pink) return 1;
+  return 2;
+}
+
+function buildGrid(
+  width: number,
+  minHeight: number,
+  side: number,
+  seedValue: number,
+) {
+  const rand = mulberry32(seedValue);
+  const half = side / 2;
+  const h = (side * Math.sqrt(3)) / 2;
+  const rows = Math.ceil(minHeight / h);
+  const height = rows * h;
+  const cols = Math.ceil(width / half);
+  const d: string[] = ["", "", ""]; // one path per colour
+
+  for (let r = 0; r < rows; r++) {
+    const y0 = r * h;
+    const y1 = y0 + h;
+    for (let k = -1; k <= cols + 1; k++) {
+      const x = k * half;
+      // Always draw both random numbers, so a changed density keeps the colours stable
+      const roll = rand();
+      const colour = pickColor(rand());
+      const t = Math.min(1, Math.max(0, x / width));
+      if (roll > dLeft + (dRight - dLeft) * t) continue; // empty: photo visible
+
+      const up = (k + r) % 2 === 0;
+      d[colour] += up
+        ? `M${n(x)} ${n(y0)}L${n(x + half)} ${n(y1)}L${n(x - half)} ${n(y1)}Z`
+        : `M${n(x - half)} ${n(y0)}L${n(x + half)} ${n(y0)}L${n(x)} ${n(y1)}Z`;
+    }
+  }
+  return { width, height: n(height), d };
+}
+
+const layouts = [
+  { name: "wide", ...buildGrid(1600, 900, size, seed) },
+  { name: "tall", ...buildGrid(900, 1600, sizeSm, seed) },
+];
+
+/* ------------------------------------------------------------------
+   Photo: optimised once at build time, with a srcset
+   ------------------------------------------------------------------ */
+const img = await getImage({
+  src: image,
+  widths: [640, 1024, 1536, 2048, 2560],
+  format: "webp",
+});
+
+const rootStyle = `--pos:${pos};${posSm ? `--pos-sm:${posSm}` : ""}`;
+---
+
+<section
+  class:list={[
+    "bg-brand-pink relative isolate h-[50svh] w-full overflow-hidden lg:h-[40svh]",
+    className,
+  ]}
+  style={rootStyle}
+>
+  <img
+    class="ti__img absolute inset-0 h-full w-full object-cover grayscale"
+    src={img.src}
+    title={title}
+    srcset={img.srcSet.attribute}
+    sizes="100vw"
+    alt={alt}
+    fetchpriority="high"
+    decoding="async"
+  />
+
+  {layouts.map((l) => (
+    <svg
+      class={`ti__grid ti__grid--${l.name} pointer-events-none absolute inset-0 block h-full w-full`}
+      viewBox={`0 0 ${l.width} ${l.height}`}
+      preserveAspectRatio="xMidYMid slice"
+      aria-hidden="true"
+      focusable="false"
+    >
+      {PALETTE.map((p, i) =>
+        l.d[i] ? (
+          <path
+            d={l.d[i]}
+            fill={p.color}
+            stroke={p.color}
+            stroke-width="1"
+            stroke-linejoin="round"
+            vector-effect="non-scaling-stroke"
+          />
+        ) : null,
+      )}
+    </svg>
+  ))}
+</section>
+
+<style lang="scss">
+  .ti {
+    &__img {
+      object-position: var(--pos, 50% 50%);
+    }
+
+    &__grid--tall {
+      display: none;
+    }
+
+    @media (max-width: 47.99rem) {
+      &__img {
+        object-position: var(--pos-sm, var(--pos, 50% 50%));
+      }
+
+      &__grid {
+        &--wide {
+          display: none;
+        }
+
+        &--tall {
+          display: block;
+        }
+      }
+    }
+  }
+</style>
