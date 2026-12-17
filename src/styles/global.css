@@ -7,6 +7,7 @@
   --color-brand-yellow-soft: oklch(97.5% 0.06 109);
   --color-brand-purple: oklch(48.312% 0.22489 287.001);
   --color-brand-purple-soft: oklch(94% 0.03 287);
+  --color-brand-green: oklch(70.978% 0.11736 161.485);
 
   --radius-*: initial;
 }
