@@ -1,8 +1,20 @@
 ---
-const links = [
+type NavLink = { href: string; label: string; children?: NavLink[] };
+
+const links: NavLink[] = [
+  {
+    href: "/das-festival",
+    label: "Das Festival",
+    children: [
+      { href: "/das-festival/komponistinnen", label: "Komponistinnen" },
+      { href: "/das-festival/mitwirkende", label: "Mitwirkende" },
+      { href: "/das-festival/mitmachen", label: "Mitmachen" },
+      { href: "/das-festival/unterstuetzen", label: "Unterstützen" },
+    ],
+  },
   { href: "/programm", label: "Programm" },
-  { href: "/festival", label: "Festival" },
-  { href: "/komponistinnen", label: "Komponistinnen" },
+  { href: "/konferenz", label: "Konferenz" },
+  { href: "/partner", label: "Partner:innen" },
   { href: "/team", label: "Team" },
   { href: "/kontakt", label: "Kontakt" },
 ];
@@ -26,10 +38,10 @@ const isActive = (href: string) =>
     </a>
 
     <!-- Desktop navigation -->
-    <nav aria-label="Hauptnavigation" class="hidden lg:block">
-      <ul class="flex items-center gap-x-10">
-        {links.map(({ href, label }) => (
-          <li>
+    <nav aria-label="Hauptnavigation" class="hidden self-stretch lg:flex">
+      <ul class="flex items-stretch gap-x-10">
+        {links.map(({ href, label, children }) => (
+          <li class:list={["flex items-center", children && "has-submenu"]}>
             <a
               href={href}
               class="nav-link inline-block py-2 text-lg hover:opacity-75"
@@ -37,6 +49,30 @@ const isActive = (href: string) =>
             >
               {label}
             </a>
+
+            {children && (
+              <div class="submenu absolute top-full right-0 left-0 grid">
+                <div class="submenu__clip min-h-0 overflow-hidden bg-white">
+                  <div class="border-brand-purple-soft border-t">
+                    <ul class="header-container flex gap-x-10 py-6">
+                      {children.map((child, i) => (
+                        <li style={`--i: ${i}`}>
+                          <a
+                            href={child.href}
+                            class="nav-link inline-block py-1 text-lg hover:opacity-75"
+                            aria-current={
+                              isActive(child.href) ? "page" : undefined
+                            }
+                          >
+                            {child.label}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            )}
           </li>
         ))}
       </ul>
@@ -69,15 +105,61 @@ const isActive = (href: string) =>
       <div class="menu__clip min-h-0 overflow-hidden bg-white">
         <nav aria-label="Hauptnavigation">
           <ul class="menu__list">
-            {links.map(({ href, label }, i) => (
-              <li style={`--i: ${i}`}>
-                <a
-                  href={href}
-                  class="nav-link block p-4 pl-12 text-xl"
-                  aria-current={isActive(href) ? "page" : undefined}
-                >
-                  {label}
-                </a>
+            {links.map(({ href, label, children }, i) => (
+              <li style={`--i: ${i}`} data-mobile-item>
+                <div class="flex items-stretch">
+                  <a
+                    href={href}
+                    class="nav-link block flex-1 p-4 pl-12 text-xl"
+                    aria-current={isActive(href) ? "page" : undefined}
+                  >
+                    {label}
+                  </a>
+
+                  {children && (
+                    <button
+                      type="button"
+                      class="mr-0.5 grid w-14 place-items-center -outline-offset-4"
+                      aria-label={`${label}: Untermenü`}
+                      aria-expanded="false"
+                      aria-controls={`mobile-sub-${i}`}
+                      data-submenu-toggle
+                    >
+                      <svg
+                        class="chevron size-11"
+                        viewBox="0 0 20 20"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1"
+                        aria-hidden="true"
+                      >
+                        <path d="M5 8l5 5 5-5" />
+                      </svg>
+                    </button>
+                  )}
+                </div>
+
+                {children && (
+                  <div id={`mobile-sub-${i}`} class="mobile-sub grid">
+                    <div class="mobile-sub__clip min-h-0 overflow-hidden">
+                      <ul>
+                        {children.map((child) => (
+                          <li>
+                            <a
+                              href={child.href}
+                              class="nav-link block py-3 pr-4 pl-20 text-lg"
+                              aria-current={
+                                isActive(child.href) ? "page" : undefined
+                              }
+                            >
+                              {child.label}
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                )}
               </li>
             ))}
           </ul>
@@ -198,7 +280,7 @@ const isActive = (href: string) =>
 
     &__list {
       /* Links stagger in; closing has no delay */
-      li {
+      > li {
         opacity: 0;
         transform: translateY(-0.5rem);
         transition:
@@ -230,6 +312,80 @@ const isActive = (href: string) =>
   }
 </style>
 
+<style lang="scss">
+  .submenu {
+    $easing: cubic-bezier(0.22, 1, 0.36, 1);
+    $close-delay: 150ms; /* prevents the hover flicker */
+
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.5s $easing $close-delay;
+
+    &__clip {
+      visibility: hidden;
+      transition: visibility 0s linear calc(0.5s + $close-delay);
+
+      li {
+        opacity: 0;
+        transform: translateY(-0.5rem);
+        transition:
+          opacity 0.25s ease $close-delay,
+          transform 0.25s ease $close-delay;
+      }
+    }
+  }
+
+  .has-submenu:hover .submenu,
+  .has-submenu:has(:focus-visible) .submenu {
+    grid-template-rows: 1fr;
+    transition-delay: 0s;
+  }
+
+  .has-submenu:hover .submenu__clip,
+  .has-submenu:has(:focus-visible) .submenu__clip {
+    visibility: visible;
+    transition-delay: 0s;
+
+    li {
+      opacity: 1;
+      transform: none;
+      transition-duration: 0.4s;
+      transition-delay: calc(var(--i) * 45ms + 120ms);
+    }
+  }
+</style>
+
+<style lang="scss">
+  .mobile-sub {
+    $easing: cubic-bezier(0.22, 1, 0.36, 1);
+
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.4s $easing;
+
+    &__clip {
+      visibility: hidden;
+      transition: visibility 0s linear 0.4s;
+    }
+  }
+
+  [data-expanded] > .mobile-sub {
+    grid-template-rows: 1fr;
+
+    .mobile-sub__clip {
+      /* inherit, not visible: stays hidden if the whole menu is closed */
+      visibility: inherit;
+      transition-delay: 0s;
+    }
+  }
+
+  .chevron {
+    transition: transform 0.3s ease;
+  }
+
+  [aria-expanded="true"] > .chevron {
+    transform: rotate(180deg);
+  }
+</style>
+
 <script>
   const header = document.querySelector<HTMLElement>("[data-site-header]");
   const button = header?.querySelector<HTMLButtonElement>("[data-menu-button]");
@@ -240,6 +396,16 @@ const isActive = (href: string) =>
     const setOpen = (open: boolean) => {
       header.toggleAttribute("data-open", open);
       button.setAttribute("aria-expanded", String(open));
+
+      if (!open) {
+        header.querySelectorAll("[data-expanded]").forEach((el) => {
+          el.removeAttribute("data-expanded");
+          el.querySelector("[data-submenu-toggle]")?.setAttribute(
+            "aria-expanded",
+            "false",
+          );
+        });
+      }
     };
 
     button.addEventListener("click", () => setOpen(!isOpen()));
@@ -249,6 +415,15 @@ const isActive = (href: string) =>
       if (e.key === "Escape" && isOpen()) {
         setOpen(false);
         button.focus();
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        (document.activeElement as HTMLElement | null)
+          ?.closest(".has-submenu")
+          ?.querySelector<HTMLElement>(".nav-link")
+          ?.focus();
       }
     });
 
@@ -266,5 +441,17 @@ const isActive = (href: string) =>
     window.matchMedia("(min-width: 64rem)").addEventListener("change", (e) => {
       if (e.matches) setOpen(false);
     });
+
+    header
+      .querySelectorAll<HTMLButtonElement>("[data-submenu-toggle]")
+      .forEach((toggle) => {
+        toggle.addEventListener("click", () => {
+          const expanded = toggle.getAttribute("aria-expanded") === "true";
+          toggle.setAttribute("aria-expanded", String(!expanded));
+          toggle
+            .closest("[data-mobile-item]")
+            ?.toggleAttribute("data-expanded", !expanded);
+        });
+      });
   }
 </script>
