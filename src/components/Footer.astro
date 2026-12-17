@@ -1,0 +1,54 @@
+---
+import { Icon } from "astro-icon/components";
+import { Picture } from "astro:assets";
+
+import BRKlassik from "@/assets/images/sponsors/brklassik.svg";
+import chbeck from "@/assets/images/sponsors/chbeck.png";
+import kulturreferat from "@/assets/images/sponsors/kulturreferat.png";
+import scope from "@/assets/images/sponsors/scope.png";
+---
+
+<footer class="section-container py-6 lg:py-10">
+  <div class="flex flex-col items-center justify-between sm:flex-row">
+    <div
+      class:list={[
+        "flex gap-x-10",
+        "[&>a]:nav-link [&>a]:block [&>a]:py-2 [&>a]:hover:opacity-75",
+      ]}
+    >
+      <a href="instagram.com">
+        <Icon name="simple-icons:instagram" size={32} />
+      </a>
+    </div>
+
+    <div
+      class:list={[
+        "flex gap-x-6 text-right text-lg lg:gap-x-10",
+        "[&>a]:nav-link [&>a]:block [&>a]:py-2 [&>a]:hover:opacity-75",
+      ]}
+    >
+      <a href="/datenschutz">Datenschutz</a>
+      <a href="/impressum">Impressum</a>
+      <a href="/presse">Presse</a>
+    </div>
+  </div>
+
+  <div class="mt-6 grid grid-cols-1 items-center gap-12 sm:grid-cols-2 lg:mt-10 lg:grid-cols-4">
+    <Picture
+      src={kulturreferat}
+      alt="Geförgert von der Landeshauptstadt München Kulturreferat"
+      title="Geförgert von der Landeshauptstadt München Kulturreferat"
+    />
+    <Picture
+      src={chbeck}
+      alt="C.H.Beck Kulturstiftung"
+      title="C.H.Beck Kulturstiftung"
+    />
+    <BRKlassik />
+    <Picture
+      src={scope}
+      alt="scope – Spielraum für aktuelle Musik"
+      title="scope – Spielraum für aktuelle Musik"
+    />
+  </div>
+</footer>

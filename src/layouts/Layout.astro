@@ -4,6 +4,8 @@ import { Font } from "astro:assets";
 import Header from "@/components/Header.astro";
 
 import "../styles/global.css";
+
+import Footer from "@/components/Footer.astro";
 ---
 
 <!doctype html>
@@ -35,5 +37,6 @@ import "../styles/global.css";
     <main id="main" tabindex="-1">
       <slot />
     </main>
+    <Footer />
   </body>
 </html>

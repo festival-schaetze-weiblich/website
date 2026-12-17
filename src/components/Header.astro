@@ -32,7 +32,7 @@ const isActive = (href: string) =>
           <li>
             <a
               href={href}
-              class="nav-link relative inline-block py-2 text-lg hover:opacity-75"
+              class="nav-link inline-block py-2 text-lg hover:opacity-75"
               aria-current={isActive(href) ? "page" : undefined}
             >
               {label}
@@ -73,7 +73,7 @@ const isActive = (href: string) =>
               <li style={`--i: ${i}`}>
                 <a
                   href={href}
-                  class="nav-link relative block p-4 pl-12 text-xl"
+                  class="nav-link block p-4 pl-12 text-xl"
                   aria-current={isActive(href) ? "page" : undefined}
                 >
                   {label}
@@ -87,8 +87,10 @@ const isActive = (href: string) =>
   </div>
 </header>
 
-<style lang="scss">
+<style lang="scss" is:global>
   .nav-link {
+    position: relative;
+
     &::before {
       content: "";
       position: absolute;

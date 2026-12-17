@@ -12,8 +12,10 @@
     "format": "prettier . --write"
   },
   "dependencies": {
+    "@iconify-json/simple-icons": "^1.2.107",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.5.2",
+    "astro-icon": "^1.2.0",
     "sass": "^1.109.0",
     "tailwindcss": "^4.3.5"
   },
