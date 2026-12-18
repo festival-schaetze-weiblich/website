@@ -183,7 +183,7 @@ const isActive = (href: string) =>
       clip-path: polygon(0 0, 100% 50%, 0 100%); // triangle
       transform: translateY(-50%) scale(0);
       transform-origin: left center;
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.25s var(--easing-out);
     }
 
     &[aria-current="page"]::before {
@@ -206,8 +206,6 @@ const isActive = (href: string) =>
 
 <style lang="scss">
   .burger {
-    $burger-transition: 0.45s cubic-bezier(0.65, 0, 0.35, 1);
-
     position: relative;
     display: block;
     width: 1.75rem;
@@ -222,8 +220,8 @@ const isActive = (href: string) =>
       background: currentColor;
       transform-origin: center;
       transition:
-        transform $burger-transition,
-        width $burger-transition,
+        transform 0.45s var(--easing-in-out),
+        width 0.45s var(--easing-in-out),
         opacity 0.2s ease;
 
       @for $i from 1 through 4 {
@@ -257,10 +255,8 @@ const isActive = (href: string) =>
 
 <style lang="scss">
   .menu {
-    $menu-easing: cubic-bezier(0.22, 1, 0.36, 1);
-
     grid-template-rows: 0fr;
-    transition: grid-template-rows 0.5s $menu-easing;
+    transition: grid-template-rows 0.5s var(--easing-out);
 
     [data-open] & {
       grid-template-rows: 1fr;
@@ -304,21 +300,15 @@ const isActive = (href: string) =>
   .nav-link {
     -webkit-tap-highlight-color: transparent;
     transition: background-color 0.1s;
-
-    /* Ring in overflow:hidden box must sit inside it */
-    &:focus-visible {
-      outline-offset: -8px;
-    }
   }
 </style>
 
 <style lang="scss">
   .submenu {
-    $easing: cubic-bezier(0.22, 1, 0.36, 1);
     $close-delay: 150ms; /* prevents the hover flicker */
 
     grid-template-rows: 0fr;
-    transition: grid-template-rows 0.5s $easing $close-delay;
+    transition: grid-template-rows 0.5s var(--easing-out) $close-delay;
 
     &__clip {
       visibility: hidden;
@@ -356,10 +346,8 @@ const isActive = (href: string) =>
 
 <style lang="scss">
   .mobile-sub {
-    $easing: cubic-bezier(0.22, 1, 0.36, 1);
-
     grid-template-rows: 0fr;
-    transition: grid-template-rows 0.4s $easing;
+    transition: grid-template-rows 0.4s var(--easing-out);
 
     &__clip {
       visibility: hidden;

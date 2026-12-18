@@ -9,6 +9,9 @@
   --color-brand-purple-soft: oklch(94% 0.03 287);
   --color-brand-green: oklch(70.978% 0.11736 161.485);
 
+  --easing-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --easing-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
   --radius-*: initial;
 }
 
