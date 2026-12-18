@@ -1,0 +1,177 @@
+---
+import { Picture } from "astro:assets";
+import type { CollectionEntry } from "astro:content";
+import slugify from "slugify";
+
+import LQIPImageWrapper from "./LQIPImageWrapper.astro";
+
+interface Props {
+  event: CollectionEntry<"events">;
+}
+
+const { event } = Astro.props;
+
+const slug = slugify(event.data.title, {
+  lower: true,
+  strict: true,
+  locale: "de",
+});
+
+const dateFormatter = new Intl.DateTimeFormat("de-DE", {
+  day: "2-digit",
+  month: "2-digit",
+  timeZone: "Europe/Berlin",
+});
+
+const weekdayFormatter = new Intl.DateTimeFormat("de-DE", {
+  weekday: "short",
+  timeZone: "Europe/Berlin",
+});
+
+const timeFormatter = new Intl.DateTimeFormat("de-DE", {
+  hour: "2-digit",
+  minute: "2-digit",
+  hourCycle: "h23",
+  timeZone: "Europe/Berlin",
+});
+
+const occurrences = event.data.occurrences.map(({ start, end }) => {
+  const startDate = new Date(start);
+  const endDate = end ? new Date(end) : null;
+
+  return {
+    start,
+    date: dateFormatter.format(startDate),
+    weekday: weekdayFormatter.format(startDate).replace(".", ""),
+    startTime: timeFormatter.format(startDate),
+    endTime: endDate ? timeFormatter.format(endDate) : null,
+  };
+});
+
+const groupedOccurrences = Object.values(
+  occurrences.reduce(
+    (groups, occurrence) => {
+      const key = `${occurrence.startTime}-${occurrence.endTime ?? ""}`;
+
+      if (!groups[key]) {
+        groups[key] = {
+          startTime: occurrence.startTime,
+          endTime: occurrence.endTime,
+          dates: [],
+        };
+      }
+
+      if (!groups[key].dates.some((date) => date.date === occurrence.date)) {
+        groups[key].dates.push({
+          date: occurrence.date,
+          start: occurrence.start,
+        });
+      }
+
+      return groups;
+    },
+    {} as Record<
+      string,
+      {
+        startTime: string;
+        endTime: string | null;
+        dates: { date: string; start: string }[];
+      }
+    >,
+  ),
+);
+---
+
+<article class="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-12">
+  <LQIPImageWrapper image={event.data.image?.path} class="aspect-3/2">
+    {event.data.image && (
+      <Picture
+        src={event.data.image.path}
+        alt={event.data.image.alt}
+        title={event.data.image.alt}
+        formats={["avif", "webp"]}
+        widths={[320, 480, 640, 800, 1024, 1200]}
+        sizes="(max-width: 1023px) 100vw, (max-width: 1279px) 33vw, 389px"
+        class="h-full w-full object-cover"
+      />
+    )}
+  </LQIPImageWrapper>
+
+  <div
+    class:list={[
+      "grid grid-cols-[minmax(0,1fr)_auto] gap-6 lg:grid-cols-[10rem_minmax(0,1fr)] lg:gap-10",
+      "min-w-0 border-b-2 pb-2",
+    ]}
+  >
+    <div
+      class:list={[
+        "flex min-w-0 shrink-0 flex-col",
+        "[&>div+time]:mt-2 [&>time+div]:mt-1",
+      ]}
+    >
+      {groupedOccurrences.map((group) => (
+        <>
+          {group.dates.map(({ date, start }) => (
+            <time datetime={start} class="font-display text-3xl">
+              {date}
+            </time>
+          ))}
+
+          <div class="font-medium">
+            {group.startTime}
+            {group.endTime && ` - ${group.endTime}`} Uhr
+          </div>
+        </>
+      ))}
+
+      <!-- Event place on mobile -->
+      <div class="mt-2 font-medium lg:hidden">
+        <span class="font-semibold">Wo:</span> {event.data.place}
+      </div>
+    </div>
+
+    <!-- Details page link on mobile -->
+    <div class="lg:hidden">
+      <a
+        href={`/programm/${slug}`}
+        class:list={[
+          "inline-flex shrink-0 items-center px-4.5 py-0.5",
+          "bg-action text-on-action font-medium whitespace-nowrap",
+          "[clip-path:polygon(0_0,calc(100%-12px)_0,100%_50%,calc(100%-12px)_100%,0_100%,12px_50%)]",
+        ]}
+      >
+        Tickets & Info
+      </a>
+    </div>
+
+    <div class="col-span-2 min-w-0 space-y-2 lg:col-span-1">
+      <div class="flex flex-nowrap items-start gap-3">
+        <h2 class="min-w-0 flex-1 font-sans text-lg leading-tight font-bold whitespace-pre-line">
+          {event.data.title}
+        </h2>
+
+        <!-- Details page link on desktop -->
+        <a
+          href={`/programm/${slug}`}
+          class:list={[
+            "hidden shrink-0 items-center px-4.5 py-0.5 lg:inline-flex",
+            "bg-action text-on-action font-medium whitespace-nowrap",
+            "transition-transform duration-400 ease-(--easing-out) hover:translate-x-1",
+            "[clip-path:polygon(0_0,calc(100%-12px)_0,100%_50%,calc(100%-12px)_100%,0_100%,12px_50%)]",
+          ]}
+        >
+          Tickets & Info
+        </a>
+      </div>
+
+      {event.data.teaser && (
+        <p class="whitespace-pre-line">{event.data.teaser}</p>
+      )}
+    </div>
+
+    <!-- Event place on desktop -->
+    <div class="hidden self-end font-medium lg:col-span-2 lg:block">
+      <span class="font-semibold">Wo:</span> {event.data.place}
+    </div>
+  </div>
+</article>

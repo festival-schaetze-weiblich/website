@@ -1,0 +1,43 @@
+---
+import { getCollection } from "astro:content";
+
+import heroImage from "@/assets/images/heros/programm.jpg";
+import EventCard from "@/components/EventCard.astro";
+import TriangulatedImage from "@/components/TriangulatedImage.astro";
+import Layout from "@/layouts/Layout.astro";
+
+const events = await getCollection("events");
+const now = Date.now();
+
+const sortedEvents = events.sort((a, b) => {
+  const getNextOccurrence = (event: typeof a) =>
+    event.data.occurrences
+      .map((occurrence) => new Date(occurrence.start).getTime())
+      .filter((timestamp) => timestamp >= now)
+      .sort((a, b) => a - b)[0] ?? Infinity;
+
+  return getNextOccurrence(a) - getNextOccurrence(b);
+});
+---
+
+<Layout>
+  <TriangulatedImage
+    image={heroImage}
+    alt="Fernanda von Sachsen © Christina Koerte"
+    title="Fernanda von Sachsen © Christina Koerte"
+    pos="0% 50%"
+    posSm="0% 15%"
+    size={150}
+    sizeSm={180}
+    density={0.6}
+    seed={209}
+  />
+
+  <section class="section-container [&>article+article]:mt-10">
+    <h1 class="font-display mt-3 mb-6 text-4xl">Programm</h1>
+
+    {sortedEvents.map((event) => (
+      <EventCard event={event} />
+    ))}
+  </section>
+</Layout>

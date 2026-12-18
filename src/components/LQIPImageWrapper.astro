@@ -1,0 +1,18 @@
+---
+import { getLqipDataUri } from "@/lib/lqip";
+
+interface Props {
+  image?: ImageMetadata;
+  class?: string;
+}
+
+const { image, class: className } = Astro.props;
+const lqip = image ? await getLqipDataUri(image) : undefined;
+---
+
+<div
+  class:list={["w-full overflow-hidden bg-cover bg-center", className]}
+  style={lqip && `background-image: url('${lqip}');`}
+>
+  <slot />
+</div>
