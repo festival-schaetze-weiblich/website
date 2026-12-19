@@ -13,6 +13,25 @@ const lqip = image ? await getLqipDataUri(image) : undefined;
 <div
   class:list={["w-full overflow-hidden bg-cover bg-center", className]}
   style={lqip && `background-image: url('${lqip}');`}
+  data-lqip
 >
   <slot />
+
+  <script>
+    document
+      .querySelectorAll<HTMLElement>("[data-lqip]")
+      .forEach((container) => {
+        const img = container.querySelector("img");
+        if (!img) return;
+
+        const removePlaceholder = () =>
+          (container.style.backgroundImage = "none");
+
+        if (img.complete && img.naturalWidth > 0) {
+          removePlaceholder();
+        } else {
+          img.addEventListener("load", removePlaceholder, { once: true });
+        }
+      });
+  </script>
 </div>
