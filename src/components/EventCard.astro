@@ -35,36 +35,61 @@ const timeFormatter = new Intl.DateTimeFormat("de-DE", {
   timeZone: "Europe/Berlin",
 });
 
-const occurrences = event.data.occurrences.map(({ start, end }) => {
-  const startDate = new Date(start);
-  const endDate = end ? new Date(end) : null;
+// Get a consistent YYYY-MM-DD date for comparisons.
+const getDateKey = (date: Date) => {
+  const parts = new Intl.DateTimeFormat("en", {
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    timeZone: "Europe/Berlin",
+  }).formatToParts(date);
+  const get = (type: string) => parts.find((part) => part.type === type)!.value;
+  return `${get("year")}-${get("month")}-${get("day")}`;
+};
 
-  return {
-    start,
-    date: dateFormatter.format(startDate),
-    weekday: weekdayFormatter.format(startDate).replace(".", ""),
-    startTime: timeFormatter.format(startDate),
-    endTime: endDate ? timeFormatter.format(endDate) : null,
-  };
-});
+const today = getDateKey(new Date());
 
-const groupedOccurrences = Object.values(
+const occurrences = event.data.occurrences
+  .map(({ start, end }) => {
+    const startDate = new Date(start);
+    const endDate = end ? new Date(end) : null;
+    const dateKey = getDateKey(startDate);
+
+    return {
+      start,
+      dateKey,
+      date: dateKey === today ? "Heute" : dateFormatter.format(startDate),
+      weekday: weekdayFormatter.format(startDate).replace(".", ""),
+      startTime: timeFormatter.format(startDate),
+      endTime: endDate ? timeFormatter.format(endDate) : null,
+    };
+  })
+  .filter((occurrence) => occurrence.dateKey >= today);
+
+const groupedByDate = Object.values(
   occurrences.reduce(
     (groups, occurrence) => {
-      const key = `${occurrence.startTime}-${occurrence.endTime ?? ""}`;
-
-      if (!groups[key]) {
-        groups[key] = {
-          startTime: occurrence.startTime,
-          endTime: occurrence.endTime,
-          dates: [],
+      if (!groups[occurrence.dateKey]) {
+        groups[occurrence.dateKey] = {
+          date: occurrence.date,
+          dateKey: occurrence.dateKey,
+          start: occurrence.start,
+          times: [],
         };
       }
 
-      if (!groups[key].dates.some((date) => date.date === occurrence.date)) {
-        groups[key].dates.push({
-          date: occurrence.date,
-          start: occurrence.start,
+      const group = groups[occurrence.dateKey];
+
+      if (
+        !group.times.some(
+          (time) =>
+            time.startTime === occurrence.startTime &&
+            time.endTime === occurrence.endTime,
+        )
+      ) {
+        group.times.push({
+          startTime: occurrence.startTime,
+          endTime: occurrence.endTime,
         });
       }
 
@@ -73,105 +98,152 @@ const groupedOccurrences = Object.values(
     {} as Record<
       string,
       {
-        startTime: string;
-        endTime: string | null;
-        dates: { date: string; start: string }[];
+        date: string;
+        dateKey: string;
+        start: string;
+        times: {
+          startTime: string;
+          endTime: string | null;
+        }[];
       }
     >,
   ),
 );
+
+const groupedOccurrences = Object.values(
+  groupedByDate
+    .sort((a, b) => a.dateKey.localeCompare(b.dateKey))
+    .reduce(
+      (groups, day) => {
+        const scheduleKey = JSON.stringify(day.times);
+
+        const previous = groups[groups.length - 1];
+
+        if (previous && previous.scheduleKey === scheduleKey) {
+          const previousDate = new Date(
+            `${previous.dates[previous.dates.length - 1].dateKey}T12:00:00Z`,
+          );
+          const currentDate = new Date(`${day.dateKey}T12:00:00Z`);
+
+          const diff =
+            (currentDate.getTime() - previousDate.getTime()) /
+            (1000 * 60 * 60 * 24);
+
+          if (diff === 1) {
+            previous.dates.push(day);
+            return groups;
+          }
+        }
+
+        groups.push({
+          scheduleKey,
+          dates: [day],
+          times: day.times,
+        });
+
+        return groups;
+      },
+      [] as {
+        scheduleKey: string;
+        dates: (typeof groupedByDate)[number][];
+        times: {
+          startTime: string;
+          endTime: string | null;
+        }[];
+      }[],
+    ),
+);
 ---
 
-<article class="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-12">
-  <LQIPImageWrapper image={event.data.image?.path} class="aspect-3/2">
-    {event.data.image && (
-      <Picture
-        src={event.data.image.path}
-        alt={event.data.image.alt}
-        title={event.data.image.alt}
-        formats={["avif", "webp"]}
-        widths={[320, 480, 640, 800, 1024, 1200]}
-        sizes="(max-width: 1023px) 100vw, (max-width: 1279px) 33vw, 389px"
-        class="h-full w-full object-cover"
-      />
-    )}
-  </LQIPImageWrapper>
-
-  <div
-    class:list={[
-      "grid grid-cols-[minmax(0,1fr)_auto] gap-6 lg:grid-cols-[10rem_minmax(0,1fr)] lg:gap-10",
-      "min-w-0 border-b-2 pb-2",
-    ]}
+{groupedOccurrences.length > 0 && (
+  <article
+    id={slug}
+    class="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-12"
   >
+    <LQIPImageWrapper image={event.data.image?.path} class="aspect-3/2">
+      {event.data.image && (
+        <Picture
+          src={event.data.image.path}
+          alt={event.data.image.alt}
+          title={event.data.image.alt}
+          formats={["avif", "webp"]}
+          widths={[320, 480, 640, 800, 1024, 1200]}
+          sizes="(max-width: 1023px) calc(100vw - 40px), (max-width: 1279px) calc(33vw - 64px), 389px"
+          class="h-full w-full object-cover"
+        />
+      )}
+    </LQIPImageWrapper>
+
     <div
       class:list={[
-        "flex min-w-0 shrink-0 flex-col",
-        "[&>div+time]:mt-2 [&>time+div]:mt-1",
+        "grid grid-cols-[minmax(0,1fr)_auto] gap-6 lg:grid-cols-[10rem_minmax(0,1fr)] lg:gap-10",
+        "min-w-0 border-b-2 pb-2",
       ]}
     >
-      {groupedOccurrences.map((group) => (
-        <>
-          {group.dates.map(({ date, start }) => (
-            <time datetime={start} class="font-display text-3xl">
-              {date}
-            </time>
-          ))}
-
-          <div class="font-medium">
-            {group.startTime}
-            {group.endTime && ` - ${group.endTime}`} Uhr
-          </div>
-        </>
-      ))}
-
-      <!-- Event place on mobile -->
-      <div class="mt-2 font-medium lg:hidden">
-        <span class="font-semibold">Wo:</span> {event.data.place}
-      </div>
-    </div>
-
-    <!-- Details page link on mobile -->
-    <div class="lg:hidden">
-      <a
-        href={`/programm/${slug}`}
+      <div
         class:list={[
-          "inline-flex shrink-0 items-center px-4.5 py-0.5",
-          "bg-action text-on-action font-medium whitespace-nowrap",
-          "[clip-path:polygon(0_0,calc(100%-12px)_0,100%_50%,calc(100%-12px)_100%,0_100%,12px_50%)]",
+          "flex min-w-0 shrink-0 flex-col",
+          "[&>div+time]:mt-2 [&>time+div]:mt-1",
         ]}
       >
-        Tickets & Info
-      </a>
-    </div>
+        {groupedOccurrences.map((group) => (
+          <>
+            <time datetime={group.dates[0].start} class="font-display text-3xl">
+              {group.dates.length > 1
+                ? `${group.dates[0].date} – ${dateFormatter.format(
+                    new Date(
+                      `${group.dates[group.dates.length - 1].dateKey}T12:00:00Z`,
+                    ),
+                  )}`
+                : group.dates[0].date}
+            </time>
 
-    <div class="col-span-2 min-w-0 space-y-2 lg:col-span-1">
-      <div class="flex flex-nowrap items-start gap-3">
-        <h2 class="min-w-0 flex-1 font-sans text-lg leading-tight font-bold whitespace-pre-line">
-          {event.data.title}
-        </h2>
+            {group.times.map(({ startTime, endTime }) => (
+              <div class="font-medium">
+                {startTime}
+                {endTime && ` – ${endTime}`} Uhr
+              </div>
+            ))}
+          </>
+        ))}
 
-        <!-- Details page link on desktop -->
-        <a
-          href={`/programm/${slug}`}
-          class:list={[
-            "hidden shrink-0 items-center px-4.5 py-0.5 lg:inline-flex",
-            "bg-action text-on-action font-medium whitespace-nowrap",
-            "transition-transform duration-400 ease-(--easing-out) hover:translate-x-1",
-            "[clip-path:polygon(0_0,calc(100%-12px)_0,100%_50%,calc(100%-12px)_100%,0_100%,12px_50%)]",
-          ]}
-        >
+        <!-- Event place on mobile -->
+        <div class="mt-2 font-medium lg:hidden">
+          <span class="font-semibold">Wo:</span> {event.data.place}
+        </div>
+      </div>
+
+      <!-- Details page link on mobile -->
+      <div class="lg:hidden">
+        <a href={`/programm/${slug}`} class="arrow-link inline-flex">
           Tickets & Info
         </a>
       </div>
 
-      {event.data.teaser && (
-        <p class="whitespace-pre-line">{event.data.teaser}</p>
-      )}
-    </div>
+      <div class="col-span-2 min-w-0 space-y-2 lg:col-span-1">
+        <div class="flex flex-nowrap items-start gap-3">
+          <h2 class="min-w-0 flex-1 font-sans text-lg leading-tight font-bold whitespace-pre-line">
+            {event.data.title}
+          </h2>
 
-    <!-- Event place on desktop -->
-    <div class="hidden self-end font-medium lg:col-span-2 lg:block">
-      <span class="font-semibold">Wo:</span> {event.data.place}
+          <!-- Details page link on desktop -->
+          <a
+            href={`/programm/${slug}`}
+            class="arrow-link hidden lg:inline-flex"
+          >
+            Tickets & Info
+          </a>
+        </div>
+
+        {event.data.teaser && (
+          <p class="whitespace-pre-line">{event.data.teaser}</p>
+        )}
+      </div>
+
+      <!-- Event place on desktop -->
+      <div class="hidden self-end font-medium lg:col-span-2 lg:block">
+        <span class="font-semibold">Wo:</span> {event.data.place}
+      </div>
     </div>
-  </div>
-</article>
+  </article>
+)}

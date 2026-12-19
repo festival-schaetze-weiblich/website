@@ -1,0 +1,263 @@
+---
+import type { GetStaticPaths } from "astro";
+import { Picture } from "astro:assets";
+import { getCollection, render } from "astro:content";
+import slugify from "slugify";
+
+import heroImageFallback from "@/assets/images/heros/programm.jpg";
+import LQIPImageWrapper from "@/components/LQIPImageWrapper.astro";
+import TriangulatedImage from "@/components/TriangulatedImage.astro";
+import Layout from "@/layouts/Layout.astro";
+import { getFNV1aHash } from "@/lib/fnv1a";
+import { isDateToday } from "@/lib/utils";
+
+export const getStaticPaths = (async () => {
+  const events = await getCollection("events");
+  return events.map((event) => {
+    const slug = slugify(event.data.title, {
+      lower: true,
+      strict: true,
+      locale: "de",
+    });
+
+    return {
+      params: { slug },
+      props: { event, slug },
+    };
+  });
+}) satisfies GetStaticPaths;
+
+const { event, slug } = Astro.props;
+const { Content } = await render(event);
+
+const dateFormatter = new Intl.DateTimeFormat("de-DE", {
+  day: "2-digit",
+  month: "2-digit",
+  timeZone: "Europe/Berlin",
+});
+
+const weekdayFormatter = new Intl.DateTimeFormat("de-DE", {
+  weekday: "short",
+  timeZone: "Europe/Berlin",
+});
+
+const timeFormatter = new Intl.DateTimeFormat("de-DE", {
+  hour: "2-digit",
+  minute: "2-digit",
+  hourCycle: "h23",
+  timeZone: "Europe/Berlin",
+});
+
+const fullDateFormatter = new Intl.DateTimeFormat("de-DE", {
+  day: "numeric",
+  month: "short",
+  year: "numeric",
+  timeZone: "Europe/Berlin",
+});
+
+const ticketLinkFormatter = new Intl.DateTimeFormat("de-DE", {
+  day: "numeric",
+  month: "short",
+  hour: "2-digit",
+  minute: "2-digit",
+  hourCycle: "h23",
+  timeZone: "Europe/Berlin",
+});
+
+const now = new Date();
+
+const occurrences = event.data.occurrences
+  .map(({ start, end }) => {
+    const startDate = new Date(start);
+    const endDate = end ? new Date(end) : null;
+
+    return {
+      start,
+      end,
+      startDate,
+      date: dateFormatter.format(startDate),
+      fullDate: fullDateFormatter.format(startDate),
+      weekday: weekdayFormatter.format(startDate).replace(".", ""),
+      startTime: timeFormatter.format(startDate),
+      endTime: endDate ? timeFormatter.format(endDate) : null,
+      isToday: isDateToday(start),
+    };
+  })
+  .sort((a, b) => a.startDate.getTime() - b.startDate.getTime());
+
+const todayOccurrences = occurrences.filter((o) => o.isToday);
+
+const upcomingOccurrences = occurrences.filter(
+  (o) => !o.isToday && o.startDate >= now,
+);
+
+const pastOccurrences = occurrences.filter(
+  (o) => !o.isToday && o.startDate < now,
+);
+
+const primaryOccurrences =
+  todayOccurrences.length > 0
+    ? todayOccurrences
+    : upcomingOccurrences.slice(0, 1);
+---
+
+<Layout>
+  <TriangulatedImage
+    image={event.data.image?.path || heroImageFallback}
+    alt={event.data.image?.alt || "Fernanda von Sachsen © Christina Koerte"}
+    title={event.data.image?.alt || "Fernanda von Sachsen © Christina Koerte"}
+    pos="0% 30%"
+    posSm="0% 15%"
+    size={150}
+    sizeSm={180}
+    density={0.6}
+    seed={getFNV1aHash(event.data.title)}
+  />
+
+  <article class="section-container">
+    <a
+      href={`/programm/#${slug}`}
+      aria-label={`Zurück zur Programmübersicht, zum Event ${event.data.title}`}
+      class="mb-5 block w-fit text-lg font-semibold"
+    >
+      ← Zurück
+    </a>
+
+    <div class="grid grid-cols-2 items-start gap-6 lg:grid-cols-[auto_minmax(0,1fr)_auto] lg:gap-12">
+      <!-- Event occurrences, group by date (primary: today or the closest, secondary: rest upcoming, and past) -->
+      <div class="col-span-2 col-start-1 row-start-2 min-w-0 space-y-4 border-b sm:col-span-1 sm:border-0 lg:col-start-1 lg:row-start-1 lg:justify-self-end">
+        {primaryOccurrences.length > 0 && (
+          <div>
+            <time class="font-display mb-2 block text-3xl">
+              {todayOccurrences.length > 0
+                ? `Heute, ${primaryOccurrences[0].fullDate}`
+                : primaryOccurrences[0].fullDate}
+            </time>
+
+            {primaryOccurrences.map((occurrence) => (
+              <p class="indent-4 text-xl font-medium lg:indent-6">
+                um {occurrence.startTime}
+                {occurrence.endTime && ` – ${occurrence.endTime}`}
+              </p>
+            ))}
+          </div>
+        )}
+
+        {upcomingOccurrences.length > 0 && (
+          <div>
+            <p class="font-display mb-1 text-2xl">Auch</p>
+
+            {upcomingOccurrences.map((occurrence) => (
+              <time
+                datetime={occurrence.start}
+                class="block indent-4 text-lg font-medium lg:indent-6"
+              >
+                {occurrence.date} um {occurrence.startTime}
+                {occurrence.endTime && ` – ${occurrence.endTime}`}
+              </time>
+            ))}
+          </div>
+        )}
+
+        {pastOccurrences.length > 0 && (
+          <>
+            <details class="group w-fit opacity-50 transition-opacity hover:opacity-100">
+              <summary class="mb-1 flex w-fit cursor-pointer list-none items-center gap-2 text-xl [&::-webkit-details-marker]:hidden">
+                <span>Vergangene Termine</span>
+
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 20 20"
+                  fill="currentColor"
+                  class="size-6 transition-transform duration-200 group-open:rotate-180"
+                  aria-hidden="true"
+                >
+                  <path
+                    fill-rule="evenodd"
+                    d="M5.22 7.47a.75.75 0 0 1 1.06 0L10 11.19l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 8.53a.75.75 0 0 1 0-1.06Z"
+                    clip-rule="evenodd"
+                  />
+                </svg>
+              </summary>
+
+              <div>
+                {pastOccurrences.map((occurrence) => (
+                  <time
+                    datetime={occurrence.start}
+                    class="block indent-4 font-medium lg:indent-6"
+                  >
+                    {occurrence.date} um {occurrence.startTime}
+                  </time>
+                ))}
+              </div>
+            </details>
+
+            <a
+              href="#tickets"
+              class="bg-action text-on-action mb-5 ml-auto flex w-fit px-3 py-1 font-medium sm:hidden"
+            >
+              Zu den Tickets ↓
+            </a>
+          </>
+        )}
+      </div>
+
+      {event.data.image && (
+        <LQIPImageWrapper
+          image={event.data.image.path}
+          class="col-span-2 row-start-1 aspect-3/2 max-w-150 justify-self-end lg:col-span-1 lg:col-start-2"
+        >
+          <Picture
+            src={event.data.image.path}
+            alt={event.data.image.alt}
+            title={event.data.image.alt}
+            formats={["avif", "webp"]}
+            widths={[320, 480, 600, 960, 1200]}
+            sizes="(max-width: 639px) calc((100vw - 40px) / 2), (max-width: 1023px) 600px, (max-width: 1279px) min(600px, calc(100vw - 256px)), 574px"
+            class="h-full w-full object-cover"
+          />
+        </LQIPImageWrapper>
+      )}
+
+      <div class="col-start-2 row-start-2 hidden w-fit space-y-3 justify-self-end sm:block lg:col-start-3 lg:row-start-1">
+        {event.data.tickets.map((ticketUrl, i) => (
+          <a
+            href={ticketUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="arrow-link flex"
+          >
+            {`Tickets für ${ticketLinkFormatter.format(new Date(occurrences[i].start))}`}
+          </a>
+        ))}
+      </div>
+    </div>
+
+    <div
+      class:list={[
+        "[&>h1,&>h2]:font-display [&>h1,&>h2,&>h3]:whitespace-pre-line",
+        "[&>h1]:mt-8 [&>h1]:mb-6 [&>h1]:text-3xl",
+        "[&>h2]:mt-8 [&>h2]:mb-4 [&>h2]:text-2xl",
+        "[&>h3]:mt-6 [&>h3]:mb-3 [&>h3]:text-xl",
+        "[&>*:last-child]:mb-0 [&>p]:my-4 [&>p]:text-lg",
+        "[&>p>a]:underline [&>p>a]:hover:opacity-75",
+      ]}
+    >
+      <h1>{event.data.title}</h1>
+      <Content />
+    </div>
+
+    <div id="tickets" class="mt-9 space-y-3">
+      {event.data.tickets.map((ticketUrl, i) => (
+        <a
+          href={ticketUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="arrow-link flex w-fit"
+        >
+          {`Tickets für ${ticketLinkFormatter.format(new Date(occurrences[i].start))}`}
+        </a>
+      ))}
+    </div>
+  </article>
+</Layout>
