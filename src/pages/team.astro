@@ -1,5 +1,35 @@
 ---
+import { getEntry, render } from "astro:content";
+
+import heroImage from "@/assets/images/heros/team.jpg";
+import TriangulatedImage from "@/components/TriangulatedImage.astro";
 import Layout from "@/layouts/Layout.astro";
+
+const entry = await getEntry("pages", "team/team");
+if (!entry) throw new Error("`team` entry not found");
+const { Content } = await render(entry);
 ---
 
-<Layout>Team</Layout>
+<Layout>
+  <TriangulatedImage
+    image={heroImage}
+    alt="Unser Team © Albrecht Hesse"
+    title="Unser Team © Albrecht Hesse"
+    pos="0% 26%"
+    posSm="0% 15%"
+    size={150}
+    sizeSm={180}
+    density={0.3}
+    seed={367}
+  />
+
+  <article
+    class:list={[
+      "section-container prose-content",
+      "[&>h2]:mt-4 [&>h2+p>em]:-mt-3 [&>h2+p>em]:block",
+      "[&>.team-member-image]:mt-8",
+    ]}
+  >
+    <Content />
+  </article>
+</Layout>
