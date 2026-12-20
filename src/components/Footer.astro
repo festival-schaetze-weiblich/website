@@ -8,6 +8,16 @@ import kulturreferatImage from "@/assets/images/sponsors/kulturreferat.png";
 import scopeImage from "@/assets/images/sponsors/scope.png";
 
 import LQIPImageWrapper from "./LQIPImageWrapper.astro";
+
+const links = [
+  { href: "/datenschutz", label: "Datenschutz" },
+  { href: "/impressum", label: "Impressum" },
+  { href: "/presse", label: "Presse" },
+];
+
+const pathname = Astro.url.pathname.replace(/\/$/, "") || "/";
+const isActive = (href: string) =>
+  pathname === href || pathname.startsWith(`${href}/`);
 ---
 
 <footer class="section-container py-6 lg:py-10">
@@ -23,15 +33,16 @@ import LQIPImageWrapper from "./LQIPImageWrapper.astro";
       </a>
     </div>
 
-    <div
-      class:list={[
-        "flex gap-x-6 text-right text-lg lg:gap-x-10",
-        "[&>a]:nav-link [&>a]:block [&>a]:py-2 [&>a]:hover:opacity-75",
-      ]}
-    >
-      <a href="/datenschutz">Datenschutz</a>
-      <a href="/impressum">Impressum</a>
-      <a href="/presse">Presse</a>
+    <div class="flex gap-x-6 text-right text-lg lg:gap-x-10">
+      {links.map(({ href, label }) => (
+        <a
+          href={href}
+          class="nav-link block py-2 hover:opacity-75"
+          aria-current={isActive(href) ? "page" : undefined}
+        >
+          {label}
+        </a>
+      ))}
     </div>
   </div>
 
