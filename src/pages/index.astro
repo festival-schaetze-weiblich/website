@@ -5,11 +5,8 @@ import heroImage from "@/assets/images/heros/start.png";
 import TriangulatedImage from "@/components/TriangulatedImage.astro";
 import Layout from "@/layouts/Layout.astro";
 
-const entry = await getEntry("pages", "home-intro");
-if (!entry) {
-  throw new Error("Homepage introduction not found");
-}
-
+const entry = await getEntry("pages", "index");
+if (!entry) throw new Error("`index` entry not found");
 const { Content } = await render(entry);
 
 const links = [
@@ -65,7 +62,7 @@ const links = [
       <span class="text-brand-green block text-3xl lg:text-5xl">München</span>
     </h1>
 
-    <div class="py-3 text-lg lg:py-5">
+    <div class="prose-content mb-6 [&>h1:first-of-type]:mt-5">
       <Content />
     </div>
   </section>
