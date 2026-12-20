@@ -113,6 +113,25 @@
       12px 50%
     );
   }
+
+  .prose-content {
+    @apply space-y-4;
+    /* Texts */
+    @apply [&>h1,&>h2]:font-display [&>h1,&>h2,&>h3]:whitespace-pre-line;
+    @apply [&>h1]:mt-8 [&>h1]:mb-6 [&>h1]:text-3xl;
+    @apply [&>h2]:mt-8 [&>h2]:mb-4 [&>h2]:text-2xl;
+    @apply [&>h3]:mt-6 [&>h3]:mb-3 [&>h3]:text-xl [&>h3]:font-medium;
+    @apply [&>*:first-child]:mt-0 [&>*:last-child]:mb-0 [&>p]:my-4 [&>p]:text-lg;
+    /* Lists */
+    @apply [&>ul]:my-4 [&>ul]:list-disc [&>ul]:pl-8;
+    @apply [&>ol]:my-4 [&>ol]:list-decimal [&>ol]:pl-8;
+    @apply [&_li]:my-1 [&_li]:pl-1;
+    @apply [&_li>ul]:my-2 [&_li>ul]:list-[circle] [&_li>ul]:pl-6;
+    @apply [&_li>ol]:my-2 [&_li>ol]:list-[lower-alpha] [&_li>ol]:pl-6;
+    /* Links */
+    @apply [&_a:not([href^="tel:"])]:underline;
+    @apply [&_a:not([href^="tel:"])]:hover:opacity-75;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
