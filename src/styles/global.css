@@ -114,6 +114,10 @@
     );
   }
 
+  .delim-diamond {
+    @apply mx-auto block h-3 w-3 rotate-45 bg-current;
+  }
+
   .prose-content {
     @apply space-y-4;
     /* Texts */

@@ -5,7 +5,7 @@ import { z } from "astro/zod";
 const BASE_PATH = "./src/content";
 
 const pages = defineCollection({
-  loader: glob({ pattern: "**/*.md", base: `${BASE_PATH}/pages` }),
+  loader: glob({ pattern: "**/*.{md,mdx}", base: `${BASE_PATH}/pages` }),
 });
 
 const events = defineCollection({
