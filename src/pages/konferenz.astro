@@ -1,5 +1,29 @@
 ---
+import { getEntry, render } from "astro:content";
+
+import konferenzHeroImage from "@/assets/images/heros/konferenz.png";
+import TriangulatedImage from "@/components/TriangulatedImage.astro";
 import Layout from "@/layouts/Layout.astro";
+
+const entry = await getEntry("pages", "konferenz");
+if (!entry) throw new Error("`konferenz` entry not found");
+const { Content } = await render(entry);
 ---
 
-<Layout>Konferenz</Layout>
+<Layout>
+  <TriangulatedImage
+    image={konferenzHeroImage}
+    alt="Ethel Smyth"
+    title="Ethel Smyth"
+    pos="0% 50%"
+    posSm="0% 15%"
+    size={150}
+    sizeSm={180}
+    density={0.6}
+    seed={694}
+  />
+
+  <article class="section-container prose-content">
+    <Content />
+  </article>
+</Layout>
