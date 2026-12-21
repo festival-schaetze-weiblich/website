@@ -136,6 +136,10 @@
     /* Links */
     @apply [&_a:not([href^="tel:"])]:underline;
     @apply [&_a:not([href^="tel:"])]:hover:opacity-75;
+
+    &.with-floated-images {
+      @apply sm:flow-root [&>.article-image]:mr-6 [&>.article-image]:mb-3 sm:[&>.article-image]:float-left;
+    }
   }
 }
 

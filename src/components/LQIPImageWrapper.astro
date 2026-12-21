@@ -1,9 +1,11 @@
 ---
+import type { HTMLAttributes } from "astro/types";
+
 import { getLqipDataUri } from "@/lib/lqip";
 
 interface Props {
   image?: ImageMetadata;
-  class?: string;
+  class?: HTMLAttributes<"div">["class"];
 }
 
 const { image, class: className } = Astro.props;
