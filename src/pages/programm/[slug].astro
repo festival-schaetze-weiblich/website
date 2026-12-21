@@ -134,7 +134,7 @@ const secondaryUpcomingOccurrences = upcomingOccurrences.filter(
       ← Zurück
     </a>
 
-    <section class="grid grid-cols-2 items-start gap-6 lg:grid-cols-[auto_minmax(0,1fr)_auto] lg:gap-12">
+    <section class="grid grid-cols-2 items-start gap-6 lg:grid-cols-[1fr_minmax(0,1fr)_auto] lg:gap-12">
       <!-- Event occurrences, group by date (primary: today or the closest, secondary: rest upcoming, and past) -->
       <div class="col-span-2 col-start-1 row-start-2 min-w-0 space-y-4 border-b pb-4 sm:col-span-1 sm:border-0 lg:col-start-1 lg:row-start-1 lg:justify-self-end">
         {primaryOccurrences.length > 0 && (
@@ -238,7 +238,9 @@ const secondaryUpcomingOccurrences = upcomingOccurrences.filter(
             rel="noopener noreferrer"
             class="arrow-link flex"
           >
-            {`Tickets für ${ticketLinkFormatter.format(new Date(occurrences[i].start))}`}
+            Tickets
+            {event.data.tickets.length > 1 &&
+              `für ${ticketLinkFormatter.format(new Date(occurrences[i].start))}`}
           </a>
         ))}
       </div>
@@ -257,7 +259,9 @@ const secondaryUpcomingOccurrences = upcomingOccurrences.filter(
           rel="noopener noreferrer"
           class="arrow-link flex w-fit"
         >
-          {`Tickets für ${ticketLinkFormatter.format(new Date(occurrences[i].start))}`}
+          Tickets
+          {event.data.tickets.length > 1 &&
+            `für ${ticketLinkFormatter.format(new Date(occurrences[i].start))}`}
         </a>
       ))}
     </div>
