@@ -208,9 +208,7 @@ const groupedOccurrences = Object.values(
         ))}
 
         <!-- Event place on mobile -->
-        <div class="mt-2 font-medium lg:hidden">
-          <span class="font-semibold">Wo:</span> {event.data.place}
-        </div>
+        <div class="mt-2 font-medium lg:hidden">{event.data.place}</div>
       </div>
 
       <!-- Details page link on mobile -->
@@ -245,7 +243,7 @@ const groupedOccurrences = Object.values(
 
       <!-- Event place on desktop -->
       <div class="hidden self-end font-medium lg:col-span-2 lg:block">
-        <span class="font-semibold">Wo:</span> {event.data.place}
+        {event.data.place}
       </div>
     </div>
   </article>

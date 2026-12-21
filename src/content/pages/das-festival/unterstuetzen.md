@@ -16,7 +16,7 @@ Gerne stellen wir Ihnen bei einer Spende eine Zuwendungsbestätigung aus. Fragen
 
 ## Sponsoring
 
-Als Sponsor zeigen Sie kulturelles und gesellschaftliches Engagement, positionieren Ihre Marke in einem hochwertigen Umfeld und erreichen ein kulturinteressiertes Publikum. Gleichzeitig entstehen Möglichkeiten für Sichtbarkeit, Kommunikation sowie besondere Erlebnisse für Kund\*innen und Mitarbeitende. Für Unternehmen wird daraus eine Partnerschaft mit Wirkung. Kommen Sie auf uns zu, wir freuen uns auf den [Austausch]({`${import.meta.env.BASE_URL}/kontakt`}).
+Als Sponsor zeigen Sie kulturelles und gesellschaftliches Engagement, positionieren Ihre Marke in einem hochwertigen Umfeld und erreichen ein kulturinteressiertes Publikum. Gleichzeitig entstehen Möglichkeiten für Sichtbarkeit, Kommunikation sowie besondere Erlebnisse für Kund:innen und Mitarbeitende. Für Unternehmen wird daraus eine Partnerschaft mit Wirkung. Kommen Sie auf uns zu, wir freuen uns auf den [Austausch]({`${import.meta.env.BASE_URL}/kontakt`}).
 
 Kultur braucht Menschen, die sie möglich machen, und Ihre Unterstützung macht den Unterschied.
 
