@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from "astro:content";
 
+import ArticleImage from "@/components/ArticleImage.astro";
 import TriangulatedImage from "@/components/TriangulatedImage.astro";
 import heroImage from "@/content/pages/das-festival/komponistinnen/florence-price-1.png";
 import Layout from "@/layouts/Layout.astro";
@@ -44,8 +45,14 @@ const collection = (await getCollection("pages"))
         ?.replace(/\.mdx?$/, "");
 
       return (
-        <article class="prose-content border-b pb-4 [&>h2]:mt-4" id={slug}>
-          <Content />
+        <article
+          id={slug}
+          class:list={[
+            "prose-content with-floated-images border-b pb-4",
+            "[&_h2+p:has(em)]:-mt-4",
+          ]}
+        >
+          <Content components={{ ArticleImage }} />
         </article>
       );
     })}

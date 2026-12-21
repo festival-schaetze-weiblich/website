@@ -1,23 +1,7 @@
-import { Picture } from "astro:assets";
-
-import image from "./ensembles-interchange.jpg";
-
-import LQIPImageWrapper from "@/components/LQIPImageWrapper.astro";
-
-<LQIPImageWrapper image={image} class="max-w-150">
-  <Picture
-    src={image}
-    alt="Ensemble Interchange © Astrid Ackermann"
-    title="Ensemble Interchange © Astrid Ackermann"
-    formats={["avif", "webp"]}
-    widths={[320, 480, 640, 800, 1024, 1200]}
-    sizes="(max-width: 639px) calc(100vw - 40px), 600px"
-    class="h-full w-full object-cover"
-  />
-</LQIPImageWrapper>
-
 ## Ensembles Interchange
 
-Benannt nach Willem de Koonings Gemälde „Interchange“ (1955), widmet sich das 2023 gegründete Ensemble Interchange mit großer Experimentierfreude der Musik an der Epochenwende von der Renaissance zum Barock. Bereits beim Deutschen Musikwettbewerb 2024 wurde das Quintett mit einem Stipendium des Deutschen Musikrats, der Aufnahme in die Konzertförderung sowie dem Sonderpreis der Ensembleakademie Freiburg ausgezeichnet. Die preisgekrönten Musiker:innen um die beiden Blockflötist:innen Friederike Vollert und Matija Chlupacek verbinden historische Aufführungspraxis mit Auftragswerken für Neue Musik, eigenen Arrangements und lebendiger Moderation im Dialog mit dem Publikum. International konzertiert das Ensemble bei renommierten Festivals wie den Brandenburgischen Sommerkonzerten, der Styriarte oder auf Tourneen bis nach Südamerika und macht Alte Musik als farbiges, zeitgemäßes Klangerlebnis greifbar
+[[image:./ensembles-interchange.jpg|Ensemble Interchange © Astrid Ackermann]]
+
+Benannt nach Willem de Koonings Gemälde „Interchange“ (1955), widmet sich das 2023 gegründete Ensemble Interchange mit großer Experimentierfreude der Musik an der Epochenwende von der Renaissance zum Barock. Bereits beim Deutschen Musikwettbewerb 2024 wurde das Quintett mit einem Stipendium des Deutschen Musikrats, der Aufnahme in die Konzertförderung sowie dem Sonderpreis der Ensembleakademie Freiburg ausgezeichnet. Die preisgekrönten Musiker:innen um die beiden Blockflötist:innen Friederike Vollert und Matija Chlupacek verbinden historische Aufführungspraxis mit Auftragswerken für Neue Musik, eigenen Arrangements und lebendiger Moderation im Dialog mit dem Publikum. International konzertiert das Ensemble bei renommierten Festivals wie den Brandenburgischen Sommerkonzerten, der Styriarte oder auf Tourneen bis nach Südamerika und macht Alte Musik als farbiges, zeitgemäßes Klangerlebnis greifbar.
 
 Das Ensemble Interchange tritt am [18.03.27]({`${import.meta.env.BASE_URL}/programm/a-world-of-my-own-kammerkonzert-des-ensemble-interchange`}) mit dem Programm „A World Of My Own“ im schwere reiter auf
