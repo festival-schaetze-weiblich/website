@@ -1,5 +1,29 @@
 ---
+import { getEntry, render } from "astro:content";
+
+import heroImage from "@/assets/images/heros/start.png";
+import TriangulatedImage from "@/components/TriangulatedImage.astro";
 import Layout from "@/layouts/Layout.astro";
+
+const entry = await getEntry("pages", "das-festival/mitmachen/mitmachen");
+if (!entry) throw new Error("`mitmachen` entry not found");
+const { Content } = await render(entry);
 ---
 
-<Layout>Das Festival / Mitmachen</Layout>
+<Layout>
+  <TriangulatedImage
+    image={heroImage}
+    alt="Florence Price"
+    title="Florence Price"
+    pos="0% 50%"
+    posSm="0% 15%"
+    size={150}
+    sizeSm={180}
+    density={0.6}
+    seed={6}
+  />
+
+  <article class="section-container prose-content">
+    <Content />
+  </article>
+</Layout>
