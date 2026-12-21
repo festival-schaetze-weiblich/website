@@ -1,0 +1,28 @@
+import { Picture } from "astro:assets";
+
+import LQIPImageWrapper from "@/components/LQIPImageWrapper.astro";
+
+import image from "./rose-kaiser.jpg";
+
+<LQIPImageWrapper image={image} class="max-w-150">
+  <Picture
+    src={image}
+    alt="Rose Kaiser © Albrecht Hesse"
+    title="Rose Kaiser © Albrecht Hesse"
+    formats={["avif", "webp"]}
+    widths={[320, 480, 640, 800, 1024, 1200]}
+    sizes="(max-width: 639px) calc(100vw - 40px), 600px"
+    class="h-full w-full object-cover"
+  />
+</LQIPImageWrapper>
+
+## Rose Kaiser
+
+_Produktionsleitung_
+
+Rose Kaiser ist Karierecoach und Vorstand von musica femina münchen. Ihre
+berufliche Laufbahn hat sie in der Kultur-PR begonnen (u.a. Staatstheater am
+Gärtnerplatz) und ist musica femina münchen seit vielen Jahren beratend
+verbunden. Rose studierte Theaterwissenschaft, Geschichte, Markt- und
+Werbepsychologie in München und Berlin, ist Business Coach und Trainerin und
+Initiatorin vom Forum Kulturwandel Bildung.

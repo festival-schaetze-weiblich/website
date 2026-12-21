@@ -1,5 +1,3 @@
-# Konferenz
-
 ## Shoulder to Shoulder – More Visibility for Women Composers
 
 Wissenschaftliche Perspektiven, internationaler Austausch und Impulse für die Zukunft

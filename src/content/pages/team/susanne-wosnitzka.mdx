@@ -1,0 +1,32 @@
+import { Picture } from "astro:assets";
+
+import LQIPImageWrapper from "@/components/LQIPImageWrapper.astro";
+
+import image from "./susanne-wosnitzka.jpg";
+
+<LQIPImageWrapper image={image} class="max-w-150">
+  <Picture
+    src={image}
+    alt="Susanne Wosnitzka © Albrecht Hesse"
+    title="Susanne Wosnitzka © Albrecht Hesse"
+    formats={["avif", "webp"]}
+    widths={[320, 480, 640, 800, 1024, 1200]}
+    sizes="(max-width: 639px) calc(100vw - 40px), 600px"
+    class="h-full w-full object-cover"
+  />
+</LQIPImageWrapper>
+
+## Susanne Wosnitzka
+
+_Content und wissenschaftliche Mitarbeit_
+
+Susanne Wosnitzka studierte Musikwissenschaft in Augsburg und spezialisierte
+sich schon im Studium mit einer eigenen Vortragsreihe auf Komponistinnen. Heute
+ist sie freischaffend beratend und für das Archiv Frau und Musik sowie
+ehrenamtlich im Vorstand von musica femina münchen tätig. Sie ist
+wissenschaftliche Beirätin der Deutschen Mozart-Gesellschaft und der
+schwedischen Komponistinnen-Gesellschaft KVAST. Ihre Forschungsschwerpunkte sind
+das süddeutsche Kulturleben des 18. und 19. Jahrhunderts, historische Augsburger
+Zeitungen sowie die Zugänglichmachung von Frauen(musik)geschichte. Als Expertin,
+Bloggerin, Autorin und Zeitmaschine bringt sie in Vergessenheit geratene
+Geschichte unters Volk.

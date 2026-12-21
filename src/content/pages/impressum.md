@@ -1,5 +1,3 @@
-# Impressum
-
 ## Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG)
 
 ### Veranstalter

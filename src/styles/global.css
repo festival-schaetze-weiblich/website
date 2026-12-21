@@ -123,7 +123,7 @@
     @apply space-y-4;
     /* Texts */
     @apply [&>h1,&>h2]:font-display [&>h1,&>h2,&>h3]:whitespace-pre-line;
-    @apply [&>h1]:mt-8 [&>h1]:mb-6 [&>h1]:text-3xl;
+    @apply [&>h1]:mt-8 [&>h1]:mb-6 [&>h1]:text-3xl; /* [&>h1:first-of-type]:mt-4 */
     @apply [&>h2]:mt-8 [&>h2]:mb-4 [&>h2]:text-2xl;
     @apply [&>h3]:mt-6 [&>h3]:mb-3 [&>h3]:text-xl [&>h3]:font-medium;
     @apply [&>*:first-child]:mt-0 [&>*:last-child]:mb-0 [&>p]:my-4 [&>p]:text-lg;
@@ -169,4 +169,9 @@
 
 @utility section-container {
   @apply mx-auto w-full max-w-7xl px-5 py-3 lg:px-8 lg:py-5;
+}
+
+@utility section-title {
+  @apply font-display text-4xl whitespace-pre-line;
+  @apply mt-4 mb-6;
 }

@@ -1,13 +1,25 @@
 ---
-import { getEntry, render } from "astro:content";
+import { getCollection, render } from "astro:content";
 
 import TriangulatedImage from "@/components/TriangulatedImage.astro";
-import heroImage from "@/content/pages/team/images/team.jpg";
+import heroImage from "@/content/pages/team/team.jpg";
 import Layout from "@/layouts/Layout.astro";
 
-const entry = await getEntry("pages", "team/team");
-if (!entry) throw new Error("`team` entry not found");
-const { Content } = await render(entry);
+const order = [
+  "team/julia-schoelzel",
+  "team/katharina-ortmann",
+  "team/mary-ellen-kitchens",
+  "team/laura-nerbl",
+  "team/susanne-wosnitzka",
+  "team/rose-kaiser",
+  "team/anne-holler-kuthe",
+  "team/yvonne-elsaesser",
+  "team/ferdinand-beilhardt",
+];
+
+const collection = (await getCollection("pages"))
+  .filter((page) => page.id.startsWith("team/"))
+  .sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
 ---
 
 <Layout>
@@ -23,13 +35,27 @@ const { Content } = await render(entry);
     seed={367}
   />
 
-  <article
-    class:list={[
-      "section-container prose-content",
-      "[&>h2]:mt-4 [&>h2+p>em]:-mt-3 [&>h2+p>em]:block",
-      "[&>.team-member-image]:mt-8",
-    ]}
-  >
-    <Content />
-  </article>
+  <section class="section-container space-y-10">
+    <h1 class="section-title">Team</h1>
+
+    {collection.map(async (entry) => {
+      const { Content } = await render(entry);
+      const slug = entry.id
+        .split("/")
+        .pop()
+        ?.replace(/\.mdx?$/, "");
+
+      return (
+        <article
+          id={slug}
+          class:list={[
+            "prose-content",
+            "border-b pb-4 [&>h2]:mt-4 [&>h2+p>em]:-mt-3 [&>h2+p>em]:block",
+          ]}
+        >
+          <Content />
+        </article>
+      );
+    })}
+  </section>
 </Layout>

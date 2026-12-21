@@ -1,5 +1,3 @@
-# Kontakt
-
 **Kommen Sie bei Fragen gerne auf uns zu. Wir freuen uns auf den Austausch!**
 
 Festival der Komponistinnen. Schätze: Weiblich

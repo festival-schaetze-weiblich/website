@@ -23,10 +23,8 @@ const collection = (await getCollection("pages"))
     seed={9}
   />
 
-  <section class="section-container space-y-8">
-    <h1 class="font-display mb-6 text-3xl whitespace-pre-line">
-      Komponistinnen
-    </h1>
+  <section class="section-container space-y-10">
+    <h1 class="section-title">Komponistinnen</h1>
 
     {collection.map(async (entry) => {
       const { Content } = await render(entry);
@@ -36,7 +34,7 @@ const collection = (await getCollection("pages"))
         ?.replace(/\.mdx?$/, "");
 
       return (
-        <article class="prose-content [&>h2]:mt-4" id={slug}>
+        <article class="prose-content border-b pb-4 [&>h2]:mt-4" id={slug}>
           <Content />
         </article>
       );

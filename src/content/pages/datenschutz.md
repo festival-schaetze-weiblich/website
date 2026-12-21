@@ -1,5 +1,3 @@
-# Datenschutzerklärung
-
 ## 1. Allgemeine Hinweise zum Datenschutz
 
 Der Schutz Ihrer persönlichen Daten ist uns ein wichtiges Anliegen. Wir verarbeiten personenbezogene Daten vertraulich und im Einklang mit der Datenschutz-Grundverordnung (DSGVO) sowie den geltenden nationalen Datenschutzbestimmungen.

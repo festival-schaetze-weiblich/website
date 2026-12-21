@@ -123,9 +123,9 @@ const primaryOccurrences =
       ← Zurück
     </a>
 
-    <div class="grid grid-cols-2 items-start gap-6 lg:grid-cols-[auto_minmax(0,1fr)_auto] lg:gap-12">
+    <section class="grid grid-cols-2 items-start gap-6 lg:grid-cols-[auto_minmax(0,1fr)_auto] lg:gap-12">
       <!-- Event occurrences, group by date (primary: today or the closest, secondary: rest upcoming, and past) -->
-      <div class="col-span-2 col-start-1 row-start-2 min-w-0 space-y-4 border-b sm:col-span-1 sm:border-0 lg:col-start-1 lg:row-start-1 lg:justify-self-end">
+      <div class="col-span-2 col-start-1 row-start-2 min-w-0 space-y-4 border-b pb-4 sm:col-span-1 sm:border-0 lg:col-start-1 lg:row-start-1 lg:justify-self-end">
         {primaryOccurrences.length > 0 && (
           <div>
             <time class="font-display mb-2 block text-3xl">
@@ -231,21 +231,12 @@ const primaryOccurrences =
           </a>
         ))}
       </div>
-    </div>
+    </section>
 
-    <div
-      class:list={[
-        "[&>h1,&>h2]:font-display [&>h1,&>h2,&>h3]:whitespace-pre-line",
-        "[&>h1]:mt-8 [&>h1]:mb-6 [&>h1]:text-3xl",
-        "[&>h2]:mt-8 [&>h2]:mb-4 [&>h2]:text-2xl",
-        "[&>h3]:mt-6 [&>h3]:mb-3 [&>h3]:text-xl",
-        "[&>*:last-child]:mb-0 [&>p]:my-4 [&>p]:text-lg",
-        "[&>p>a]:underline [&>p>a]:hover:opacity-75",
-      ]}
-    >
-      <h1>{event.data.title}</h1>
+    <section class="prose-content">
+      <h1 class="mt-6">{event.data.title}</h1>
       <Content />
-    </div>
+    </section>
 
     <div id="tickets" class="mt-9 space-y-3">
       {event.data.tickets.map((ticketUrl, i) => (

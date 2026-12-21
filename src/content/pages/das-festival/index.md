@@ -1,5 +1,3 @@
-# Zehn Tage. Zehn Jahrhunderte. Ein Fokus: Komponistinnen.
-
 Frauen komponieren seit Jahrhunderten. Doch ihre Werke tauchen bis heute wenig im Konzertrepertoire auf. Dabei liegen so viele klingende Schätze – weibliche Schätze – bereit, die nur darauf warten, gehört, entdeckt und gefeiert zu werden.
 Diese Werke und ihre Schöpferinnen werden wir ins Rampenlicht stellen.
 Und wir präsentieren beeindruckende Biografien und starke Persönlichkeiten.

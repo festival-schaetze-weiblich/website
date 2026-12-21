@@ -1,0 +1,30 @@
+import { Picture } from "astro:assets";
+
+import LQIPImageWrapper from "@/components/LQIPImageWrapper.astro";
+
+import image from "./yvonne-elsaesser.jpg";
+
+<LQIPImageWrapper image={image} class="max-w-150">
+  <Picture
+    src={image}
+    alt="Yvonne Elsässer © Albrecht Hesse"
+    title="Yvonne Elsässer © Albrecht Hesse"
+    formats={["avif", "webp"]}
+    widths={[320, 480, 640, 800, 1024, 1200]}
+    sizes="(max-width: 639px) calc(100vw - 40px), 600px"
+    class="h-full w-full object-cover"
+  />
+</LQIPImageWrapper>
+
+## Yvonne Elsässer
+
+_Marketing und Kooperationen_
+
+Yvonne Elsässer ist Kultur- und Medienmanagerin sowie TV-Journalistin mit den
+Schwerpunkten Markenentwicklung, Marketing und Storytelling. Nach zehn Jahren
+als Redakteurin z.B. für das ZDF, SWR und BR leitete sie Marketing, Vertrieb und
+Sponsoring u. a. für die Münchner Symphoniker, das Bridges Kammerorchester oder
+das Teamtheater und verantwortete Musikproduktionen in einer Agentur. Heute
+berät sie Kulturunternehmen, vermarktet Events und gibt Workshops für
+Künstler:innen. Sie studierte Kultur- und Medienmanagement an der Hochschule für
+Musik und Theater Hamburg.
