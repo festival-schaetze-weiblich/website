@@ -1,0 +1,29 @@
+import { Picture } from "astro:assets";
+
+import image from "./elshan-ghasimi.jpg";
+
+import LQIPImageWrapper from "@/components/LQIPImageWrapper.astro";
+
+<LQIPImageWrapper image={image} class="max-w-150">
+  <Picture
+    src={image}
+    alt="Elshan Ghasimi © Dovile Sermokas"
+    title="Elshan Ghasimi © Dovile Sermokas"
+    formats={["avif", "webp"]}
+    widths={[320, 480, 640, 800, 1024, 1200]}
+    sizes="(max-width: 639px) calc(100vw - 40px), 600px"
+    class="h-full w-full object-cover"
+  />
+</LQIPImageWrapper>
+
+## Elshan Ghasimi
+
+Elshan Ghasimi (1981 in Isfahan, Iran) ist Virtuosin der persischen Langhalslauten Tar, Setar und Robab sowie der Dayere und Expertin für persische Kunstmusik. Sie ist eine vielseitige Künstlerin, Komponistin, innovative Performerin und engagierte Pädagogin, deren Werk die Schnittstellen zwischen Tradition und Moderne, Ost und West sowie Musik und anderen künstlerischen Disziplinen erforscht.
+
+Tief verwurzelt im Radif, dem Repertoire der klassischen persischen Musik, hat Ghasimi viele Jahre dessen Beherrschung gewidmet und treibt heute dessen Neuinterpretation im zeitgenössischen künstlerischen Kontext voran.
+
+Im Alter von 17 Jahren wurde sie das jüngste Mitglied des iranischen Nationalorchesters. Seit 2016 lebt sie in Deutschland, wo sie weiterhin als Solistin auftritt, komponiert und mit renommierten Ensembles wie Concerto Köln musiziert. Ihr Werk verbindet das persische musikalische Erbe mit vielfältigen Musikgenres – darunter zeitgenössische klassische Musik, Jazz, experimentelle Musik und Alte Musik.
+
+Elshan Ghasimi können Sie beim Festival “SCHÄTZE:Weiblich” am 12. März 2027 in der Seidlvilla erleben.
+
+---

@@ -1,0 +1,26 @@
+import { Picture } from "astro:assets";
+
+import image from "./nikolaus-von-bemberg.jpg";
+
+import LQIPImageWrapper from "@/components/LQIPImageWrapper.astro";
+
+<LQIPImageWrapper image={image} class="max-w-150">
+  <Picture
+    src={image}
+    alt="Nikolas von Bemberg © Clement Mogensen"
+    title="Nikolas von Bemberg © Clement Mogensen"
+    formats={["avif", "webp"]}
+    widths={[320, 480, 640, 800, 1024, 1200]}
+    sizes="(max-width: 639px) calc(100vw - 40px), 600px"
+    class="h-full w-full object-cover"
+  />
+</LQIPImageWrapper>
+
+## Nikolaus von Bemberg
+
+Nikolaus von Bemberg ist ein zwischen München und Kopenhagen tätiger Pianist, Komponist und Multiinstrumentalist. Nach seiner Ausbildung absolvierte er die Solistenklasse an der Königlich Dänischen Musikakademie in Kopenhagen, wo er im April 2024 sein offizielles Debütkonzert gab. Sein künstlerischer Schwerpunkt liegt auf zeitgenössischer Musik, performativen Formaten und interdisziplinären Mixed-Media-Projekten. Er ist bekannt für unkonventionelle Konzertprogramme, die Musik mit visuellen und szenischen Elementen verbinden. Dabei arbeitet er regelmäßig mit internationalen Komponistinnen, Komponisten und Ensembles (wie K!art oder dem ANIMAË QUARTET) zusammen und tritt auf Festivals wie dem Klang Festival oder dem Pulsar Festival auf.
+Für seine experimentelle Konzertreihe „Danish Connection“ wurde er 2025 mit dem Musikstipendium der Landeshauptstadt München ausgezeichnet.
+
+Nikolaus von Bemberg ist im Rahmen des Festival SCHÄTZE:Weiblich am 13.3.2027 in der Herz Jesus Kirche zu erleben.
+
+---

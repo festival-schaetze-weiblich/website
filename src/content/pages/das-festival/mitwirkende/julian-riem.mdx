@@ -1,0 +1,30 @@
+import { Picture } from "astro:assets";
+
+import image from "./julian-riem.jpg";
+
+import LQIPImageWrapper from "@/components/LQIPImageWrapper.astro";
+
+<LQIPImageWrapper image={image} class="max-w-150">
+  <Picture
+    src={image}
+    alt="Julian Riem © Gregor Hohenberg"
+    title="Julian Riem © Gregor Hohenberg"
+    formats={["avif", "webp"]}
+    widths={[320, 480, 640, 800, 1024, 1200]}
+    sizes="(max-width: 639px) calc(100vw - 40px), 600px"
+    class="h-full w-full object-cover"
+  />
+</LQIPImageWrapper>
+
+## Julian Riem
+
+_Klavier, Arrangements_
+
+Julian Riem zählt zu den vielseitigsten Pianisten seiner Generation. Als Solist, Kammermusiker und Liedbegleiter ist er regelmäßig in Europa, Asien und Amerika zu hören. Seine Lehrer Michel Béroff, Michael Schäfer und Rudolf Buchbinder bezeichneten ihn früh als einen der vielversprechendsten Pianisten seiner Zeit.
+
+Riems außergewöhnliche Musikalität zeigt sich in seiner Offenheit für neue Klangwelten, seiner Freude an eigenen Arrangements sowie seiner Affinität zur zeitgenössischen Musik. Er gastiert bei internationalen Festivals wie den Münchner Opernfestspielen, den Festspielen Mecklenburg-Vorpommern, dem Rheingau-, Schleswig-Holstein- und Mosel-Musikfestival, Musica Mundi Brüssel oder dem Tongyeong International Music Festival in Korea. Auftritte führten ihn in Säle wie das Wiener Konzerthaus, das Concertgebouw Amsterdam, das Berliner Konzerthaus, die Tonhalle Zürich, das Bunkakaikan Tokyo und den Münchner Herkulessaal.
+
+Er ist Preisträger internationaler Wettbewerbe in Modena, Madrid und Florenz, war Stipendiat des Deutschen Musikwettbewerbs und wurde u.a. mit dem Echo Klassik, Opus Klassik, dem Preis der Deutschen Schallplattenkritik und dem Diapason d'Or ausgezeichnet.
+Mit der Cellistin Raphaela Gromes bildet er ein festes Duo, dessen Einspielungen bei Sony Classical regelmäßig die deutschen Klassik-Charts erreichten. Neben dem klassischen Repertoire widmet sich Riem mit besonderem Engagement zeitgenössischen Komponisten und bringt regelmäßig neue Werke zur Uraufführung.
+
+---

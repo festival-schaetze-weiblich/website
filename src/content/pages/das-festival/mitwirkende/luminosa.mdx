@@ -1,0 +1,25 @@
+import { Picture } from "astro:assets";
+
+import image from "./luminosa.jpg";
+
+import LQIPImageWrapper from "@/components/LQIPImageWrapper.astro";
+
+<LQIPImageWrapper image={image} class="max-w-150">
+  <Picture
+    src={image}
+    alt="Luminosa © Max Kuehn"
+    title="Luminosa © Max Kuehn"
+    formats={["avif", "webp"]}
+    widths={[320, 480, 640, 800, 1024, 1200]}
+    sizes="(max-width: 639px) calc(100vw - 40px), 600px"
+    class="h-full w-full object-cover"
+  />
+</LQIPImageWrapper>
+
+## Luminosa
+
+Luminosa ist ein 2023 gegründetes internationales Frauenvokalensemble mit sechs Sängerinnen aus Deutschland, Frankreich und Italien. Das Ensemble widmet sich einem vielseitigen Repertoire von Alter Musik bis zu zeitgenössischen Werken – mit besonderem Schwerpunkt auf neuer Vokalmusik und der Förderung von Komponistinnen. Konzertauftritte führten Luminosa unter anderem zum Bachfest Leipzig, zum Südtirolfestival Meran und zur Internationalen A-cappella-Woche Hannover sowie auf weitere Bühnen im In- und Ausland. 2024 wurde das Ensemble beim Internationalen A-cappella-Wettbewerb Leipzig mit dem dritten Preis und einem Sonderpreis für das beste unverstärkte Stück ausgezeichnet. Mit dem Konzertprogramm „Klangvolle Heldinnen“ feierte Luminosa 2025 im Schwere Reiter in München Premiere. Gemeinsam mit der Schauspielerin Gesine Cukrowski porträtiert das Ensemble darin die Lebensgeschichten von vier außergewöhnlichen Frauen, verbunden mit Texten und eigens in Auftrag gegebenen Werken von Komponistinnen.
+
+Luminosa tritt im Rahmen des Festivals SCHÄTZE:Weiblich am 18.3.2027 im schwere reiter auf.
+
+---

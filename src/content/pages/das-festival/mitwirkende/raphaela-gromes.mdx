@@ -1,0 +1,29 @@
+import { Picture } from "astro:assets";
+
+import image from "./raphaela-gromes.jpg";
+
+import LQIPImageWrapper from "@/components/LQIPImageWrapper.astro";
+
+<LQIPImageWrapper image={image} class="max-w-150">
+  <Picture
+    src={image}
+    alt="Raphaela Gromes © Gregor Hohenberg"
+    title="Raphaela Gromes © Gregor Hohenberg"
+    formats={["avif", "webp"]}
+    widths={[320, 480, 640, 800, 1024, 1200]}
+    sizes="(max-width: 639px) calc(100vw - 40px), 600px"
+    class="h-full w-full object-cover"
+  />
+</LQIPImageWrapper>
+
+## Raphaela Gromes
+
+_Violoncello_
+
+Die deutsche Cellistin Raphaela Gromes zählt zu den prägenden Stimmen ihrer Generation. Seit 2016 ist sie Exklusivkünstlerin bei Sony Classical, ihre vielfach ausgezeichneten Alben wurden u. a. mit dem Opus Klassik, dem Diapason d'Or und dem Preis der deutschen Schallplattenkritik geehrt und führten die deutschen Klassikcharts an. Mit dem Erfolgsalbum Femmes (2023), das Werke von 24 Komponistinnen versammelt, erregte sie weltweit Aufsehen. 2025 folgte Fortissima! - ein Album mit wiederentdeckten Werken von Komponistinnen, flankiert von einem gleichnamigen Buch bei Penguin Random House, präsentiert u. a. in der Berliner Philharmonie und der Royal Albert Hall London.
+
+Raphaela Gromes konzertierte in Sälen wie dem Concertgebouw Amsterdam, der Elbphilharmonie Hamburg, der Suntory Hall Tokyo und dem Arts Center Shanghai. Sie trat u. a. mit dem Hallé Orchestra Manchester, den Festival Strings Lucerne, dem DSO Berlin, dem hr-Sinfonieorchester, dem Swedish Chamber Orchestra und dem Melbourne Symphony Orchestra auf und arbeitet mit Dirigenten wie Kent Nagano, Julian Rachlin und Christoph Poppen.
+
+Neben ihrer Virtuosität und Ausdruckskraft wurde sie mit Weltersteinspielungen von Werken u. a. von Richard Strauss und Julius Klengel bekannt. Seit 2012 konzertiert sie zudem im Duo mit Julian Riem, das von der Presse für seine „symbiotische Kammermusik" gerühmt wird. Raphaela Gromes engagiert sich als Botschafterin der SOS-Kinderdörferund der José Carreras Stiftung; 2023 gab sie in Kyiv ein Solidaritätskonzert mit dem Ukrainischen Nationalorchester. Sie spielt ein Cello von Carlo Bergonzi (1740).
+
+---

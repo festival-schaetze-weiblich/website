@@ -1,0 +1,28 @@
+import { Picture } from "astro:assets";
+
+import image from "./fernanda-von-sachsen.jpg";
+
+import LQIPImageWrapper from "@/components/LQIPImageWrapper.astro";
+
+<LQIPImageWrapper image={image} class="max-w-150">
+  <Picture
+    src={image}
+    alt="Fernanda von Sachsen © Christina Koerte"
+    title="Fernanda von Sachsen © Christina Koerte"
+    formats={["avif", "webp"]}
+    widths={[320, 480, 640, 800, 1024, 1200]}
+    sizes="(max-width: 639px) calc(100vw - 40px), 600px"
+    class="h-full w-full object-cover"
+  />
+</LQIPImageWrapper>
+
+## Fernanda von Sachsen
+
+Fernanda von Sachsen ist eine junge Münchner Jazz-Sängerin und Komponistin. Umgeben von Musik begann sie mit fünf Jahren Klavier zu spielen und im Chor zu singen. Ihr Gesangsstil ist von den Traditionen des Vocal Jazz sowie ihrer klassischen Ausbildung (Andreas Kohn, Stellario Fagone) geprägt. Lyrische Melodien, expressive Harmonik und kantige Rhythmen charakterisieren ihren Arrangement- und Kompositionsstil.
+
+2020 schloss sie ihr Bachelorstudium in Ethnologie an der Ludwig-Maximilians-Universität München ab. Danach studierte sie an der Hochschule für Musik und Theater München im Bachelor Jazzgesang und begann dort zunächst den Master in Jazz-Komposition (bei Gregor Hübner), bevor sie ihr Studium ab Herbst 2025 in Hamburg fortsetzte.
+Für ihre Kompositionen wurde sie bereits mit mehreren Jazz- und Musikpreisen sowie Stipendien ausgezeichnet, darunter der BMW Young Artist Jazz Award (2026), der Bayerische Kunstförderpreis (2025) und der Kurt Maas Jazz Award.
+
+Fernanda von Sachsen tritt mit ihrem Trio beim Festival SCHÄTZE:Weiblich am [14. März 2027 im Einstein Kultur](/programm/jazzkonzert-fernanda-von-sachsen-quartett) auf.
+
+---

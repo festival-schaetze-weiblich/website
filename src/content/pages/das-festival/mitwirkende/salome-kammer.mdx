@@ -1,0 +1,27 @@
+import { Picture } from "astro:assets";
+
+import image from "./salome-kammer.jpg";
+
+import LQIPImageWrapper from "@/components/LQIPImageWrapper.astro";
+
+<LQIPImageWrapper image={image} class="max-w-150">
+  <Picture
+    src={image}
+    alt="Salome Kammer © Christoph Hellhake"
+    title="Salome Kammer © Christoph Hellhake"
+    formats={["avif", "webp"]}
+    widths={[320, 480, 640, 800, 1024, 1200]}
+    sizes="(max-width: 639px) calc(100vw - 40px), 600px"
+    class="h-full w-full object-cover"
+  />
+</LQIPImageWrapper>
+
+## Salome Kammer
+
+Seit weit mehr als 30 Jahren ist Salome Kammer als Stimmsolistin für Komponist:innen der unterschiedlichsten Genres tätig. Ihre musikalische Ausbildung begann zunächst mit dem Violoncello, bevor sie einige Jahre fest im Schauspielensemble des Stadttheaters Heidelberg engagiert war. Ihre schauspielerischen Fähigkeiten stellte sie auch vor der Kamera unter Beweis, als sie in den 90er-Jahren im Filmepos von Edgar Reitz „Die zweite Heimat“ die Rolle einer Cellistin verkörperte.
+
+Erst danach widmete sie sich ganz ihrer Stimme und trat in Musicals, im musikalischen Kabarett, bei Liederabenden und im zeitgenössischen Musiktheater auf. Der Schwerpunkt ihrer künstlerischen Arbeit ist bis heute die enge Zusammenarbeit mit lebenden Komponist:innen, die den vielen Möglichkeiten und Facetten ihrer flexiblen Stimme und ihres darstellenden Talents unzählige Stücke auf den Leib schreiben. Salome Kammer ist Mitglied der Deutschen Akademie der Darstellenden Künste und der Bayerischen Akademie der Schönen Künste. Dort leitet sie zurzeit die Musikabteilung. Sie ist Preisträgerin verschiedener Auszeichnungen, u. a. des Kunstpreises der Bayerischen Landesstiftung 2020 und des Musikpreises der Stadt München 2024.
+
+Salome Kammer ist im Rahmen des Festival SCHÄTZE:Weiblich am 17.3.2027 im schwere reiter zu erleben.
+
+---

@@ -1,0 +1,25 @@
+import { Picture } from "astro:assets";
+
+import image from "./laura-konjetzky.jpg";
+
+import LQIPImageWrapper from "@/components/LQIPImageWrapper.astro";
+
+<LQIPImageWrapper image={image} class="max-w-150">
+  <Picture
+    src={image}
+    alt="Laura Konjetzky © Yvonne Kranz"
+    title="Laura Konjetzky © Yvonne Kranz"
+    formats={["avif", "webp"]}
+    widths={[320, 480, 640, 800, 1024, 1200]}
+    sizes="(max-width: 639px) calc(100vw - 40px), 600px"
+    class="h-full w-full object-cover"
+  />
+</LQIPImageWrapper>
+
+## Laura Konjetzky
+
+Die Pianistin Laura Konjetzky ist Musikerin und Komponistin zugleich. Ihr Werkverzeichnis enthält unterschiedliche Solo- und Kammermusikwerke sowie Tanz- und Theatermusiken. Konjetzky wurde mit zahlreichen Preisen ausgezeichnet und war Stipendiatin im Internationalen Künstlerhaus Villa Concordia Bamberg, bei der GEMA (EMAS) sowie Stipendiatin des Bayerischen Staatsministeriums an der Cité Internationale des Arts Paris und im Virginia Center for the Creative Arts, USA. Im Anschluss an das Abitur in München studierte die Pianistin Klavier an der Universität Mozarteum Salzburg, gefolgt von einem Studium der freien Improvisation an der Musikhochschule Basel. Sie gibt Solokonzerte im In- und Ausland und nahm für den Bayerischen Rundfunk etliche Solowerke auf.
+
+Laura Konjetzky tritt beim Festival SCHÄTZE:Weiblich am 17. März 2027 im schwere reiter auf.
+
+---

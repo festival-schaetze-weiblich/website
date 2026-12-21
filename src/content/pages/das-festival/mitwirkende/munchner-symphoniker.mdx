@@ -1,0 +1,37 @@
+import { Picture } from "astro:assets";
+
+import image from "./munchner-symphoniker.jpg";
+
+import LQIPImageWrapper from "@/components/LQIPImageWrapper.astro";
+
+<LQIPImageWrapper image={image} class="max-w-150">
+  <Picture
+    src={image}
+    alt="Münchner Symphoniker © Zurab Gvantseladze"
+    title="Münchner Symphoniker © Zurab Gvantseladze"
+    formats={["avif", "webp"]}
+    widths={[320, 480, 640, 800, 1024, 1200]}
+    sizes="(max-width: 639px) calc(100vw - 40px), 600px"
+    class="h-full w-full object-cover"
+  />
+</LQIPImageWrapper>
+
+## Münchner Symphoniker
+
+Mit künstlerischer Neugier, Innovationsgeist und großer Experimentierfreude zählen die Münchner Symphoniker zu den vielseitigsten Orchestern der Stadt. Mit facettenreichen Programmen schlagen sie Brücken zwischen Tradition und Gegenwart, erschließen neue Klangwelten und laden ihr Publikum dazu ein, klassische Musik immer wieder neu zu entdecken.
+
+Seit ihrer Gründung im Jahr 1945 verstehen sich die Münchner Symphoniker als Forum für herausragende Persönlichkeiten unterschiedlicher Generationen. Sie arbeiten mit jungen Solist\*innen wie Julia Hagen, Asya Fateyeva oder Fatma Said ebenso wie mit renommierten Künstler\*innen wie Alondra de la Parra, Maximilian Hornung, Arabella Steinbacher, Christian Schmitt oder Jonas Kaufmann. Offenheit für neue Perspektiven prägt dabei das künstlerische Profil wie auch genre-übergreifende Kooperationen.
+
+Besondere Akzente setzen die Münchner Symphoniker mit innovativen Projekten der Musikvermittlung. Das mit dem KULTURLICHTER – Deutscher Preis für kulturelle Bildung ausgezeichnete Projekt „MSY goes VR“ eröffnet mithilfe von Virtual Reality neue Zugänge zur klassischen Musik. Mit MASTERS OF INCLUSION, einer Kooperation mit dem Lehrstuhl für Geistige Entwicklung der LMU München und einem inklusiven Ensemble der Münchner Kammerspiele, entstand zudem ein mehrfach ausgezeichnetes Konzertformat, bei dem Menschen mit und ohne Behinderung gemeinsam auf der Bühne stehen.
+
+Seit mehr als 20 Jahren engagieren sich die Münchner Symphoniker darüber hinaus für musikalische Bildung. Probenbesuche, Kinder- und Jugendkonzerte sowie langfristige Schulkooperationen begeistern junge Menschen für die Welt der klassischen Musik. Als Mitglied der Initiative Orchester des Wandels setzen sie sich zudem für Nachhaltigkeit und Klimaschutz ein und bringen ökologische Themen in ihre Konzertprogramme ein.
+
+Eine besondere Affinität zur Filmmusik ist tief in der Geschichte des Orchesters verwurzelt: Mehr als 650 Soundtracks wurden von den Münchner Symphonikern eingespielt, darunter der Oscar-nominierte Soundtrack zu „Das Schweigen der Lämmer“ sowie Musik zu Filmklassikern wie „Das Boot“ und „Die unendliche Geschichte III“.
+
+Mit rund 100 Konzerten pro Spielzeit sind die Münchner Symphoniker als Orchester ohne eigenen Konzertsaal überall dort zu Hause, wo Musik Menschen erreicht – in den großen Münchner Spielstätten, im Umland sowie auf Konzerttourneen im In- und Ausland. Als Klangbotschafter ihrer Heimatstadt tragen sie den „Klang unserer Stadt“ weit über München hinaus.
+
+Heute vereint das Orchester Musiker:innen aus 16 Nationen. Gemeinsam mit Chefdirigent und Künstlerischem Leiter Joseph Bastian prägen die Münchner Symphoniker seit 2023 eine künstlerische Handschrift, die Tradition mit neuen Ideen verbindet und Musik als lebendigen Raum für Begegnung, Austausch und Entdeckungen versteht.
+
+Die Münchner Symphoniker eröffnen das Festival SCHÄTZE:Weiblich am 11.März 2027.
+
+---
