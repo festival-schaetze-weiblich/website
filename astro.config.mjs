@@ -5,11 +5,14 @@ import icon from "astro-icon";
 import { defineConfig, fontProviders } from "astro/config";
 import { unified } from "@astrojs/markdown-remark";
 import { remarkImagePlaceholder } from "./src/plugins/remark-image-placeholder";
+import { rehypePrefixBase } from "./src/plugins/rehype-prefix-base";
+
+const base = "/website";
 
 // https://astro.build/config
 export default defineConfig({
   site: "https://festival-schaetze-weiblich.github.io",
-  base: "/website",
+  base,
 
   vite: {
     plugins: [tailwindcss()],
@@ -25,6 +28,7 @@ export default defineConfig({
   markdown: {
     processor: unified({
       remarkPlugins: [remarkImagePlaceholder],
+      rehypePlugins: [[rehypePrefixBase, { base }]],
     }),
   },
 
