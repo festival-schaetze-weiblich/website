@@ -1,24 +1,8 @@
-import { Picture } from "astro:assets";
-
-import LQIPImageWrapper from "@/components/LQIPImageWrapper.astro";
-
-import image from "./julia-schoelzel.jpg";
-
-<LQIPImageWrapper image={image} class="max-w-150">
-  <Picture
-    src={image}
-    alt="Julia Schölzel © Albrecht Hesse"
-    title="Julia Schölzel © Albrecht Hesse"
-    formats={["avif", "webp"]}
-    widths={[320, 480, 640, 800, 1024, 1200]}
-    sizes="(max-width: 639px) calc(100vw - 40px), 600px"
-    class="h-full w-full object-cover"
-  />
-</LQIPImageWrapper>
-
 ## Julia Schölzel
 
 _Festivalleitung_
+
+[[image:./julia-schoelzel.jpg|Julia Schölzel © Albrecht Hesse]]
 
 Die Musikjournalistin, Autorin, Komponistin und Pianistin ist die Ideengeberin
 des Festivals. Von der alten Musik über interkulturelle Musik bis zum

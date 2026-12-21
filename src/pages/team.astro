@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from "astro:content";
 
+import ArticleImage from "@/components/ArticleImage.astro";
 import TriangulatedImage from "@/components/TriangulatedImage.astro";
 import heroImage from "@/content/pages/team/team.jpg";
 import Layout from "@/layouts/Layout.astro";
@@ -49,11 +50,11 @@ const collection = (await getCollection("pages"))
         <article
           id={slug}
           class:list={[
-            "prose-content",
-            "border-b pb-4 [&>h2]:mt-4 [&>h2+p>em]:-mt-3 [&>h2+p>em]:block",
+            "prose-content with-floated-images border-b pb-4",
+            "[&_h2+p:has(em)]:-mt-4",
           ]}
         >
-          <Content />
+          <Content components={{ ArticleImage }} />
         </article>
       );
     })}
