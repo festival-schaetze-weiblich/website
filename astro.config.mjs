@@ -6,6 +6,9 @@ import { defineConfig, fontProviders } from "astro/config";
 
 // https://astro.build/config
 export default defineConfig({
+  site: "https://festival-schaetze-weiblich.github.io",
+  base: "/website",
+
   vite: {
     plugins: [tailwindcss()],
   },
