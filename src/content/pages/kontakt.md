@@ -2,7 +2,7 @@
 
 **Kommen Sie bei Fragen gerne auf uns zu. Wir freuen uns auf den Austausch!**
 
-Festival der Komponistinnen. SCHÄTZE: Weiblich
+Festival der Komponistinnen. Schätze: Weiblich
 
 Veranstalter: musica femina münchen e. V.<br />
 Occamstraße 11<br />

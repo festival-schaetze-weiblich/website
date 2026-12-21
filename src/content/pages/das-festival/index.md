@@ -16,4 +16,4 @@ Wir bringen Menschen, Institutionen und Organisationen zusammen, die sich für M
 
 Wir laden herzlich ein! Zum Entdecken. Hören. Feiern.
 
-SCHÄTZE: Weiblich
+Schätze: Weiblich

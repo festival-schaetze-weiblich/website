@@ -2,7 +2,7 @@
 
 Komponistinnen haben Musikgeschichte geschrieben – mit außergewöhnlichen Werken, überraschenden Geschichten und Musik, die es verdient, gehört zu werden.
 
-Mit SCHÄTZE: Weiblich bringen wir diese Vielfalt auf die Bühne: mitten in München, lebendig, zeitgemäß und für ein breites Publikum.
+Mit Schätze: Weiblich bringen wir diese Vielfalt auf die Bühne: mitten in München, lebendig, zeitgemäß und für ein breites Publikum.
 
 # Werden Sie Teil davon. Wie?
 
