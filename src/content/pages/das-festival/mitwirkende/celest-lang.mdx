@@ -1,0 +1,29 @@
+import { Picture } from "astro:assets";
+
+import image from "./celest-lang.jpg";
+
+import LQIPImageWrapper from "@/components/LQIPImageWrapper.astro";
+
+<LQIPImageWrapper image={image} class="max-w-150">
+  <Picture
+    src={image}
+    alt="Célest Lang"
+    title="Célest Lang"
+    formats={["avif", "webp"]}
+    widths={[320, 480, 640, 800, 1024, 1200]}
+    sizes="(max-width: 639px) calc(100vw - 40px), 600px"
+    class="h-full w-full object-cover"
+  />
+</LQIPImageWrapper>
+
+## Célest Lang
+
+Célest Lang studiert seit 2019 in der Klavierklasse von Prof. Markus Bellheim an der Hochschule für Musik und Theater München. Internationale Meisterkurse sowie Studien in Wien und Zürich ergänzen seine Ausbildung.
+
+Er konzertierte u. a. bei den Musikfesttagen Wallisellen, der Konzertreihe Junge Meisterpianisten Bayreuth und im Rahmen von Wien Modern im Wiener Konzerthaus. Als Ensemblepianist spielte er mit den Mannheimer Philharmonikern. Von 2021 bis 2023 war er künstlerischer Leiter und Dirigent des von ihm mitgegründeten Accento Orchesters München.
+
+Célest Lang ist Preisträger mehrerer Klavier- und Kompositionswettbewerbe. Seine symphonische Dichtung „Die Toteninsel“ nach Arnold Böcklin wurde von der Camerata Zürich uraufgeführt.
+
+Ein besonderes Anliegen ist ihm die Musikvermittlung an der Schnittstelle verschiedener Künste, Wissenschaft und Technologie. So beschäftigt er sich mit den Verbindungen zwischen Schönbergs Musik und Kandinskys Malerei und entwickelt ein KI-basiertes Start-up zur Kunstvermittlung.
+
+Im [schwere reiter]({`${import.meta.env.BASE_URL}/programm/avatar-composermeet-fanny-hensel-von-celest-lang`}) kann das Publikum mit dem Avatar von Fanny Hensel in den Austausch gehen. Diese Installation ist eine Entwicklung von Célest Lang.
