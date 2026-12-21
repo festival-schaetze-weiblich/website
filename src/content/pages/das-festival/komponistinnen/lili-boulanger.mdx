@@ -1,0 +1,31 @@
+import { Picture } from "astro:assets";
+
+import image from "./lili-boulanger.jpg";
+
+import LQIPImageWrapper from "@/components/LQIPImageWrapper.astro";
+
+<LQIPImageWrapper image={image} class="max-w-150">
+  <Picture
+    src={image}
+    alt="Lili Boulanger © Alamy"
+    title="Lili Boulanger © Alamy"
+    formats={["avif", "webp"]}
+    widths={[320, 480, 640, 800, 1024, 1200]}
+    sizes="(max-width: 639px) calc(100vw - 40px), 600px"
+    class="h-full w-full object-cover"
+  />
+</LQIPImageWrapper>
+
+## Lili Boulanger
+
+Lili Boulanger (1893–1918) war eine französische Komponistin und die jüngere Schwester der Komponistin und Musikpädagogin Nadia Boulanger. Sie wurde in Paris in eine musikalische Familie geboren und zeigte bereits im frühen Kindesalter außergewöhnliches musikalisches Talent. Aufgrund ihrer chronisch angeschlagenen Gesundheit erhielt sie überwiegend privaten Musikunterricht und studierte Komposition unter anderem bei Georges Caussade und Paul Vidal am Pariser Konservatorium. Da sie meist bettlägerig war, wurde sie auch von ihrer Schwester Nadia unterrichtet und bildete sich autodidaktisch.
+
+1913 gelang ihr ein bedeutender Erfolg: Mit ihrer Kantate _Faust et Hélène_ gewann sie als erste Frau _Premier Grand Prix de Rome_ im Fach Musik und hatte alle männlichen Mitstreiter an die Wand komponiert. Damit wurde sie über Nacht berühmt. Im Preis inkludiert war ein Verlagsvertrag mit Ricordi – dadurch konnte sie selbstständig als Komponistin arbeiten. Ein Stipendium in der Villa Medici in Rom musste aufgrund ihrer Krankheit und dann durch Ausbruch des Ersten Weltkriegs frühzeitig abgebrochen werden.
+
+Zu ihren wichtigsten Werken zählen der Liederzyklus _Clairières dans le ciel_, die _Trois Psaumes_, _Vieille prière bouddhique_ sowie die Orchesterwerke _D'un soir triste_ und _D'un matin de printemps_. Ihr kompositorischer Stil verbindet Einflüsse von Gabriel Fauré und Claude Debussy mit einer eigenständigen, farbenreichen Harmonik und ausdrucksstarker Klanggestaltung.
+
+Trotz ihrer schweren Erkrankung komponierte sie bis kurz vor ihrem Tod. Ihr letztes Werk, _Pie Jesu_, diktierte sie ihrer Schwester Nadia unendlich tapfer auf dem Sterbebett. Sie starb am 15. März 1918 im Alter von nur 24 Jahren an einer intestinalen Tuberkulose.
+
+Ihre Schwester Nadia hielt bis zu ihrem eigenen Tod 1979 die Musik und das Vermächtnis ihrer kleinen Schwester durch jährlich veranstaltete Konzerte aufrecht. Als Nadia Boulanger in den frühen 1960er Jahren eine erste Schallplatte mit Werken ihrer Schwester veröffentlichte, schrieb der Musikkritiker Marc Blitzstein gleichsam begeistert und entsetzt sinngemäß: “Was ist uns all die Jahre an guter Musik entgangen?”
+
+---

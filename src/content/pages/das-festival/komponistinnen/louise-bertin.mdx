@@ -1,0 +1,29 @@
+import { Picture } from "astro:assets";
+
+import image from "./louise-bertin.jpg";
+
+import LQIPImageWrapper from "@/components/LQIPImageWrapper.astro";
+
+<LQIPImageWrapper image={image} class="max-w-150">
+  <Picture
+    src={image}
+    alt="Louise Bertin"
+    title="Louise Bertin"
+    formats={["avif", "webp"]}
+    widths={[320, 480, 640, 800, 1024, 1200]}
+    sizes="(max-width: 639px) calc(100vw - 40px), 600px"
+    class="h-full w-full object-cover"
+  />
+</LQIPImageWrapper>
+
+## Louise Bertin
+
+Die Karriere der Komponistin Louise Bertin (1805–1877) spielte sich in erster Linie auf der Opernbühne ab. Als die Romantik in der Musik zur vollen Entfaltung kam, leuchtete ihr Stern am Pariser Musikhimmel besonders hell.
+
+Ihre unkonventionelle Harmonik galt als originell, sie studierte bei François-Joseph Fétis und Anton Reicha. Sie schuf nicht nur musikalische Werke für den privaten Gebrauch, sondern vor allem für die Öffentlichkeit. Sie verfasste als erste sämtlicher unter französischer Komponist:innen eine Oper nach Goethes _Faust_, für die sie das (italienische) Libretto auch selbst verfasste.
+
+Ihre Oper _La Esmeralda_ entstand in Zusammenarbeit mit Victor Hugo, der das Libretto schrieb. Hector Berlioz übernahm die Proben, da Louise Bertin seit ihrer Geburt Lähmungserscheinungen in den Beinen hatte, und überarbeitete auch einige Passagen. Weil man glaubte, die Aufführung sei nur durch Einfluss von Vater und Bruder zustande gekommen oder die beste Musik darin stamme von Berlioz, wurde ihre aufstrebende Karriere dadurch perfide beendet. Nichtsdestotrotz blieb sie hartnäckig und komponierte weiter, aber fast verstummt.
+
+Louise Bertin komponierte mehrere Instrumentalwerke und sechs Klavierballaden und veröffentlichte zwei Gedichtsammlungen, darunter _Glanes_, die von der Académie française preisgekrönt wurde. Die erste moderne Wiederaufführung ihrer _Faust_-Oper erfolgte erst 2023 (konzertant) in Paris, die sensationell aufgenommen wurde.
+
+---

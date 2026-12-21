@@ -1,0 +1,29 @@
+import { Picture } from "astro:assets";
+
+import image from "./nadia-boulanger.jpg";
+
+import LQIPImageWrapper from "@/components/LQIPImageWrapper.astro";
+
+<LQIPImageWrapper image={image} class="max-w-150">
+  <Picture
+    src={image}
+    alt="Nadia Boulanger © Getty Images"
+    title="Nadia Boulanger © Getty Images"
+    formats={["avif", "webp"]}
+    widths={[320, 480, 640, 800, 1024, 1200]}
+    sizes="(max-width: 639px) calc(100vw - 40px), 600px"
+    class="h-full w-full object-cover"
+  />
+</LQIPImageWrapper>
+
+## Nadia Boulanger
+
+Nadia Boulanger (1887–1979 ebenda) war eine französische Komponistin, Dirigentin, Organistin und eine der einflussreichsten Musikpädagoginnen des 20. Jahrhunderts. Sie stammte aus einer äußerst musikalischen Familie und erhielt bereits früh eine umfassende musikalische Ausbildung am Pariser Konservatorium, wo sie unter anderem Komposition bei Gabriel Fauré studierte.
+
+1908 erreichte sie beim Wettbewerb um den Grand Prix de Rome mit ihrer Kantate _La Sirène_ einen zweiten Preis. Nach dem frühen Tod ihrer jüngeren Schwester, der Komponistin Lili Boulanger (1893–1918), widmete sie sich zunehmend der Bewahrung und Aufführung von deren Werken sowie ihrer eigenen pädagogischen und dirigentischen Tätigkeit.
+
+Als Lehrerin prägte Nadia Boulanger Generationen von Komponistinnen und Komponisten aus Europa und den USA. Zu ihren Schülern gehörten unter anderem Aaron Copland, Elliott Carter, Philip Glass, Quincy Jones oder Astor Piazzolla – den sie ermutigte, Tango-Musik zu komponieren. Sie unterrichtete Harmonielehre, Kontrapunkt, Analyse und Komposition und galt als herausragende Vermittlerin der europäischen Musiktradition.
+
+Neben ihrer Lehrtätigkeit dirigierte sie bedeutende Orchester und war eine der ersten Frauen, die international als Dirigentin Anerkennung fanden. 1938 dirigierte sie als erste Frau das Boston Symphony Orchestra. 1956 war sie auf ausdrückliche Einladung von Fürst Rainier Dirigentin des Orchesters zu seiner Hochzeit mit Grace Kelly. Nadia Boulanger gilt bis heute als eine Schlüsselfigur der Musikvermittlung und des internationalen Musiklebens des 20. Jahrhunderts.
+
+---

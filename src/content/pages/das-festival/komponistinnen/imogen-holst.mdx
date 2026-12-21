@@ -1,0 +1,29 @@
+import { Picture } from "astro:assets";
+
+import image from "./imogen-holst.jpg";
+
+import LQIPImageWrapper from "@/components/LQIPImageWrapper.astro";
+
+<LQIPImageWrapper image={image} class="max-w-150">
+  <Picture
+    src={image}
+    alt="Imogen Holst © Edward Morgan"
+    title="Imogen Holst © Edward Morgan"
+    formats={["avif", "webp"]}
+    widths={[320, 480, 640, 800, 1024, 1200]}
+    sizes="(max-width: 639px) calc(100vw - 40px), 600px"
+    class="h-full w-full object-cover"
+  />
+</LQIPImageWrapper>
+
+## Imogen Holst
+
+Imogen Holst (1907–1984) war eine englische Komponistin, Dirigentin, Musikpädagogin und Autorin sowie die Tochter des Komponisten Gustav Holst. Sie studierte Komposition und Klavier am Royal College of Music in London. Während des Zweiten Weltkriegs engagierte sie sich in der musikalischen Bildungsarbeit und leitete anschließend die Musikabteilung der Dartington Hall School.
+
+Ab 1952 arbeitete sie eng mit Benjamin Britten zusammen, unterstützte ihn bei der Ausarbeitung seiner Kompositionen und wurde 1956 künstlerische Leiterin des Aldeburgh Festivals, das sie bis 1977 maßgeblich prägte. Bereits 1953 hatte sie die Purcell Singers gegründet und bis 1967 dirigiert.
+
+Ihr eigenes kompositorisches Werk umfasst Orchester-, Kammer-, Chor- und Vokalmusik sowie Bühnenwerke. Daneben machte sie sich als Musikschriftstellerin einen Namen und veröffentlichte zahlreiche Bücher über Musikgeschichte und Komponisten, darunter Biografien über Gustav Holst, Benjamin Britten, Henry Purcell und Johann Sebastian Bach. Besonders bekannt wurde ihr musikpädagogisches Buch _An ABC of Music_.
+
+Einen großen Teil ihres Lebens widmete sie der Erforschung, Herausgabe und Verbreitung der Werke ihres Vaters Gustav Holst und trug wesentlich zu deren Wiederentdeckung bei.
+
+---

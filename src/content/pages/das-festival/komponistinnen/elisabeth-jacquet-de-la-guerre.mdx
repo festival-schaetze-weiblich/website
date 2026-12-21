@@ -1,0 +1,27 @@
+import { Picture } from "astro:assets";
+
+import image from "./elisabeth-jacquet-de-la-guerre.jpg";
+
+import LQIPImageWrapper from "@/components/LQIPImageWrapper.astro";
+
+<LQIPImageWrapper image={image} class="max-w-150">
+  <Picture
+    src={image}
+    alt="Élisabeth Jacquet de La Guerre"
+    title="Élisabeth Jacquet de La Guerre"
+    formats={["avif", "webp"]}
+    widths={[320, 480, 640, 800, 1024, 1200]}
+    sizes="(max-width: 639px) calc(100vw - 40px), 600px"
+    class="h-full w-full object-cover"
+  />
+</LQIPImageWrapper>
+
+## Élisabeth Jacquet de La Guerre
+
+Élisabeth-Claude Jacquet de la Guerre (1665–1729) war eine französische Cembalistin, Organistin und Komponistin. Bereits im Alter von fünf Jahren spielte sie vor König Ludwig XIV., der von ihrem Talent so beeindruckt war, dass sie am Hof gefördert wurde. Sie erlangte früh große Bekanntheit als besonders virtuose Cembalistin und Komponistin.
+
+Nach ihrer Heirat mit dem Organisten Marin de la Guerre 1684 verließ sie den Hof und veranstaltete eigene Konzerte in ihrer Pariser Wohnung. Sie komponierte unter anderem Cembalomusik, Sonaten und Kantaten. Ihre fünfaktige Oper _Céphale et Procris_ war die erste Oper einer Frau, die an der Opéra Paris aufgeführt wurde – und damit war sie auch die erste Frau in Frankreich, die überhaupt erst eine Oper geschaffen hatte.
+
+Nach dem Tod ihres Mannes und ihres Sohnes – der musikalisch hochbegabt bereits im Alter von 10 Jahren starb – setzte sie ihre Konzerttätigkeit, den Kompositionsunterricht und das Veröffentlichen ihrer Werke fort, wovon sie gut leben konnte. Sie galt als eine der bedeutendsten Musikerinnen ihrer Zeit und starb hoch angesehen und wohlhabend in Paris.
+
+---

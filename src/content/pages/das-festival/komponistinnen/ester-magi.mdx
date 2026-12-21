@@ -1,0 +1,27 @@
+import { Picture } from "astro:assets";
+
+import image from "./ester-magi.jpg";
+
+import LQIPImageWrapper from "@/components/LQIPImageWrapper.astro";
+
+<LQIPImageWrapper image={image} class="max-w-150">
+  <Picture
+    src={image}
+    alt="Ester Mägi © Kaupo Kikkas"
+    title="Ester Mägi © Kaupo Kikkas"
+    formats={["avif", "webp"]}
+    widths={[320, 480, 640, 800, 1024, 1200]}
+    sizes="(max-width: 639px) calc(100vw - 40px), 600px"
+    class="h-full w-full object-cover"
+  />
+</LQIPImageWrapper>
+
+## Ester Mägi
+
+Ester Mägi (1922–2021) war eine der bedeutendsten estnischen Komponistinnen des 20. Jahrhunderts. Sie begann erst mit 16 Jahren Klavierunterricht zu nehmen und studierte Komposition am Tallinner Konservatorium bei Mart Saar sowie von 1951 bis 1954 am Moskauer Konservatorium bei Wissarion Schebalin.
+
+Zu ihren bekanntesten Werken zählen die Klaviersonate (1949), das Klavierkonzert (1953), das Violinkonzert (1958), ihre Sinfonie (1968) und _Pietà_ (1990). Ihr Orchesterwerk _Bukoolika_ (1983) wurde international als Visitenkarte estnischer Musik bekannt. Ihr umfangreiches Schaffen umfasst außerdem Kammer- und Chormusik, die stark von der traditionellen estnischen Volksmusik geprägt ist.
+
+Neben ihrer kompositorischen Tätigkeit unterrichtete sie von 1954 bis 1984 Musiktheorie am Tallinner Konservatorium. Bis heute gilt Ester Mägi in Estland als eine Art ‘Nationalheilige’.
+
+---

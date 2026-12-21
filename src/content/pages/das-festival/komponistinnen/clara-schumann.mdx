@@ -1,0 +1,29 @@
+import { Picture } from "astro:assets";
+
+import image from "./clara-schumann.jpg";
+
+import LQIPImageWrapper from "@/components/LQIPImageWrapper.astro";
+
+<LQIPImageWrapper image={image} class="max-w-150">
+  <Picture
+    src={image}
+    alt="Clara Schumann"
+    title="Clara Schumann"
+    formats={["avif", "webp"]}
+    widths={[320, 480, 640, 800, 1024, 1200]}
+    sizes="(max-width: 639px) calc(100vw - 40px), 600px"
+    class="h-full w-full object-cover"
+  />
+</LQIPImageWrapper>
+
+## Clara Schumann
+
+Die Frau vom 100-DM-Schein, den alle einmal irgendwie in der Tasche hatten – Clara Schumann (1819–1896) war die bedeutendste Pianistin des 19. Jahrhunderts. Ihre musikalische Ausbildung erhielt sie früh zunächst über ihre Mutter Marianne Bargiel. Nach einer hässlich verlaufenen Scheidung (Marianne wurde von ihrem Mann Friedrich Wieck misshandelt), durch die Clara und ihre Geschwister zum Eigentum ihres Vaters wurden, erhielt sie ihre weitere Ausbildung bei diesem und debütierte 1828 im Leipziger Gewandhaus. Mit 18 Jahren gelang ihr der internationale Durchbruch, insbesondere durch ihre gefeierten Auftritte in Wien: Dort wurde sie – als Protestantin! – nicht nur zur k.-u.-k.-Hofmusikerin ernannt, sondern ihr auch eine _Torte à la Wieck_ kreiert (Rezept leider verschollen).
+
+1840 heiratete sie nach etlichem Hin und Her und großem Gezerre und Gezetere von Seiten ihres Vaters ihre große Liebe Robert Schumann. Neben ihrer internationalen Konzertkarriere komponierte sie Klavierwerke, Lieder und Kammermusik. Allerdings versuchte Robert Schumann, ihr Talent dafür zu unterdrücken, wodurch sie kein großes Selbstbewusstsein als Komponistin entwickelte und glaubte, es hätte vor ihr keine einzige Komponistin gegeben. Nach Roberts Tod 1856 hatte sie als alleinige Ernährerin ihrer sieben Kinder zahlreiche Konzertreisen zu absolvieren, die sie auch nach München und Augsburg brachten.
+
+Besonders in England feierte sie große Erfolge und machte besonders die Werke ihres Mannes und von Johannes Brahms international bekannt und wurde dadurch auch zum glühend verehrten Vorbild für Ethel Smyth, die eines von Clara Schumanns Londoner Konzerte heimlich besucht hatte.
+
+Ab 1878 lehrte Clara Schumann als Professorin an Dr. Hoch’s Konservatorium in Frankfurt am Main und prägte zahlreiche internationale Pianistinnen und Pianisten. Darüber hinaus engagierte sie sich für die Herausgabe und Bewahrung von Robert Schumanns Gesamtwerk – ihr letztes Konzert gab sie 1891 in Frankfurt im Alter von 71 Jahren, nachdem sie über sechs Jahrzehnte führende Pianistin Europas war.
+
+---

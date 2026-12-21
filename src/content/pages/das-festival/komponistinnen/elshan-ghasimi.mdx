@@ -1,0 +1,31 @@
+import { Picture } from "astro:assets";
+
+import image from "../mitwirkende/elshan-ghasimi.jpg";
+
+import LQIPImageWrapper from "@/components/LQIPImageWrapper.astro";
+
+<LQIPImageWrapper image={image} class="max-w-150">
+  <Picture
+    src={image}
+    alt="Elshan Ghasimi © Dovile Sermokas"
+    title="Elshan Ghasimi © Dovile Sermokas"
+    formats={["avif", "webp"]}
+    widths={[320, 480, 640, 800, 1024, 1200]}
+    sizes="(max-width: 639px) calc(100vw - 40px), 600px"
+    class="h-full w-full object-cover"
+  />
+</LQIPImageWrapper>
+
+## Elshan Ghasimi
+
+Elshan Ghasimi (geb. 1981 in Isfahan/Iran) ist Virtuosin der persischen Langhalslaute Tar und Setar und der klassischen persischen Kunstmusik, Komponistin, Performance-Künstlerin und Pädagogin. Sie arbeitet in Begegnungsräumen von Tradition und Moderne, West und Ost, Musik und anderen Kunstformen. Sprache, Musik, Körperlichkeit und dramatischer Ausdruck als Teil eines kulturellen Ganzen bilden die Grundlage ihres Schaffens, das sich auch den bildenden Künsten öffnet – wie in ihrem Alben-, Konzert- und Ausstellungszyklus Elies Miniatures, in dem sie nachgelassene Objekte musikalisch erfahrbar macht.
+
+Ghasimis Zugang ist wesentlich durch die Tradition und Praxis des Radif geprägt, dem Repertoire der klassischen persischen Musik, das durch jahrelange Vertiefung und Verinnerlichung vermittelt wird. Sie interpretiert dieses Repertoire als erste Person seit vielen Jahrzehnten und als erste Musikerin überhaupt in einem groß dimensionierten Projekt neu.
+
+Ihre musikalische Ausbildung begann im Alter von neun Jahren bei Majid Vasefi und Reza Vohdani, bevor sie ihre Studien am Teheraner Konservatorium für Musik bei Fariborz Azizi fortsetzte. Sie verfeinerte ihr Können weiter unter der Anleitung der renommierten Meister Houshang Zarif und Hossein Alizadeh. Mit 17 Jahren wurde sie das jüngste Mitglied des _Iranian National Orchestra_ unter der Leitung von Farhad Fakhreddini, während sie ihre Studien an der _Teheran University of Arts and Architecture_ fortsetzte.
+
+Während ihres Studiums vertiefte Ghasimi ihr Wissen über iranische Philosophie, Literatur und Poesie, den Radif, Improvisation sowie das Tar-Spiel bei Meistern wie Mohammad Reza Lotfi, Dariush Pirniakan und Dariush Talai. Die zweisprachig mit Farsi und Aserbaidschanisch aufgewachsene Musikerin ergänzte in Baku ihre Ausbildung um ein Studium der kaukasischen Tar und des Mugham, dem Repertoire der klassischen aserbaidschanischen Musik.
+
+Seit 2016 lebt sie in Deutschland, wo sie als Solistin auftritt, komponiert und mit renommierten Ensembles wie _Concerto Köln_ musiziert. Ihr Schaffen verbindet das persische musikalische Erbe mit verschiedenen Musikgenres, darunter zeitgenössische klassische Musik, Jazz, experimentelle Musik und Alte Musik.
+
+---

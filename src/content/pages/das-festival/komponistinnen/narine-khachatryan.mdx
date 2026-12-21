@@ -1,0 +1,23 @@
+import { Picture } from "astro:assets";
+
+import image from "./narine-khachatryan.jpg";
+
+import LQIPImageWrapper from "@/components/LQIPImageWrapper.astro";
+
+<LQIPImageWrapper image={image} class="max-w-150">
+  <Picture
+    src={image}
+    alt="Narine Khachatryan © Evangelisch im Münchner Norden"
+    title="Narine Khachatryan © Evangelisch im Münchner Norden"
+    formats={["avif", "webp"]}
+    widths={[320, 480, 640, 800, 1024, 1200]}
+    sizes="(max-width: 639px) calc(100vw - 40px), 600px"
+    class="h-full w-full object-cover"
+  />
+</LQIPImageWrapper>
+
+## Narine Khachatryan
+
+Narine Khachatryan studierte am staatlichen Komitas Konservatorium und vervollständigte ihre Studien als Komponistin bei Thomas Buchholz und an der Hochschule für Musik und Theater München bei Hans Jürgen von Bose. Sie ist Preisträgerin der Bayerischen Kompositionspreis 2024, des 32. Siegburger Kompositionswettbewerbs, des Bialas Wettbewerbs und der Händel-Festspiele. Sie erhielt Stipendien des DAAD, der Hauser-Hermann-Gitarren-Stiftung, Kompositionsaufträge von der Landeshauptstadt München, dem via-nova-chor, des Siemens Arts Programms, des Young Euro Classic 2011, der Kasseler Musiktage und musica femina münchen.
+
+---

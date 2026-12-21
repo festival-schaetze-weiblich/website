@@ -1,0 +1,27 @@
+import { Picture } from "astro:assets";
+
+import image from "./johanna-kinkel.jpg";
+
+import LQIPImageWrapper from "@/components/LQIPImageWrapper.astro";
+
+<LQIPImageWrapper image={image} class="max-w-150">
+  <Picture
+    src={image}
+    alt="Johanna Kinkel"
+    title="Johanna Kinkel"
+    formats={["avif", "webp"]}
+    widths={[320, 480, 640, 800, 1024, 1200]}
+    sizes="(max-width: 639px) calc(100vw - 40px), 600px"
+    class="h-full w-full object-cover"
+  />
+</LQIPImageWrapper>
+
+## Johanna Kinkel
+
+Johanna Mockel (1810–1858), verheiratete Kinkel, war eine deutsche Komponistin, Pianistin, Musikpädagogin und Schriftstellerin. Sie wurde in Bonn geboren und erhielt ab ihrem zwölften Lebensjahr Klavierunterricht bei Franz Anton Ries, einem ehemaligen Lehrer Ludwig van Beethovens. Ihre erste Komposition war die _Vogelkantate_, die sie für einen Bonner Gesangskreis schrieb. Nach einer unglücklichen und von Misshandlungen geprägten ersten Ehe mit dem Musikalienhändler Johann Paul Mathieux gelang es ihr, sich als Musikerin selbstständig zu etablieren. Von 1836 bis 1839 lebte sie in Berlin, wo sie ihre musikalische Ausbildung bei Wilhelm Taubert vertiefte, als Klavierlehrerin arbeitete und Kontakte zu Felix Mendelssohn, Fanny Hensel und Bettina von Arnim knüpfte.
+
+Nach ihrer Rückkehr nach Bonn lernte sie den Theologen und Schriftsteller Gottfried Kinkel kennen, den sie 1843 heiratete. Gemeinsam gründeten sie den literarischen Kreis und die Zeitschrift _Der Maikäfer_. Johanna Kinkel komponierte Lieder, Chor- und Klavierwerke, leitete Chöre und veröffentlichte literarische und musikpädagogische Schriften. Während der Revolution von 1848/49 engagierte sie sich für die demokratische Bewegung.
+
+Nach der Verhaftung ihres Mannes organisierte sie dessen Flucht aus der Festung Spandau. Anschließend emigrierte die Familie nach London, wo Johanna Kinkel weiterhin den Lebensunterhalt durch Musikunterricht und schriftstellerische Arbeit sicherte. Sie starb 1858 in London nach einem Sturz aus einem Fenster – ob Suizid oder Unfall ist bis heute ungeklärt.
+
+---

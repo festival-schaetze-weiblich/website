@@ -1,5 +1,45 @@
 ---
+import { getCollection, render } from "astro:content";
+
+import TriangulatedImage from "@/components/TriangulatedImage.astro";
+import heroImage from "@/content/pages/das-festival/komponistinnen/luise-adolpha-le-beau.jpg";
 import Layout from "@/layouts/Layout.astro";
+
+const collection = (await getCollection("pages"))
+  .filter((page) => page.id.startsWith("das-festival/komponistinnen/"))
+  .sort((a, b) => a.id.localeCompare(b.id, "de"));
 ---
 
-<Layout>Das Festival / Komponistinnen</Layout>
+<Layout>
+  <TriangulatedImage
+    image={heroImage}
+    alt="Luise Adolpha Le Beau"
+    title="Luise Adolpha Le Beau"
+    pos="0% 45%"
+    posSm="0% 15%"
+    size={150}
+    sizeSm={180}
+    density={0.6}
+    seed={9}
+  />
+
+  <section class="section-container space-y-8">
+    <h1 class="font-display mb-6 text-3xl whitespace-pre-line">
+      Komponistinnen
+    </h1>
+
+    {collection.map(async (entry) => {
+      const { Content } = await render(entry);
+      const slug = entry.id
+        .split("/")
+        .pop()
+        ?.replace(/\.mdx?$/, "");
+
+      return (
+        <article class="prose-content [&>h2]:mt-4" id={slug}>
+          <Content />
+        </article>
+      );
+    })}
+  </section>
+</Layout>

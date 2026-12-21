@@ -1,0 +1,27 @@
+import { Picture } from "astro:assets";
+
+import image from "./yebba.jpg";
+
+import LQIPImageWrapper from "@/components/LQIPImageWrapper.astro";
+
+<LQIPImageWrapper image={image} class="max-w-150">
+  <Picture
+    src={image}
+    alt="Yebba © Charles Myers"
+    title="Yebba © Charles Myers"
+    formats={["avif", "webp"]}
+    widths={[320, 480, 640, 800, 1024, 1200]}
+    sizes="(max-width: 639px) calc(100vw - 40px), 600px"
+    class="h-full w-full object-cover"
+  />
+</LQIPImageWrapper>
+
+## Yebba
+
+Yebba (eigentlich Abigail Elizabeth Smith, geb. 1995 in West Memphis/USA) ist eine US-amerikanische Sängerin, Songwriterin und Arrangeurin. Sie wuchs in einer religiös geprägten Familie auf und kam früh mit Gospelmusik in Berührung. Zu ihren musikalischen Einflüssen zählen insbesondere die Gospelgruppe The Clark Sisters. Ihren Künstlernamen Yebba erhielt sie von ihrer Mutter: Er ist die rückwärts gelesene Schreibweise ihres Vornamens Abbey.
+
+2016 erregte sie mit einer emotionalen Interpretation ihres eigenen Songs _My Mind_ bei einer Veranstaltung der Konzertreihe Sofar Sounds in New York internationale Aufmerksamkeit. Ein Video des Auftritts ging viral. Im selben Jahr trat sie als Backgroundsängerin mit Chance the Rapper in der Fernsehsendung _Saturday Night Live_ auf. Nach dem Tod ihrer Mutter widmete sie sich verstärkt dem Songwriting und wählte ihren Künstlerinnennamen auch als Femmage an sie.
+
+Yebba arbeitete mit zahlreichen namhaften Künstler:innen zusammen, darunter Ed Sheeran, Sam Smith, Mark Ronson, Stormzy, Robert Glasper und PJ Morton. Für ihren Gesangsbeitrag zu PJ Mortons Interpretation von _How Deep Is Your Love_ erhielt sie 2019 einen Grammy in der Kategorie Best Traditional R&B Performance.
+
+2021 veröffentlichte sie ihr Debütalbum _Dawn_, das von Mark Ronson produziert wurde und sich musikalisch zwischen Soul, R&B, Pop und Jazz bewegt. Im März 2026 erschien ihr zweites Studioalbum _Jean_, das sie gemeinsam mit dem Produzenten John Rooney entwickelte und das nach ihrer verstorbenen Großmutter benannt ist. Yebba zählt zu den markanten Stimmen des zeitgenössischen Soul und verbindet virtuose Gesangstechnik mit einer ausgeprägten emotionalen Ausdruckskraft.

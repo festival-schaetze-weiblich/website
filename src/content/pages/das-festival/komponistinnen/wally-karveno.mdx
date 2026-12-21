@@ -1,0 +1,29 @@
+import { Picture } from "astro:assets";
+
+import image from "./wally-karveno.jpg";
+
+import LQIPImageWrapper from "@/components/LQIPImageWrapper.astro";
+
+<LQIPImageWrapper image={image} class="max-w-150">
+  <Picture
+    src={image}
+    alt="Wally Karveno"
+    title="Wally Karveno"
+    formats={["avif", "webp"]}
+    widths={[320, 480, 640, 800, 1024, 1200]}
+    sizes="(max-width: 639px) calc(100vw - 40px), 600px"
+    class="h-full w-full object-cover"
+  />
+</LQIPImageWrapper>
+
+## Wally Karveno
+
+Wally Karveno geb. Loewenthal (1914–2015) war eine deutsch-französische Pianistin, Organistin und Komponistin. Darüber hinaus war sie Klavierpädagogin, Lyrikerin und Autorin. Sie wuchs zweisprachig in einer deutsch-französischen Musikerfamilie auf. Bereits im Alter von vier Jahren begann sie Klavier zu spielen. Mit 13 Jahren trat sie erstmals öffentlich als Solistin mit Robert Schumanns Klavierkonzert auf.
+
+Nach dem frühen Tod ihres Vaters und gesundheitlichen Problemen, die beide Arme betrafen, musste sie ihre pianistische Konzerttätigkeit zunächst unterbrechen. Sie wandte sich dem Theater zu und gehörte 1931/32 als jüngstes Mitglied dem Ensemble des Preußischen Staatstheaters am Berliner Gendarmenmarkt an. 1933 übersiedelte sie nach Paris. Während des Zweiten Weltkriegs wurde sie als deutsche Staatsangehörige im französischen Internierungslager Camp de Gurs festgehalten. Nach ihrer Entlassung arbeitete sie in Limoges als Organistin und Klavierlehrerin. 1941 entstand dort unter anderem ihr _Concertino für Klavier und Kammerorchester_ op. 28.
+
+Nach dem Krieg nahm sie den Künstlernamen Wally Karveno an, erwarb die französische Staatsbürgerschaft und ließ sich dauerhaft in Paris nieder. Sie entwickelte eine vielseitige Tätigkeit als Pianistin, Komponistin und Musikpädagogin und trat unter anderem in Frankreich, Deutschland, den Benelux-Staaten und den USA auf. Ihr kompositorisches Werk umfasst Klaviermusik, Kammermusik und Vokalwerke. Daneben widmete sie sich der Verbindung von Musik und Literatur und veröffentlichte eigene lyrische und prosaische Texte. 2012 erschien ihre autobiografische Schrift _Madame Quelqu'un_.
+
+Für ihre Verdienste wurde sie unter anderem mit dem französischen Orden _Ordre des Palmes Académiques_ und dem _Ordre national du Mérite_ ausgezeichnet. Noch im hohen Alter gab sie Konzerte. Sie starb im Alter von 100 Jahren in Paris.
+
+---

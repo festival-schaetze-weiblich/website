@@ -1,0 +1,33 @@
+import { Picture } from "astro:assets";
+
+import image from "./amy-beach.jpg";
+
+import LQIPImageWrapper from "@/components/LQIPImageWrapper.astro";
+
+<LQIPImageWrapper image={image} class="max-w-150">
+  <Picture
+    src={image}
+    alt="Amy Beach"
+    title="Amy Beach"
+    formats={["avif", "webp"]}
+    widths={[320, 480, 640, 800, 1024, 1200]}
+    sizes="(max-width: 639px) calc(100vw - 40px), 600px"
+    class="h-full w-full object-cover"
+  />
+</LQIPImageWrapper>
+
+## Amy Beach
+
+Ein kleines hochbegabtes Mädchen, das nicht locker ließ, wurde zu einer Frau, die erst recht nicht aufgab. Amy Beach geb. Cheney (1867–1944) wurde von einer musikalisch zwar begabten, aber restriktiven Mutter vom Klavierspiel abgehalten, was dazu führte, dass die Zweijährige in der ‚Luft‘ improvisierte und komplett in Musik dachte. Erst als die Vierjährige endlich das Klavier anfassen durfte, sorgte ihre Improvisationskunst und ihr musikalisches Denken in Farben – sie war Synästhetikerin – für Verblüffung.
+
+Als sie die Chance bekommen sollte, in Deutschland möglicherweise von Clara Schumann unterrichtet zu werden, blockten ihre Eltern ab. In Boston verbleibend blickte die Jugendliche neidvoll, aber bewundernd auf andere Komponistinnen wie Teresa Carreño, die ungehindert auf Tournee gehen konnten. 1883 veröffentlichte Amy Beach ihre erste Komposition und brillierte als Pianistin mit dem Klavierkonzert g-Moll von Ignaz Moscheles – ihr bejubelter öffentlicher Durchbruch, der jäh erneut unterbunden wurde, weil die 16Jährige mit einem 20 Jahre älteren Mann zwangsverheiratet wurde. Daran angeknüpft die Bedingung, dass sie ihre öffentlichen Auftritte drastisch reduzieren musste und nur unter dem Namen ihres Mannes auftreten durfte.
+
+In diesem ‚goldenen Käfig‘ wurde sie jedoch von ihm bestärkt, ihre Kompositionstechnik zu vervollkommnen und nahm weiteren Unterricht. Mit ihrer Messe in Es-Dur, die sie 1892 in Boson uraufführte, wurde sie mit Cherubini und Bach verglichen. Durch den Erfolg ihrer _Gaelic Symphony_ (1896) wurde sie als jüngstes Mitglied in den bislang rein männlichen Kreis der _Boston Six_ aufgenommen.
+
+Nachdem ihr Ehemann 1910 und 1911 dann auch ihre Mutter gestorben war, war Amy Beach endlich frei und brach unmittelbar danach zu ihrer eigenen Europa-Tournee auf, wo sie in Dresden, Leipzig und München konzertierte und Kritiker ihr Wirken begeistert als „eine vom Genie berührte musikalische Natur“ schilderten. Ihre Sinfonie wurde als Standardwerk mehrerer namhafter Orchester aufgenommen.
+
+Nach einer umfangreichen USA-Tournee konnte sie unabhängig als Komponistin arbeiten, wurde zur Präsidentin der _Society of American Women Composers_ und vertrat mit dem Ehrentitel _Dean of American Women Composers_ alle US-amerikanischen Komponistinnen. Bis 1932 arbeitete sie aktiv für mehr Geschlechtergerechtigkeit in der Musik.
+
+Als Amy Beach 1944 an den Folgen einer Herzerkrankung starb, wurde ihr Werk recht schnell ‚vergessen‘ und verschwand aus den Programmen – bis sie und ihr Werk in den 1980er Jahren im Zuge der Forschungen der Frauenmusikbewegung wiederentdeckt wurde.
+
+---

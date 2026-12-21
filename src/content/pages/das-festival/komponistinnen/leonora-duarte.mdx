@@ -1,0 +1,27 @@
+import { Picture } from "astro:assets";
+
+import image from "./leonora-duarte.jpg";
+
+import LQIPImageWrapper from "@/components/LQIPImageWrapper.astro";
+
+<LQIPImageWrapper image={image} class="max-w-150">
+  <Picture
+    src={image}
+    alt="Leonora Duarte"
+    title="Leonora Duarte"
+    formats={["avif", "webp"]}
+    widths={[320, 480, 640, 800, 1024, 1200]}
+    sizes="(max-width: 639px) calc(100vw - 40px), 600px"
+    class="h-full w-full object-cover"
+  />
+</LQIPImageWrapper>
+
+## Leonora Duarte
+
+Leonora Duarte (1610–um 1678) war eine flämische Komponistin und Musikerin portugiesisch-jüdischer Herkunft. Sie wurde in Antwerpen in eine wohlhabende Kaufmanns- und Kunstsammlerfamilie hineingeboren, die nach der Flucht vor der portugiesischen Inquisition in den spanischen Niederlanden lebte. Im Elternhaus wurde intensiv musiziert; Leonora erhielt eine umfassende musikalische Ausbildung in Cembalo, Laute und Viola da Gamba sowie Kompositionsunterricht.
+
+Gemeinsam mit ihren Geschwistern veranstaltete sie im Familienhaus regelmäßig musikalische Abende, die zahlreiche Diplomaten, Dichter und Musiker anzogen. Das Haus der Duartes entwickelte sich zu einem bedeutenden kulturellen Treffpunkt Antwerpens.
+
+Von Leonora Duarte sind sieben fünfstimmige _Sinfonias_ für Gambenconsort überliefert, die sich stilistisch an der englischen Consort-Musik des späten 16. und frühen 17. Jahrhunderts orientieren. Sie gelten als die einzigen bekannten Werke für Gambenensemble, die im 17. Jahrhundert von einer Frau komponiert wurden. Die Handschrift befindet sich heute in der Bibliothek des Christ Church College in Oxford. Da sie als jüdische Frau weder kirchliche noch höfische Kompositionsaufträge erhielt, spielte sich ihr musikalisches Wirken vor allem im privaten und gesellschaftlichen Umfeld ab.
+
+---

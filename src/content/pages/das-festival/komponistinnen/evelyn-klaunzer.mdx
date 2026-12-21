@@ -1,0 +1,25 @@
+import { Picture } from "astro:assets";
+
+import image from "./evelyn-klaunzer.avif";
+
+import LQIPImageWrapper from "@/components/LQIPImageWrapper.astro";
+
+<LQIPImageWrapper image={image} class="max-w-150">
+  <Picture
+    src={image}
+    alt="Evelyn Klaunzer"
+    title="Evelyn Klaunzer"
+    formats={["avif", "webp"]}
+    widths={[320, 480, 640, 800, 1024, 1200]}
+    sizes="(max-width: 639px) calc(100vw - 40px), 600px"
+    class="h-full w-full object-cover"
+  />
+</LQIPImageWrapper>
+
+## Evelyn Klaunzer
+
+Evelyn Klaunzer stammt aus Oberösterreich und genoss ihre Ausbildung an der Universität „Mozarteum“ in Salzburg. Nach ihrem Abschluss mit Mag.art verschlug es sie 2007 nach Duisburg in Nordrhein-Westfahlen. Dort unterrichtet sie Querflöte und Gesang und schreibt Arrangements, Musikbearbeitungen und Eigenkompositionen.
+
+Hauptsächlich umfasst ihr Repertoire Literatur für kleine Ensembles: sowohl Vokalmusik als auch für Bläser- oder Streicher, aber auch Werke für Chöre, Sinfonieorchester, Blasorchester und Kammerorchester. Ungewöhnliche Besetzungen sind in ihrer Arbeit keine Seltenheit.
+
+---

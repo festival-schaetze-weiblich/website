@@ -1,0 +1,27 @@
+import { Picture } from "astro:assets";
+
+import image from "./carola-bauckholt.jpg";
+
+import LQIPImageWrapper from "@/components/LQIPImageWrapper.astro";
+
+<LQIPImageWrapper image={image} class="max-w-150">
+  <Picture
+    src={image}
+    alt="Carola Bauckholt © Astrid Ackermann"
+    title="Carola Bauckholt © Astrid Ackermann"
+    formats={["avif", "webp"]}
+    widths={[320, 480, 640, 800, 1024, 1200]}
+    sizes="(max-width: 639px) calc(100vw - 40px), 600px"
+    class="h-full w-full object-cover"
+  />
+</LQIPImageWrapper>
+
+## Carola Bauckholt
+
+Carola Bauckholt (geb. 1959) ist eine deutsche Komponistin, Verlegerin und Intermedia-Künstlerin, deren Arbeit Wahrnehmung, Verstehen und geräuschhafte Klänge in den Mittelpunkt stellt. Nach mehrjähriger Mitarbeit am Theater am Marienplatz in Krefeld studierte sie von 1978 bis 1984 Komposition und Neues Musiktheater bei Mauricio Kagel an der Hochschule für Musik und Tanz Köln (1981–1984 auch dessen Assistentin).
+
+1985 gründete sie gemeinsam mit Caspar Johannes Walter den Thürmchen Verlag und 1991 das Thürmchen Ensemble. Von 2015 bis 2024 war sie Professorin für Komposition (Schwerpunkt zeitgenössisches Musiktheater) an der Anton Bruckner Privatuniversität in Linz. Seit 2013 ist sie Mitglied der Akademie der Künste Berlin und leitet dort seit 2021 als Direktorin die Sektion Musik; zudem gehört sie der Nordrhein-Westfälischen Akademie der Wissenschaften und der Künste an.
+
+Bauckholt verbindet konzertante Musik, Musiktheater und visuelle Kunst und nutzt häufig erweiterte Spieltechniken sowie Alltagsgegenstände (etwa Kieselsteine, Knackfrösche oder Kassettenhüllen). Zu ihren bekannten Arbeiten zählen _grave_ (1982), _hellhörig_, _Aus dem Geröll_, _Pacific Time_ (2022) und _Crank and cloud_ (2024).
+
+---

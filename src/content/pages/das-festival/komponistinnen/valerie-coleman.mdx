@@ -1,0 +1,27 @@
+import { Picture } from "astro:assets";
+
+import image from "./valerie-coleman.jpg";
+
+import LQIPImageWrapper from "@/components/LQIPImageWrapper.astro";
+
+<LQIPImageWrapper image={image} class="max-w-150">
+  <Picture
+    src={image}
+    alt="Valerie Coleman © Kia Caldwell"
+    title="Valerie Coleman © Kia Caldwell"
+    formats={["avif", "webp"]}
+    widths={[320, 480, 640, 800, 1024, 1200]}
+    sizes="(max-width: 639px) calc(100vw - 40px), 600px"
+    class="h-full w-full object-cover"
+  />
+</LQIPImageWrapper>
+
+## Valerie Coleman
+
+Die 1970 in Louisville/Kentucky geborene Komponistin und Flötistin hatte als Jugendliche ein ungewöhnliches Hobby – sie schrieb drei vollumfängliche Symphonien unter Zuhilfenahme einer portablen Orgel und gewann als 14-Jährige zahlreiche Preise.
+
+Während ihres Flöten- und Kompositionsstudiums in Boston gründete sie 1996 das Imani Winds Ensemble, in dem sich US-amerikanische und südafrikanische Musiker:innen zusammenfanden, um besonders Werke von unterrepräsentierten nicht-europäischen zeitgenössischen Komponist:innen aufzuführen.
+
+2005 und 2025 wurden ihre Werke beziehungsweise Alben jeweils für einen Grammy nominiert. Sie beschäftigen sich besonders mit der Schönheit der Natur, aber auch deren Zerstörung durch den Menschen. Derzeit unterrichtet sie Komposition an der Juilliard School in New York City.
+
+---

@@ -1,0 +1,31 @@
+import { Picture } from "astro:assets";
+
+import image from "./pauline-viardot-garcia.jpg";
+
+import LQIPImageWrapper from "@/components/LQIPImageWrapper.astro";
+
+<LQIPImageWrapper image={image} class="max-w-150">
+  <Picture
+    src={image}
+    alt="Pauline Viardot-Garcia"
+    title="Pauline Viardot-Garcia"
+    formats={["avif", "webp"]}
+    widths={[320, 480, 640, 800, 1024, 1200]}
+    sizes="(max-width: 639px) calc(100vw - 40px), 600px"
+    class="h-full w-full object-cover"
+  />
+</LQIPImageWrapper>
+
+## Pauline Viardot-Garcia
+
+Pauline Viardot-García (1821–1910) war eine französische Mezzo-Sopranistin, Komponistin, Pianistin und Gesangspädagogin spanischer Herkunft. Sie entstammte einer bedeutenden Musikerfamilie: Ihr Vater war der spanische Tenor und Gesangspädagoge Manuel García, ihre Mutter die Sängerin Joaquina Sitchez. Die Operntruppe der Garcías brachte als erste Mozarts Opern in den USA zur Aufführung. Paulines ältere Schwester war die berühmte Opernsängerin Maria Malibran, die mit erst 28 Jahren tragisch an den Folgen eines Reitunfalls starb.
+
+Pauline Viardot erhielt eine umfassende musikalische Ausbildung, unter anderem bei Franz Liszt am Klavier und bei ihrem Vater im Gesang. 1839 debütierte sie in London und entwickelte sich rasch zu einer der bedeutendsten Sängerinnen ihrer Zeit. Sie trat auf den großen europäischen Opernbühnen auf und arbeitete mit Komponisten wie Giacomo Meyerbeer, Hector Berlioz, Frédéric Chopin und Charles Gounod zusammen. Besonders eng war ihre Verbindung zu Clara und Robert Schumann sowie zu Johannes Brahms. Clara Schumann wurde zu einer ihrer besten Freundinnen.
+
+Neben ihrer Gesangskarriere komponierte Viardot zahlreiche Lieder, Klavierstücke, Kammermusikwerke und mehrere Operetten, häufig für ihren privaten musikalischen Salon in Baden-Baden, wo sich die Welt-Elite nicht nur zum Kuren traf. Ins große Wohnzimmer ihres Hauses hatte sie sich eine Orgel einbauen lassen, auf der sie leidenschaftlich zum Besten gab. Genauer gesagt machte ihre Anwesenheit die Stadt Baden-Baden erst zum Hot Spot und Place-to-be, wo man unbedingt sein musste, wenn man etwas auf sich hielt.
+
+Zu ihren bekanntesten Bühnenwerken zählt _Le dernier sorcier_ (1867), ein musikalisches Märchen nach einem Text von Iwan Turgenjew. Mit ihrer außergewöhnlichen musikalischen Vielseitigkeit und ihrer pädagogischen Arbeit beeinflusste sie nachhaltig das europäische Musikleben des 19. Jahrhunderts. Sie unterrichtete zahlreiche Sängerinnen und Sänger und unterhielt einen bedeutenden musikalischen Salon, in dem sich Künstler und Intellektuelle aus ganz Europa begegneten.
+
+Pauline Viardot-García gehört zu den herausragenden Musikerinnen des 19. Jahrhunderts, deren Bedeutung weit über ihre Karriere als Opernsängerin hinausging.
+
+---

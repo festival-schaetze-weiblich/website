@@ -1,0 +1,27 @@
+import { Picture } from "astro:assets";
+
+import image from "./isabella-leonarda.jpg";
+
+import LQIPImageWrapper from "@/components/LQIPImageWrapper.astro";
+
+<LQIPImageWrapper image={image} class="max-w-150">
+  <Picture
+    src={image}
+    alt="Isabella Leonarda"
+    title="Isabella Leonarda"
+    formats={["avif", "webp"]}
+    widths={[320, 480, 640, 800, 1024, 1200]}
+    sizes="(max-width: 639px) calc(100vw - 40px), 600px"
+    class="h-full w-full object-cover"
+  />
+</LQIPImageWrapper>
+
+## Isabella Leonarda
+
+Isabella Leonarda (1620–1704) war eine italienische Komponistin und Nonne aus Novara. Im Alter von 16 Jahren trat sie in das Ursulinenkloster Collegio di Sant’Orsola ein, wo sie bis zu ihrem Tod lebte. Ihre musikalische Ausbildung erhielt sie vermutlich bei Gasparo Casati, dem Kapellmeister des Novaraer Doms. Neben ihrer kompositorischen Tätigkeit übernahm sie wichtige Leitungsämter im Kloster und gab ihren Mitschwestern Musikunterricht.
+
+Leonarda gehörte zu den produktivsten Komponistinnen des italienischen Barock. Sie veröffentlichte im Laufe ihres Lebens 20 Sammlungen mit mehr als 200 Werken, darunter Messen, Motetten, Psalmen, Litaneien und Vespermusik. Eine besondere Bedeutung besitzt ihre Sammlung Opus 16 (1693) mit zwölf Instrumentalsonaten für ein bis vier Instrumente und Basso continuo. Damit zählt sie zu den ersten Frauen, die Instrumentalsonaten veröffentlichten. Ihre geistliche Musik verbreitete sich bereits zu Lebzeiten über Italien hinaus und wurde auch in anderen europäischen Ländern rezipiert.
+
+Linda Maria Koldau widmete ihre Forschung besonders Frauen in Klöstern und belegte mit ihrem Buch _Frau – Musik – Kultur_ (2005) auf über 1.000 Seiten, wie reichhaltig und begehrt Musik von geistlichen Frauen in der Frühen Neuzeit war.
+
+---

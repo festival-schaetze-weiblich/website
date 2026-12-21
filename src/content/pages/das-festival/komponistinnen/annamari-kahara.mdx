@@ -1,0 +1,31 @@
+import { Picture } from "astro:assets";
+
+import image from "./annamari-kahara.avif";
+
+import LQIPImageWrapper from "@/components/LQIPImageWrapper.astro";
+
+<LQIPImageWrapper image={image} class="max-w-150">
+  <Picture
+    src={image}
+    alt="Annamari Kähärä © Antti Haanpää"
+    title="Annamari Kähärä © Antti Haanpää"
+    formats={["avif", "webp"]}
+    widths={[320, 480, 640, 800, 1024, 1200]}
+    sizes="(max-width: 639px) calc(100vw - 40px), 600px"
+    class="h-full w-full object-cover"
+  />
+</LQIPImageWrapper>
+
+## Annamari Kähärä
+
+ist eine finnische Komponistin, Pianistin, Sängerin und Dirigentin. Ihre musikalische Laufbahn begann sie als Mitglied des Gesangstrios _How Many Sisters_, für das sie auch die vokalen Arrangements schrieb. Über zwei Jahre trat das Trio in einer landesweit ausgestrahlten Live-Fernsehsendung auf.
+
+Heute komponiert sie vor allem Chor- und Vokalmusik sowie Film- und Theatermusik. Sie arbeitete unter anderem mit dem Tango Orchestra Unto und dem finnischen Vokalensemble Rajaton zusammen, für das sie zehn Alben produzierte. Außerdem leitet sie ihr eigenes Annamari Kähärä Orchestra. Zahlreiche ihrer Chorwerke gelten inzwischen als moderne Klassiker.
+
+Charakteristisch für ihre Musik ist die Verbindung von emotionaler Ausdruckskraft, eingängigen Melodien, vokaler Vielfalt und Improvisation. Ihre Kompositionen entstehen häufig aus der Beschäftigung mit Gedichten und literarischen Texten.
+
+Ein wesentlicher Schwerpunkt ihres Schaffens ist das gesellschaftspolitische Engagement: Sie thematisiert Frauenrechte, Gleichberechtigung, Rassismus, Menschenrechte und Umweltschutz. Besonders hervorzuheben ist ihre Musik zum preisgekrönten Dokumentarfilm _Armotonta menoa – hoivatyön lauluja_ (2022), der die Missstände in der finnischen Altenpflege behandelt. Dafür vertonte sie unter anderem geheime Erfahrungsberichte von Pflegekräften. Auch ihr jährlich organisiertes großes Konzert zum Internationalen Frauentag in Helsinki ist ein wichtiges Projekt, das zahlreiche Künstlerinnen einbezieht.
+
+Annamari Kähärä versteht Musik als Mittel, Menschen miteinander zu verbinden, gesellschaftliche Probleme hörbar zu machen und Veränderungen anzustoßen.
+
+---

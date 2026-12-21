@@ -1,0 +1,27 @@
+import { Picture } from "astro:assets";
+
+import image from "./maria-theresia-paradis.jpg";
+
+import LQIPImageWrapper from "@/components/LQIPImageWrapper.astro";
+
+<LQIPImageWrapper image={image} class="max-w-150">
+  <Picture
+    src={image}
+    alt="Maria Theresia Paradis © The Guardian"
+    title="Maria Theresia Paradis © The Guardian"
+    formats={["avif", "webp"]}
+    widths={[320, 480, 640, 800, 1024, 1200]}
+    sizes="(max-width: 639px) calc(100vw - 40px), 600px"
+    class="h-full w-full object-cover"
+  />
+</LQIPImageWrapper>
+
+## Maria Theresia Paradis
+
+Als blinde Pianistin war Maria Theresia Paradis im 18. Jahrhundert eine Besonderheit – und eine echte Meisterin am Klavier. Ihr Talent nahm sie mit auf eine ganz besondere, fast dreijährige Konzertreise von Wien aus durch ganz Europa, auch über München. Besonders durch die Behandlungsversuche durch Franz Anton Mesmer – was tatsächlich zu einem kurzfristigen Sehen führte – wurde sie weit über Österreich hinaus bekannt. Kein Geringerer als Wolfgang Amadé Mozart widmete ihr aus Begeisterung heraus ein eigenes Klavierkonzert, sein KV 456.
+
+Ausschließlich Maria Theresia Paradis und ihrer „Schreibmaschine” ist es zu verdanken, dass es die heutige Blindenschrift überhaupt gibt. Sie war der Anlass, dass Valentin Haüy nach einer Begegnung nach einem Konzertbesuch in Paris die erste Blindenschule der Welt gründete. Als einzig erhaltenes Bühnenwerk können wir noch das Singspiel _Der Schulkandidat_ mit der daraus überlieferten wunderbaren Ouvertüre erleben sowie eines der berühmtesten Werke besonders für Cello, ihre _Sicilienne_, die auch bei der Hochzeit von Prinz Harry mit Meghan Markle um die Welt ging.
+
+Maria Theresia Paradis gründete in Wien ihre eigene Musikschule, in der sie blinde und sehende Kinder unterrichtete, starb aber verarmt mit 64 Jahren. Ihr Grab auf dem St. Marxer Friedhof ist wie das ihres Kollegen Wolfgang Amadé Mozart heute verschollen. Auch wenn viele ihrer Werke verloren gegangen sind, bleibt ihre Geschichte bis heute eine wunderbare Inspiration.
+
+---

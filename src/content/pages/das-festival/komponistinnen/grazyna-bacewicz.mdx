@@ -1,0 +1,27 @@
+import { Picture } from "astro:assets";
+
+import image from "./grazyna-bacewicz.jpg";
+
+import LQIPImageWrapper from "@/components/LQIPImageWrapper.astro";
+
+<LQIPImageWrapper image={image} class="max-w-150">
+  <Picture
+    src={image}
+    alt="Grażyna Bacewicz © Andrzej Zborski"
+    title="Grażyna Bacewicz © Andrzej Zborski"
+    formats={["avif", "webp"]}
+    widths={[320, 480, 640, 800, 1024, 1200]}
+    sizes="(max-width: 639px) calc(100vw - 40px), 600px"
+    class="h-full w-full object-cover"
+  />
+</LQIPImageWrapper>
+
+## Grażyna Bacewicz
+
+Die 1909 in Lodz geborene Komponistin wurde früh von ihrem Vater in den Fächern Klavier, Violine und Komposition unterrichtet und schuf ihr erstes werk im Alter von 13 Jahren. Nach einem Studium an der Musikakademie Warschau studierte sie Anfang der 1930er Jahre bei Nadia Boulanger, lehrte danach am Konservatorium in ihrer Geburtsstadt, spezialisierte sich aber auf das Violinspiel. Als Konzertmeisterin des Orchesters des Polnischen Rundfunks konnte sie vor dem Zweiten Weltkrieg in ganz Europa auftreten.
+
+Während der Besetzung Polens durch Nazi-Deutsche beteiligte sie sich im polnischen Untergrund am Widerstand. Ein Autounfall Anfang der 1950er Jahre führte dazu, dass sie das Konzertspiel aufgeben musste, agierte aber weiter in verschiedenen Wettbewerbjurys, als musikalische Botschafterin Polens in ganz Europa und erhielt zahlreiche Preise für ihr außerordentliches Schaffen.
+
+Trotz depressiver Phasen und dem Tod ihres Ehemannes 1963 lehrte sie als ordentliche Professorin weiter an der Musikhochschule Warschau, ehe sie 1969 an einem Herzinfarkt starb. Ihr letztes Werk – ein Ballett nach einem Theaterstück Picassos – blieb unvollendet. Sie war nach Maria Szymanowska (1789–1831) die erste polnische Komponistin und Musikerin, die internationalen Ruhm und Anerkennung erfuhr.
+
+---

@@ -1,0 +1,27 @@
+import { Picture } from "astro:assets";
+
+import image from "./claude-arrieu.jpg";
+
+import LQIPImageWrapper from "@/components/LQIPImageWrapper.astro";
+
+<LQIPImageWrapper image={image} class="max-w-150">
+  <Picture
+    src={image}
+    alt="Claude Arrieu"
+    title="Claude Arrieu"
+    formats={["avif", "webp"]}
+    widths={[320, 480, 640, 800, 1024, 1200]}
+    sizes="(max-width: 639px) calc(100vw - 40px), 600px"
+    class="h-full w-full object-cover"
+  />
+</LQIPImageWrapper>
+
+## Claude Arrieu
+
+Die 1903 in Paris geborene Komponistin studierte am Pariser Konservatorium und gewann 1932 den 1er Prix de Composition. Bis 1947 arbeitete sie hauptsächlich für den französischen Rundfunk.
+
+Sie war Wegbereiterin der _Musique concrète_ – eine Kompositionstechnik, bei der mit auf Tonträger aufgenommenen Klängen komponiert wird. Unter ihren rund 400 Werken, in denen sie fast alle Gattungen bediente, finden sich über 30 Filmmusik- und 40 Rundfunkpartituren. Zwar experimentierte sie auch mit elektronischer Musik, fand dazu jedoch keinen Zugang.
+
+Als sie 1990 in Paris starb, hinterließ sie 12 Opern und eine große Anzahl an Stücken für verschiedene kammermusikalische Besetzungen für den Musikunterricht.
+
+---

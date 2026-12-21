@@ -1,0 +1,29 @@
+import { Picture } from "astro:assets";
+
+import image from "./luise-adolpha-le-beau.jpg";
+
+import LQIPImageWrapper from "@/components/LQIPImageWrapper.astro";
+
+<LQIPImageWrapper image={image} class="aspect-3/2 max-w-150">
+  <Picture
+    src={image}
+    alt="Luise Adolpha Le Beau"
+    title="Luise Adolpha Le Beau"
+    formats={["avif", "webp"]}
+    widths={[320, 480, 640, 800, 1024, 1200]}
+    sizes="(max-width: 639px) calc(100vw - 40px), 600px"
+    class="h-full w-full object-cover"
+  />
+</LQIPImageWrapper>
+
+## Luise Adolpha Le Beau
+
+Luise Adolpha Le Beau (1850–1927) erhielt bereits von ihrem fünften Lebensjahr an Klavierunterricht vom Vater, einem musikalischen Offizier; ab 1857 folgte Geigenunterricht. Nach dem Umzug von ihrem Geburtsort Rastatt nach Karlsruhe studierte sie von 1866 bis 1869 bei Wilhelm Kalliwoda und Anton Haizinger. Nach ihrem Debüt 1867 gab sie Konzerte und unterrichtete ab 1870 Klavier und Gesang.
+
+Seit 1865 komponierte sie, zunächst Kammermusik, aber auch große Werke wie das Oratorium _Ruth_ (UA 1883 München), das Klavierkonzert op. 37, die Oper _Hadumoth_ (UA 1893 Baden-Baden) und die Sinfonie op. 41 – romantisch geprägt, mit Anklängen an Brahms, Chopin, Mendelssohn und Robert Schumann.
+
+1873 wurde sie Schülerin Clara Schumanns in Baden-Baden, allerdings für nur einen Sommer. Anschließend tourte sie erfolgreich durch die Niederlande. Mit einem Umzug zusammen mit ihren Eltern nach München erfolgte ihre Weiterbildung bei Josef Gabriel Rheinberger und Franz Lacher und darauf ihre produktivsten Jahre als Komponistin. Ihre Werke waren auch in Sydney und Konstantinopel gefragt.
+
+Nach einem Aufenthalt in Berlin (1890–1893) ließ sie sich mit ihren Eltern in Baden-Baden nieder. Nach deren Tod gab sie 1904 ihre Karriere auf. Seit 1868 war sie gelegentlich als Musikkritikerin tätig – für die Badische Landeszeitung, oder die Allgemeine Deutsche Musikzeitung. Am bemerkenswertesten sind jedoch ihre in Druck erschienenen Memoiren als bedeutende Zeugnisse ihres Schaffens und der Wahrnehmung in ihrer Zeit.
+
+---

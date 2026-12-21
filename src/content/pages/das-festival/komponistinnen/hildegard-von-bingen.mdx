@@ -1,0 +1,29 @@
+import { Picture } from "astro:assets";
+
+import image from "./hildegard-von-bingen.jpg";
+
+import LQIPImageWrapper from "@/components/LQIPImageWrapper.astro";
+
+<LQIPImageWrapper image={image} class="max-w-150">
+  <Picture
+    src={image}
+    alt="Hildegard von Bingen"
+    title="Hildegard von Bingen"
+    formats={["avif", "webp"]}
+    widths={[320, 480, 640, 800, 1024, 1200]}
+    sizes="(max-width: 639px) calc(100vw - 40px), 600px"
+    class="h-full w-full object-cover"
+  />
+</LQIPImageWrapper>
+
+## Hildegard von Bingen
+
+Hildegard von Bingen (1098–1179) war Benediktinerin, Mystikerin, Theologin, Dichterin und Komponistin. Bereits als Kind kam sie zur religiösen Erziehung in ein Kloster und gründete später eigene Klöster auf dem Rupertsberg bei Bingen und in Eibingen. Durch ihre visionären Schriften, Predigtreisen und ihren umfangreichen Briefwechsel mit geistlichen und weltlichen Persönlichkeiten erlangte sie überregionale Bekanntheit.
+
+Als Komponistin schuf sie eine umfangreiche Sammlung geistlicher Gesänge, die sie unter anderem in der _Symphonia armonie celestium revelationum_ zusammenfasste. Ihre Musik zeichnet sich durch weit ausschwingende Melodielinien, ungewöhnliche Tonumfänge und eine eigenständige musikalische Ausdruckskraft aus, die sich von anderen Gregorianischen Chorälen ihrer Zeit abhebt.
+
+Mit dem _Ordo Virtutum_ verfasste sie zudem ein geistliches Singspiel, das als eines der frühesten erhaltenen liturgischen Musikdramen überhaupt gilt. Allerdings fiel sie damit in Ungnade, da sie ihre Nonnen mit offenen Haaren um den Altar tanzen ließ – der Besuch, der dieses Spektakel entsetzt zu sehen bekam, berichtete davon umgehend dem Papst, der gegen Hildegards umwerfendes Selbstbewusstsein aber keine Chance hatte.
+
+Neben ihrer musikalischen Tätigkeit verfasste Hildegard naturkundliche, medizinische und theologische Werke, darunter _Physica_ und _Causae et Curae_. Ihre Schriften verbinden religiöse Weltdeutung mit Beobachtungen aus Natur und Heilkunde. Sie starb 1179 im Kloster Rupertsberg. 2012 wurde sie von Papst Benedikt XVI. zur Kirchenlehrerin erhoben.
+
+---

@@ -1,0 +1,29 @@
+import { Picture } from "astro:assets";
+
+import image from "./alma-mahler-werfel.jpg";
+
+import LQIPImageWrapper from "@/components/LQIPImageWrapper.astro";
+
+<LQIPImageWrapper image={image} class="max-w-150">
+  <Picture
+    src={image}
+    alt="Alma Mahler-Werfel"
+    title="Alma Mahler-Werfel"
+    formats={["avif", "webp"]}
+    widths={[320, 480, 640, 800, 1024, 1200]}
+    sizes="(max-width: 639px) calc(100vw - 40px), 600px"
+    class="h-full w-full object-cover"
+  />
+</LQIPImageWrapper>
+
+## Alma Mahler-Werfel
+
+Alma Mahler (1879–1964) ist eine der am wenigsten greifbaren Komponistinnen, voller Widersprüche und quecksilbriger Persönlichkeit. In einer teils antisemitischen Familie aufgewachsen, wurde ihr musikalisches Talent zunächst durch ihre zur Sängerin ausgebildete Mutter gefördert, dann aber von ihrem Stiefvater unterdrückt und eine musikalische Karriere verhindert. Von ihrem Schaffen sind nur 17 Lieder überliefert.
+
+Als eines der schönsten Mädchen Wiens geltend, lagen ihr viele Männer zu Füßen, besonders aus der Musik- und Kunstszene. Nach dem Tod ihres Mannes Gustav Mahler heiratete sie den Bauhaus-Gründer Walter Gropius, war zuvor auch mit Oskar Kokoschka liiert, der so von ihr besessen war, dass er eine lebensgroße Puppe als Doppelgängerin Almas anfertigen ließ und diese im Rausch letztendlich enthauptete.
+
+Mit ihrem Ehemann Franz Werfel flüchtete sie 1938 über Mailand nach Marseille, um 1940 New York City zu erreichen. Dort und in Los Angeles führte Alma Mahler-Werfel ihren illustren Salon fort, wurde zusehends aber einsamer. Bis zuletzt inszenierte sie sich in ihrer Wohnung als Wiener Grand Dame.
+
+Laut ihrer Freundin Marietta Torberg sei Alma Mahler-Werfel dennoch “gleichzeitig eine Kloake” gewesen. Nichtsdestotrotz ist ihr zu verdanken, dass Werke ihres Mannes Gustav Mahler vor der Vernichtung gerettet wurden. Bis heute schwankt das Gedenken an sie zwischen Verehrung und Abscheu.
+
+---

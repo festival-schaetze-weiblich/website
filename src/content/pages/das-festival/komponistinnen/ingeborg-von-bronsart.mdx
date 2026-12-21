@@ -1,0 +1,29 @@
+import { Picture } from "astro:assets";
+
+import image from "./ingeborg-von-bronsart.jpg";
+
+import LQIPImageWrapper from "@/components/LQIPImageWrapper.astro";
+
+<LQIPImageWrapper image={image} class="aspect-3/2 max-w-150">
+  <Picture
+    src={image}
+    alt="Ingeborg von Bronsart"
+    title="Ingeborg von Bronsart"
+    formats={["avif", "webp"]}
+    widths={[320, 480, 640, 800, 1024, 1200]}
+    sizes="(max-width: 639px) calc(100vw - 40px), 600px"
+    class="h-full w-full object-cover"
+  />
+</LQIPImageWrapper>
+
+## Ingeborg von Bronsart
+
+Ingeborg von Bronsart (1840–1913) wurde als Ingeborg Starck in St. Petersburg als Tochter schwedischer Eltern geboren. Sie erhielt früh Klavier- und Kompositionsunterricht und studierte ab 1858 in Weimar bei Franz Liszt. Als hochbegabte Pianistin unternahm sie erfolgreiche Konzertreisen durch Europa und trat unter anderem in Russland, Deutschland und Frankreich auf. 1861 heiratete sie den Pianisten und Dirigenten Hans Bronsart von Schellendorf.
+
+Nach dessen Ernennung zum Intendanten des Königlichen Hoftheaters in Hannover 1867 musste sie ihre öffentliche Konzerttätigkeit weitgehend aufgeben. Sie widmete sich daraufhin verstärkt der Komposition und veranstaltete musikalische Salons, in denen zahlreiche bedeutende Künstler verkehrten.
+
+Ihr kompositorisches Werk umfasst Klavier- und Kammermusik, Lieder, Chorwerke und mehrere Opern. Besonders erfolgreich war die komische Oper _Jery und Bätely_ (1873) nach einem Text von Goethe. Mit _Hiarne_ (1890) gelang ihr ein weiterer bedeutender Opernerfolg in Berlin. Ihre letzte Oper _Die Sühne_ wurde 1909 in Dessau uraufgeführt. Ingeborg von Bronsart starb 1913 in München.
+
+Sie gehörte zu den wenigen Frauen ihrer Zeit, die sich erfolgreich als Opernkomponistinnen auf deutschen Bühnen etablieren konnten.
+
+---

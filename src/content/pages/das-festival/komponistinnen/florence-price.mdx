@@ -1,0 +1,27 @@
+import { Picture } from "astro:assets";
+
+import image from "./florence-price.jpg";
+
+import LQIPImageWrapper from "@/components/LQIPImageWrapper.astro";
+
+<LQIPImageWrapper image={image} class="max-w-150">
+  <Picture
+    src={image}
+    alt="Florence Price"
+    title="Florence Price"
+    formats={["avif", "webp"]}
+    widths={[320, 480, 640, 800, 1024, 1200]}
+    sizes="(max-width: 639px) calc(100vw - 40px), 600px"
+    class="h-full w-full object-cover"
+  />
+</LQIPImageWrapper>
+
+## Florence Price
+
+Florence Price, geboren 1887 in Little Rock, Arkansas, war eine der ersten afro-amerikanischen Komponistinnen. Und sie war die erste, die afro-amerikanische Elemente in ihre Kompositionen aufnahm.
+
+Price galt als Wunderkind: mit vier gab sie ihr erstes Klavierkonzert, mit elf Jahren folgte die erste Komposition – gefördert von ihrer Mutter, einer Musiklehrerin. Am New England Conservatory in Boston wurde sie nur zugelassen, weil sie sich als Mexikanerin ausgab, weil sie aufgrund ihrer Hautfarbe sonst ausgeschlossen worden wäre. Wegen der Rassentrennung in Arkansas zog die verheiratete Mutter zweier Kinder nach Chicago.
+
+Sie schuf rund 300 Werke: Vier Symphonien, Orchester-, Klavier- und Violinkonzerte, Choräle, Klavier- und Orgelstücke – die erste Symphonie einer Frau auf dem gesamt-amerikanischen Kontinent generell. Viele galten als verschollen, bis sie 2009 zufällig bei Renovierungsarbeiten auf dem Dachboden ihres ehemaligen Hauses in Chicago hinter einem Wandpaneel versteckt wiederentdeckt wurden. Der Pianistin und Musikwissenschaftlerin Dr. Samantha Ege ist hauptsächlich zu verdanken, dass wir diese Musik heute wieder hören können.
+
+---

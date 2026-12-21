@@ -1,0 +1,27 @@
+import { Picture } from "astro:assets";
+
+import image from "../mitwirkende/fernanda-von-sachsen.jpg";
+
+import LQIPImageWrapper from "@/components/LQIPImageWrapper.astro";
+
+<LQIPImageWrapper image={image} class="max-w-150">
+  <Picture
+    src={image}
+    alt="Fernanda von Sachsen © Christina Koerte"
+    title="Fernanda von Sachsen © Christina Koerte"
+    formats={["avif", "webp"]}
+    widths={[320, 480, 640, 800, 1024, 1200]}
+    sizes="(max-width: 639px) calc(100vw - 40px), 600px"
+    class="h-full w-full object-cover"
+  />
+</LQIPImageWrapper>
+
+## Fernanda von Sachsen
+
+Fernanda von Sachsen ist eine junge Münchner Jazzsängerin und Komponistin. Als Tochter einer Opernsängerin und daher von Musik umgeben aufgewachsen, begann sie mit fünf Jahren Klavier zu spielen und im Chor zu singen.
+
+Ihr Gesangsstil ist von den Traditionen des Vocal Jazz, sowie ihrer klassischen Ausbildung (Andreas Kohn, Stellario Fagone) geprägt. Lyrische Melodien, expressive Harmonik und kantige Rhythmen charakterisieren ihren Arrangement- und Kompositionsstil.
+
+Fernandas Schauspielerfahrung (u. a. Münchner Kammerspiele), bildet das starke Fundament ihrer künstlerischen Persönlichkeit. Mit eindringlicher Stimme und schonungsloser Direktheit bringt sie gesellschaftliche Themen auf die Bühne – roh, ehrlich und stets auf den Punkt. Dies äußert sich nicht zuletzt in den Texten ihrer Stücke. Für ihre Kompositionen wurde sie bereits mehrfach ausgezeichnet.
+
+---
