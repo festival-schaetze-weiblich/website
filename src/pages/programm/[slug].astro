@@ -95,10 +95,21 @@ const pastOccurrences = occurrences.filter(
   (o) => !o.isToday && o.startDate < now,
 );
 
-const primaryOccurrences =
+// Select today or the closest upcoming date as primary.
+const primaryDate =
   todayOccurrences.length > 0
-    ? todayOccurrences
-    : upcomingOccurrences.slice(0, 1);
+    ? todayOccurrences[0].date
+    : upcomingOccurrences[0]?.date;
+
+// Include ALL occurrences on the primary date.
+const primaryOccurrences = occurrences.filter(
+  (o) => o.date === primaryDate && (o.isToday || o.startDate >= now),
+);
+
+// Everything else upcoming goes under "Auch".
+const secondaryUpcomingOccurrences = upcomingOccurrences.filter(
+  (o) => o.date !== primaryDate,
+);
 ---
 
 <Layout>
@@ -143,11 +154,11 @@ const primaryOccurrences =
           </div>
         )}
 
-        {upcomingOccurrences.length > 0 && (
+        {secondaryUpcomingOccurrences.length > 0 && (
           <div>
             <p class="font-display mb-1 text-2xl">Auch</p>
 
-            {upcomingOccurrences.map((occurrence) => (
+            {secondaryUpcomingOccurrences.map((occurrence) => (
               <time
                 datetime={occurrence.start}
                 class="block indent-4 text-lg font-medium lg:indent-6"
