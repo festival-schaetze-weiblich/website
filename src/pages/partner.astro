@@ -28,8 +28,10 @@ const { Content } = await render(entry);
       "section-container prose-content",
       "[&>h2]:mb-6 [&>h2:not(:first-of-type)]:mt-12 sm:[&>h2:not(:first-of-type)]:mt-8",
       "[&>.partner-text]:font-display [&>.partner-text]:text-center [&>.partner-text]:text-3xl",
-      "[&>.partner-image]:mx-auto [&>svg]:mx-auto [&>svg]:max-w-100",
-      "[&>.delim-diamond]:my-6 sm:[&>.delim-diamond]:my-8",
+      "[&>.partner-image]:mx-auto [&>.partner-image]:max-w-60 lg:[&>.partner-image]:max-w-80",
+      "[&>svg]:mx-auto [&>svg]:h-auto [&>svg]:w-full [&>svg]:max-w-60 lg:[&>svg]:max-w-80",
+      "[&>.delim-diamond]:my-6",
+      "[&>p:last-child]:mt-10 [&>p:last-child]:text-xl",
     ]}
   >
     <h1 class="section-title">Partner:innen</h1>

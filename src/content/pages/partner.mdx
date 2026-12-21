@@ -1,11 +1,10 @@
 import { Picture } from "astro:assets";
+import { Icon } from "astro-icon/components";
 
 import BRMuenchnerRundfunkorchester from "@/assets/images/sponsors/br-muenchner-rundfunkorchester.svg";
-import BRKlassik from "@/assets/images/sponsors/brklassik.svg";
 import chbeckImage from "@/assets/images/sponsors/chbeck.png";
 import GEDOKMuenchenImage from "@/assets/images/sponsors/gedok-muenchen.png";
 import kulturreferatImage from "@/assets/images/sponsors/kulturreferat.png";
-import MucSym from "@/assets/images/sponsors/mucsym.svg";
 import scopeImage from "@/assets/images/sponsors/scope.png";
 
 import LQIPImageWrapper from "@/components/LQIPImageWrapper.astro";
@@ -14,58 +13,56 @@ Ein Festival wie Schätze: Weiblich lebt von Menschen und Institutionen, die uns
 
 ## Sponsor:innen und Förderer:innen
 
-<LQIPImageWrapper image={kulturreferatImage} class="partner-image max-w-100">
+<LQIPImageWrapper image={kulturreferatImage} class="partner-image">
   <Picture
     src={kulturreferatImage}
     alt="Geförgert von der Landeshauptstadt München Kulturreferat"
     title="Geförgert von der Landeshauptstadt München Kulturreferat"
     formats={["avif", "webp"]}
     widths={[320, 480, 640, 800, 1024, 1200]}
-    sizes="(max-width: 439px) calc((100vw - 40px) / 2), 400px"
+    sizes="(max-width: 1023px) 240px, 400px"
     class="h-full w-full object-cover"
   />
 </LQIPImageWrapper>
 
-<div class="delim-diamond" />
-
-<LQIPImageWrapper image={chbeckImage} class="partner-image max-w-100">
+<LQIPImageWrapper image={chbeckImage} class="partner-image mt-8">
   <Picture
     src={chbeckImage}
     alt="C.H.Beck Kulturstiftung"
     title="C.H.Beck Kulturstiftung"
     formats={["avif", "webp"]}
     widths={[320, 480, 640, 800, 1024, 1200]}
-    sizes="(max-width: 439px) calc((100vw - 40px) / 2), 400px"
+    sizes="(max-width: 1023px) 240px, 400px"
     class="h-full w-full object-cover"
   />
 </LQIPImageWrapper>
 
 ## Kooperationspartner:innen
 
-<BRKlassik />
+<Icon name="br-klassik" class="text-black" />
 
-<div class="delim-diamond" />
+<Icon name="muc-sym" class="mt-8" />
 
-<MucSym />
-
-<div class="delim-diamond" />
-
-<BRMuenchnerRundfunkorchester />
-
-<div class="delim-diamond" />
-
-<div class="partner-text">Nikolaus von Bemberg</div>
-
-<div class="delim-diamond" />
-
-<LQIPImageWrapper image={scopeImage} class="partner-image max-w-100">
+<LQIPImageWrapper image={scopeImage} class="partner-image mt-8">
   <Picture
     src={scopeImage}
     alt="scope – Spielraum für aktuelle Musik"
     title="scope – Spielraum für aktuelle Musik"
     formats={["avif", "webp"]}
     widths={[320, 480, 640, 800, 1024, 1200]}
-    sizes="(max-width: 439px) calc((100vw - 40px) / 2), 400px"
+    sizes="(max-width: 1023px) 240px, 400px"
+    class="h-full w-full object-cover"
+  />
+</LQIPImageWrapper>
+
+<LQIPImageWrapper image={GEDOKMuenchenImage} class="partner-image mt-8">
+  <Picture
+    src={GEDOKMuenchenImage}
+    alt="C.H.Beck Kulturstiftung"
+    title="C.H.Beck Kulturstiftung"
+    formats={["avif", "webp"]}
+    widths={[320, 480, 640, 800, 1024, 1200]}
+    sizes="(max-width: 1023px) 240px, 400px"
     class="h-full w-full object-cover"
   />
 </LQIPImageWrapper>
@@ -84,11 +81,7 @@ Ein Festival wie Schätze: Weiblich lebt von Menschen und Institutionen, die uns
 
 <div class="delim-diamond" />
 
-<div class="partner-text">FLUX in der Pinakothek der Moderne</div>
-
-<div class="delim-diamond" />
-
-<div class="partner-text">Pinakothek der Moderne</div>
+<div class="partner-text">FLUX</div>
 
 <div class="delim-diamond" />
 
@@ -100,21 +93,11 @@ Ein Festival wie Schätze: Weiblich lebt von Menschen und Institutionen, die uns
 
 <div class="delim-diamond" />
 
-<div class="partner-text">Archiv Frau und Musik</div>
+<div class="partner-text">Nikolaus von Bemberg</div>
 
 <div class="delim-diamond" />
 
-<LQIPImageWrapper image={GEDOKMuenchenImage} class="partner-image max-w-100">
-  <Picture
-    src={GEDOKMuenchenImage}
-    alt="C.H.Beck Kulturstiftung"
-    title="C.H.Beck Kulturstiftung"
-    formats={["avif", "webp"]}
-    widths={[320, 480, 640, 800, 1024, 1200]}
-    sizes="(max-width: 439px) calc((100vw - 40px) / 2), 400px"
-    class="h-full w-full object-cover"
-  />
-</LQIPImageWrapper>
+<div class="partner-text">Archiv Frau und Musik</div>
 
 <div class="delim-diamond" />
 
@@ -123,5 +106,11 @@ Ein Festival wie Schätze: Weiblich lebt von Menschen und Institutionen, die uns
 <div class="delim-diamond" />
 
 <div class="partner-text mb-8">Hotel Nikolai</div>
+
+## Koproduktion
+
+{/* TODO: use astro-icon */}
+
+<BRMuenchnerRundfunkorchester />
 
 Und ein großes Dankeschön auch an alle privaten Spender:innen, die zusammen mit uns Musik von einzigartigen Komponistinnen ins Rampenlicht stellen.

@@ -2,7 +2,6 @@
 import { Icon } from "astro-icon/components";
 import { Picture } from "astro:assets";
 
-import BRKlassik from "@/assets/images/sponsors/brklassik.svg";
 import chbeckImage from "@/assets/images/sponsors/chbeck.png";
 import kulturreferatImage from "@/assets/images/sponsors/kulturreferat.png";
 import scopeImage from "@/assets/images/sponsors/scope.png";
@@ -58,6 +57,7 @@ const isActive = (href: string) =>
         fetchpriority="low"
       />
     </LQIPImageWrapper>
+
     <LQIPImageWrapper image={chbeckImage}>
       <Picture
         src={chbeckImage}
@@ -69,7 +69,9 @@ const isActive = (href: string) =>
         fetchpriority="low"
       />
     </LQIPImageWrapper>
-    <BRKlassik />
+
+    <Icon name="br-klassik" class="h-auto w-full text-black" />
+
     <LQIPImageWrapper image={scopeImage}>
       <Picture
         src={scopeImage}
