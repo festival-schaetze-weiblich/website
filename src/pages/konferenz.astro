@@ -1,8 +1,8 @@
 ---
 import { getEntry, render } from "astro:content";
 
-import konferenzHeroImage from "@/assets/images/heros/konferenz.png";
 import TriangulatedImage from "@/components/TriangulatedImage.astro";
+import heroImage from "@/content/pages/das-festival/komponistinnen/ethel-mary-smyth.jpg";
 import Layout from "@/layouts/Layout.astro";
 
 const entry = await getEntry("pages", "konferenz");
@@ -12,9 +12,9 @@ const { Content } = await render(entry);
 
 <Layout>
   <TriangulatedImage
-    image={konferenzHeroImage}
-    alt="Ethel Smyth"
-    title="Ethel Smyth"
+    image={heroImage}
+    alt="Ethel Mary Smyth"
+    title="Ethel Mary Smyth"
     pos="0% 50%"
     posSm="0% 15%"
     size={150}

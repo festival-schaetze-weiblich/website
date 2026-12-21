@@ -1,8 +1,8 @@
 ---
 import { getCollection, render } from "astro:content";
 
-import heroImage from "@/assets/images/heros/komponistinnen.jpg";
 import TriangulatedImage from "@/components/TriangulatedImage.astro";
+import heroImage from "@/content/pages/das-festival/komponistinnen/florence-price-1.png";
 import Layout from "@/layouts/Layout.astro";
 
 const collection = (await getCollection("pages"))
@@ -13,9 +13,9 @@ const collection = (await getCollection("pages"))
 <Layout>
   <TriangulatedImage
     image={heroImage}
-    alt="Luise Adolpha Le Beau"
-    title="Luise Adolpha Le Beau"
-    pos="0% 45%"
+    alt="Florence Price"
+    title="Florence Price"
+    pos="0% 50%"
     posSm="0% 15%"
     size={150}
     sizeSm={180}
