@@ -1,22 +1,6 @@
-import { Picture } from "astro:assets";
-
-import image from "./dorothea-hofmann.jpg";
-
-import LQIPImageWrapper from "@/components/LQIPImageWrapper.astro";
-
-<LQIPImageWrapper image={image} class="max-w-150">
-  <Picture
-    src={image}
-    alt="Dorothea Hofmann © Thomas Stimmel"
-    title="Dorothea Hofmann © Thomas Stimmel"
-    formats={["avif", "webp"]}
-    widths={[320, 480, 640, 800, 1024, 1200]}
-    sizes="(max-width: 639px) calc(100vw - 40px), 600px"
-    class="h-full w-full object-cover"
-  />
-</LQIPImageWrapper>
-
 ## Dorothea Hofmann
+
+[[image:./dorothea-hofmann.jpg|Dorothea Hofmann © Thomas Stimmel]]
 
 Dorothea Hofmann (geb. 1961) studierte in München, Salzburg und Augsburg Chorleitung, Klavier, Philosophie und Musikwissenschaft.
 

@@ -1,22 +1,6 @@
-import { Picture } from "astro:assets";
-
-import image from "./louise-bertin.jpg";
-
-import LQIPImageWrapper from "@/components/LQIPImageWrapper.astro";
-
-<LQIPImageWrapper image={image} class="max-w-150">
-  <Picture
-    src={image}
-    alt="Louise Bertin"
-    title="Louise Bertin"
-    formats={["avif", "webp"]}
-    widths={[320, 480, 640, 800, 1024, 1200]}
-    sizes="(max-width: 639px) calc(100vw - 40px), 600px"
-    class="h-full w-full object-cover"
-  />
-</LQIPImageWrapper>
-
 ## Louise Bertin
+
+[[image:./louise-bertin.jpg|Louise Bertin]]
 
 Die Karriere der Komponistin Louise Bertin (1805–1877) spielte sich in erster Linie auf der Opernbühne ab. Als die Romantik in der Musik zur vollen Entfaltung kam, leuchtete ihr Stern am Pariser Musikhimmel besonders hell.
 

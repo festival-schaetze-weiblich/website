@@ -1,22 +1,6 @@
-import { Picture } from "astro:assets";
-
-import image from "./cecile-chaminade.jpg";
-
-import LQIPImageWrapper from "@/components/LQIPImageWrapper.astro";
-
-<LQIPImageWrapper image={image} class="max-w-150">
-  <Picture
-    src={image}
-    alt="Cécile Chaminade"
-    title="Cécile Chaminade"
-    formats={["avif", "webp"]}
-    widths={[320, 480, 640, 800, 1024, 1200]}
-    sizes="(max-width: 639px) calc(100vw - 40px), 600px"
-    class="h-full w-full object-cover"
-  />
-</LQIPImageWrapper>
-
 ## Cécile Chaminade
+
+[[image:./cecile-chaminade.jpg|Cécile Chaminade]]
 
 Cécile Chaminade (1857–1944) war eine französische Komponistin und Pianistin, die bereits früh musikalisches Talent zeigte. Sie erhielt privaten Musikunterricht, da ihr Vater ein reguläres Kompositionsstudium am Pariser Konservatorium nicht erlaubte. Schon als Jugendliche machte sie mit eigenen Kompositionen auf sich aufmerksam.
 
