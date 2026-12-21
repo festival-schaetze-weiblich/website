@@ -21,19 +21,8 @@ const isActive = (href: string) =>
 ---
 
 <footer class="section-container py-6 lg:py-10">
-  <div class="flex flex-col items-center justify-between sm:flex-row">
-    <div
-      class:list={[
-        "flex gap-x-10",
-        "[&>a]:nav-link [&>a]:block [&>a]:py-2 [&>a]:hover:opacity-75",
-      ]}
-    >
-      <a href="https://www.instagram.com/festivalderkomponistinnen">
-        <Icon name="simple-icons:instagram" size={32} />
-      </a>
-    </div>
-
-    <div class="flex gap-x-6 text-right text-lg lg:gap-x-10">
+  <div class="flex flex-col-reverse items-center justify-between sm:flex-row">
+    <div class="flex gap-x-6 text-xl lg:gap-x-10">
       {links.map(({ href, label }) => (
         <a
           href={href}
@@ -43,6 +32,17 @@ const isActive = (href: string) =>
           {label}
         </a>
       ))}
+    </div>
+
+    <div
+      class:list={[
+        "flex gap-x-10",
+        "[&>a]:nav-link [&>a]:block [&>a]:py-2 [&>a]:hover:opacity-75",
+      ]}
+    >
+      <a href="https://www.instagram.com/festivalderkomponistinnen">
+        <Icon name="instagram" size={40} />
+      </a>
     </div>
   </div>
 

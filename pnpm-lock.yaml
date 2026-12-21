@@ -11,9 +11,6 @@ importers:
       '@astrojs/mdx':
         specifier: ^8.2.0
         version: 8.2.0(@astrojs/markdown-satteri@0.5.0)(astro@7.5.2(@types/node@26.6.12)(@typescript-eslint/types@8.76.0)(jiti@2.7.0)(sass@1.109.0)(yaml@2.9.1))
-      '@iconify-json/simple-icons':
-        specifier: ^1.2.107
-        version: 1.2.107
       '@tailwindcss/vite':
         specifier: ^4.3.5
         version: 4.3.5(vite@8.4.4(@types/node@26.6.12)(jiti@2.7.0)(sass@1.109.0)(yaml@2.9.1))
@@ -452,9 +449,6 @@ packages:
         optional: true
       prettier-plugin-ember-template-tag:
         optional: true
-
-  '@iconify-json/simple-icons@1.2.107':
-    resolution: {integrity: sha512-rSewGYyWwItIp+wn9sUC6V4ILwwkOxYaVVrw3Tn/oL3R1OuQUEvgyY7Tu9B9sJCBwq2b2yogbyJ7xaxa7EFXFA==}
 
   '@iconify/tools@5.0.14':
     resolution: {integrity: sha512-wJ4ZE3/HZh2iBqLwG+8FOMHe7CMJAJqwSXZSpPwMdj1gZM3Z4t2hbQMVw4Vm45oQ985qn0g89PUIcDEdKTheBA==}
@@ -2659,10 +2653,6 @@ snapshots:
       semver: 7.8.6
     transitivePeerDependencies:
       - supports-color
-
-  '@iconify-json/simple-icons@1.2.107':
-    dependencies:
-      '@iconify/types': 2.0.0
 
   '@iconify/tools@5.0.14':
     dependencies:

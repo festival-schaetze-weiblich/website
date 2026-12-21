@@ -13,7 +13,12 @@ export default defineConfig({
     plugins: [tailwindcss()],
   },
 
-  integrations: [icon(), mdx()],
+  integrations: [
+    icon({
+      iconDir: "src/assets/icons",
+    }),
+    mdx(),
+  ],
 
   fonts: [
     {

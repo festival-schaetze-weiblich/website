@@ -13,7 +13,6 @@
   },
   "dependencies": {
     "@astrojs/mdx": "^8.2.0",
-    "@iconify-json/simple-icons": "^1.2.107",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.5.2",
     "astro-icon": "^1.2.0",
