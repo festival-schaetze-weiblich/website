@@ -11,17 +11,17 @@ const { Content } = await render(entry);
 
 const links = [
   {
-    href: "/das-festival",
+    href: `${import.meta.env.BASE_URL}/das-festival`,
     label: "Die Idee",
     class: "bg-brand-yellow text-brand-purple",
   },
   {
-    href: "/programm",
+    href: `${import.meta.env.BASE_URL}/programm`,
     label: "Programm",
     class: "bg-brand-purple text-brand-yellow",
   },
   {
-    href: "/das-festival/komponistinnen",
+    href: `${import.meta.env.BASE_URL}/das-festival/komponistinnen`,
     label: "Komponistinnen",
     class: "bg-brand-pink text-brand-purple",
   },

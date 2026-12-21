@@ -215,7 +215,10 @@ const groupedOccurrences = Object.values(
 
       <!-- Details page link on mobile -->
       <div class="lg:hidden">
-        <a href={`/programm/${slug}`} class="arrow-link inline-flex">
+        <a
+          href={`${import.meta.env.BASE_URL}/programm/${slug}`}
+          class="arrow-link inline-flex"
+        >
           Tickets & Info
         </a>
       </div>
@@ -228,7 +231,7 @@ const groupedOccurrences = Object.values(
 
           <!-- Details page link on desktop -->
           <a
-            href={`/programm/${slug}`}
+            href={`${import.meta.env.BASE_URL}/programm/${slug}`}
             class="arrow-link hidden lg:inline-flex"
           >
             Tickets & Info

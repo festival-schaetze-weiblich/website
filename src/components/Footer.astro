@@ -10,9 +10,9 @@ import scopeImage from "@/assets/images/sponsors/scope.png";
 import LQIPImageWrapper from "./LQIPImageWrapper.astro";
 
 const links = [
-  { href: "/datenschutz", label: "Datenschutz" },
-  { href: "/impressum", label: "Impressum" },
-  { href: "/presse", label: "Presse" },
+  { href: `${import.meta.env.BASE_URL}/datenschutz`, label: "Datenschutz" },
+  { href: `${import.meta.env.BASE_URL}/impressum`, label: "Impressum" },
+  { href: `${import.meta.env.BASE_URL}/presse`, label: "Presse" },
 ];
 
 const pathname = Astro.url.pathname.replace(/\/$/, "") || "/";
@@ -28,7 +28,7 @@ const isActive = (href: string) =>
         "[&>a]:nav-link [&>a]:block [&>a]:py-2 [&>a]:hover:opacity-75",
       ]}
     >
-      <a href="instagram.com">
+      <a href="https://www.instagram.com/festivalderkomponistinnen">
         <Icon name="simple-icons:instagram" size={32} />
       </a>
     </div>

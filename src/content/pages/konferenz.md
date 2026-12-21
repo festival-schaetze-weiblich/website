@@ -29,4 +29,4 @@ Nikolaiplatz 1b<br />
 
 ## Anmeldung
 
-Die Plätze für diese kostenfreie Veranstaltung sind begrenzt. Bitte melden Sie sich mit der Anzahl der Teilnehmenden unter Angabe der Namen an bis zum 1. März 2027 an unter [kontakt@festival-schaetzeweiblich.de](mailto:kontakt@festival-schaetzeweiblich.**de**).
+Die Plätze für diese kostenfreie Veranstaltung sind begrenzt. Bitte melden Sie sich mit der Anzahl der Teilnehmenden unter Angabe der Namen an bis zum 1. März 2027 an unter [kontakt@festival-schaetzeweiblich.de](mailto:kontakt@festival-schaetzeweiblich.de).

@@ -3,20 +3,32 @@ type NavLink = { href: string; label: string; children?: NavLink[] };
 
 const links: NavLink[] = [
   {
-    href: "/das-festival",
+    href: `${import.meta.env.BASE_URL}/das-festival`,
     label: "Das Festival",
     children: [
-      { href: "/das-festival/mitwirkende", label: "Mitwirkende" },
-      { href: "/das-festival/mitmachen", label: "Mitmachen" },
-      { href: "/das-festival/komponistinnen", label: "Komponistinnen" },
-      { href: "/das-festival/unterstuetzen", label: "Unterstützen" },
+      {
+        href: `${import.meta.env.BASE_URL}/das-festival/mitwirkende`,
+        label: "Mitwirkende",
+      },
+      {
+        href: `${import.meta.env.BASE_URL}/das-festival/mitmachen`,
+        label: "Mitmachen",
+      },
+      {
+        href: `${import.meta.env.BASE_URL}/das-festival/komponistinnen`,
+        label: "Komponistinnen",
+      },
+      {
+        href: `${import.meta.env.BASE_URL}/das-festival/unterstuetzen`,
+        label: "Unterstützen",
+      },
     ],
   },
-  { href: "/programm", label: "Programm" },
-  { href: "/konferenz", label: "Konferenz" },
-  { href: "/partner", label: "Partner:innen" },
-  { href: "/team", label: "Team" },
-  { href: "/kontakt", label: "Kontakt" },
+  { href: `${import.meta.env.BASE_URL}/programm`, label: "Programm" },
+  { href: `${import.meta.env.BASE_URL}/konferenz`, label: "Konferenz" },
+  { href: `${import.meta.env.BASE_URL}/partner`, label: "Partner:innen" },
+  { href: `${import.meta.env.BASE_URL}/team`, label: "Team" },
+  { href: `${import.meta.env.BASE_URL}/kontakt`, label: "Kontakt" },
 ];
 
 const pathname = Astro.url.pathname.replace(/\/$/, "") || "/";
@@ -27,7 +39,7 @@ const isActive = (href: string) =>
 <header class="text-brand-purple sticky top-0 z-40 bg-white" data-site-header>
   <div class="header-container flex items-center justify-between">
     <a
-      href="/"
+      href={import.meta.env.BASE_URL}
       class:list={[
         "text-lg sm:text-xl lg:text-2xl",
         "font-display leading-tight text-balance",

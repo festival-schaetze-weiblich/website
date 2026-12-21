@@ -10,4 +10,4 @@ Occamstraße 11<br />
 
 **Rose Kaiser, Produktionsleitung und Festivalbüro**
 
-E-Mail: [kontakt@festival-schaetzeweiblich.de](kontakt@festival-schaetzeweiblich.de)
+E-Mail: [kontakt@festival-schaetzeweiblich.de](mailto:kontakt@festival-schaetzeweiblich.de)
