@@ -5,9 +5,19 @@ import TriangulatedImage from "@/components/TriangulatedImage.astro";
 import heroImage from "@/content/pages/das-festival/komponistinnen/florence-price-1.png";
 import Layout from "@/layouts/Layout.astro";
 
+const ignoredWords = ["le", "von", "van", "de", "der", "den"];
+const getLastName = (id: string): string => {
+  const parts = id.split("/").pop()!.split("-").slice(1);
+  return (
+    parts.find((part) => !ignoredWords.includes(part)) ??
+    parts[0] ??
+    id.split("/").pop()!
+  );
+};
+
 const collection = (await getCollection("pages"))
   .filter((page) => page.id.startsWith("das-festival/mitwirkende/"))
-  .sort((a, b) => a.id.localeCompare(b.id, "de"));
+  .sort((a, b) => getLastName(a.id).localeCompare(getLastName(b.id), "de"));
 ---
 
 <Layout>
