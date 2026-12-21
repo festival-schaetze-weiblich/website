@@ -3,6 +3,8 @@ import mdx from "@astrojs/mdx";
 import tailwindcss from "@tailwindcss/vite";
 import icon from "astro-icon";
 import { defineConfig, fontProviders } from "astro/config";
+import { unified } from "@astrojs/markdown-remark";
+import { remarkImagePlaceholder } from "./src/plugins/remark-image-placeholder";
 
 // https://astro.build/config
 export default defineConfig({
@@ -19,6 +21,12 @@ export default defineConfig({
     }),
     mdx(),
   ],
+
+  markdown: {
+    processor: unified({
+      remarkPlugins: [remarkImagePlaceholder],
+    }),
+  },
 
   fonts: [
     {
