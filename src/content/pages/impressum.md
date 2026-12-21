@@ -22,7 +22,7 @@ Vereinsregister-Nr. 12783 Amtsgericht München
 
 musica femina münchen e. V.
 
-### Projektleitung
+### Projektleitung Website
 
 Yvonne Elsässer
 
