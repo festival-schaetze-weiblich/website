@@ -3,6 +3,7 @@ import { Icon } from "astro-icon/components";
 
 import chbeckImage from "@/assets/images/sponsors/chbeck.png";
 import kulturreferatImage from "@/assets/images/sponsors/kulturreferat.png";
+import scopeImage from "@/assets/images/sponsors/scope.png";
 import { url } from "@/lib/url";
 
 import ResponsiveImage from "./ResponsiveImage.astro";
@@ -62,7 +63,7 @@ const isActive = (href: string) =>
     <Icon name="br-klassik" class="h-auto w-full text-black" />
 
     <ResponsiveImage
-      image={chbeckImage}
+      image={scopeImage}
       alt="scope – Spielraum für aktuelle Musik"
       credit=""
       sizes="(max-width: 639px) calc((100vw - 64px) / 2), (max-width: 1023px) 288px, 276px"
