@@ -9,7 +9,7 @@ const pages = defineCollection({
 });
 
 const events = defineCollection({
-  loader: glob({ pattern: "**/*.md", base: `${BASE_PATH}/events` }),
+  loader: glob({ pattern: "**/*.{md,mdx}", base: `${BASE_PATH}/events` }),
   schema: ({ image }) =>
     z.object({
       title: z.string(),
