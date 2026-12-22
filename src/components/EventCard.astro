@@ -118,9 +118,9 @@ const groupedOccurrences = Object.values(
 
         if (previous && previous.scheduleKey === scheduleKey) {
           const previousDate = parseWallClock(
-            `${previous.dates[previous.dates.length - 1].dateKey}T12:00:00Z`,
+            `${previous.dates[previous.dates.length - 1].dateKey}T12:00:00`,
           );
-          const currentDate = parseWallClock(`${day.dateKey}T12:00:00Z`);
+          const currentDate = parseWallClock(`${day.dateKey}T12:00:00`);
 
           const diff =
             (currentDate.getTime() - previousDate.getTime()) /
@@ -182,7 +182,7 @@ const groupedOccurrences = Object.values(
               {group.dates.length > 1
                 ? `${group.dates[0].date} – ${dateFormatter.format(
                     parseWallClock(
-                      `${group.dates[group.dates.length - 1].dateKey}T12:00:00Z`,
+                      `${group.dates[group.dates.length - 1].dateKey}T12:00:00`,
                     ),
                   )}`
                 : group.dates[0].date}
