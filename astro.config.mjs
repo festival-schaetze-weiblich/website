@@ -7,6 +7,8 @@ import { unified } from "@astrojs/markdown-remark";
 import { remarkImagePlaceholder } from "./src/plugins/remark-image-placeholder";
 import { rehypePrefixBase } from "./src/plugins/rehype-prefix-base";
 
+import sitemap from "@astrojs/sitemap";
+
 const base = "/";
 
 // https://astro.build/config
@@ -23,6 +25,7 @@ export default defineConfig({
       iconDir: "src/assets/icons",
     }),
     mdx(),
+    sitemap(),
   ],
 
   markdown: {
