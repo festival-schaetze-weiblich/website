@@ -1,13 +1,11 @@
 ---
 import { Icon } from "astro-icon/components";
-import { Picture } from "astro:assets";
 
 import chbeckImage from "@/assets/images/sponsors/chbeck.png";
 import kulturreferatImage from "@/assets/images/sponsors/kulturreferat.png";
-import scopeImage from "@/assets/images/sponsors/scope.png";
 import { url } from "@/lib/url";
 
-import LQIPImageWrapper from "./LQIPImageWrapper.astro";
+import ResponsiveImage from "./ResponsiveImage.astro";
 
 const links = [
   { href: url("/datenschutz"), label: "Datenschutz" },
@@ -47,42 +45,27 @@ const isActive = (href: string) =>
   </div>
 
   <div class="mx-auto mt-6 grid grid-cols-2 items-center gap-6 sm:max-w-150 lg:mt-10 lg:max-w-full lg:grid-cols-4 lg:gap-12">
-    <LQIPImageWrapper image={kulturreferatImage}>
-      <Picture
-        src={kulturreferatImage}
-        alt="Geförgert von der Landeshauptstadt München Kulturreferat"
-        title="Geförgert von der Landeshauptstadt München Kulturreferat"
-        formats={["avif", "webp"]}
-        widths={[320, 480, 640, 800, 1024, 1200]}
-        sizes="(max-width: 639px) calc((100vw - 64px) / 2), (max-width: 1023px) 288px, 276px"
-        fetchpriority="low"
-      />
-    </LQIPImageWrapper>
+    <ResponsiveImage
+      image={kulturreferatImage}
+      alt="Geförgert von der Landeshauptstadt München Kulturreferat"
+      credit=""
+      sizes="(max-width: 639px) calc((100vw - 64px) / 2), (max-width: 1023px) 288px, 276px"
+    />
 
-    <LQIPImageWrapper image={chbeckImage}>
-      <Picture
-        src={chbeckImage}
-        alt="C.H.Beck Kulturstiftung"
-        title="C.H.Beck Kulturstiftung"
-        formats={["avif", "webp"]}
-        widths={[320, 480, 640, 800, 1024, 1200]}
-        sizes="(max-width: 639px) calc((100vw - 64px) / 2), (max-width: 1023px) 288px, 276px"
-        fetchpriority="low"
-      />
-    </LQIPImageWrapper>
+    <ResponsiveImage
+      image={chbeckImage}
+      alt="C.H.Beck Kulturstiftung"
+      credit=""
+      sizes="(max-width: 639px) calc((100vw - 64px) / 2), (max-width: 1023px) 288px, 276px"
+    />
 
     <Icon name="br-klassik" class="h-auto w-full text-black" />
 
-    <LQIPImageWrapper image={scopeImage}>
-      <Picture
-        src={scopeImage}
-        alt="scope – Spielraum für aktuelle Musik"
-        title="scope – Spielraum für aktuelle Musik"
-        formats={["avif", "webp"]}
-        widths={[320, 480, 640, 800, 1024, 1200]}
-        sizes="(max-width: 639px) calc((100vw - 64px) / 2), (max-width: 1023px) 288px, 276px"
-        fetchpriority="low"
-      />
-    </LQIPImageWrapper>
+    <ResponsiveImage
+      image={chbeckImage}
+      alt="scope – Spielraum für aktuelle Musik"
+      credit=""
+      sizes="(max-width: 639px) calc((100vw - 64px) / 2), (max-width: 1023px) 288px, 276px"
+    />
   </div>
 </footer>

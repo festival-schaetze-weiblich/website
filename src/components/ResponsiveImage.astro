@@ -1,0 +1,45 @@
+---
+import { Picture } from "astro:assets";
+import type { HTMLAttributes } from "astro/types";
+
+import LQIPImageWrapper from "./LQIPImageWrapper.astro";
+
+interface Props {
+  image?: ImageMetadata;
+  alt?: string;
+  credit?: string;
+  class?: HTMLAttributes<"div">["class"];
+  sizes: string;
+  widths?: number[];
+}
+
+const {
+  image,
+  alt = "",
+  credit = alt,
+  class: className,
+  sizes,
+  widths = [320, 480, 640, 800, 1024, 1200],
+} = Astro.props;
+---
+
+<LQIPImageWrapper image={image} class:list={["relative", className]}>
+  {image && (
+    <>
+      <Picture
+        src={image}
+        alt={alt}
+        title={alt}
+        formats={["avif", "webp"]}
+        widths={widths}
+        sizes={sizes}
+        class="h-full w-full object-cover"
+      />
+      {credit.length > 0 && (
+        <div class="absolute inset-x-0 bottom-0 bg-black/40 px-2 py-1.5 leading-tight text-white backdrop-blur-md">
+          {credit}
+        </div>
+      )}
+    </>
+  )}
+</LQIPImageWrapper>

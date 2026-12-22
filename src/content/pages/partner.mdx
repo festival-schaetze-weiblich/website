@@ -1,5 +1,5 @@
-import { Picture } from "astro:assets";
 import { Icon } from "astro-icon/components";
+import ResponsiveImage from "@/components/ResponsiveImage.astro";
 
 import BRMuenchnerRundfunkorchester from "@/assets/images/sponsors/br-muenchner-rundfunkorchester.svg";
 import chbeckImage from "@/assets/images/sponsors/chbeck.png";
@@ -7,35 +7,25 @@ import GEDOKMuenchenImage from "@/assets/images/sponsors/gedok-muenchen.png";
 import kulturreferatImage from "@/assets/images/sponsors/kulturreferat.png";
 import scopeImage from "@/assets/images/sponsors/scope.png";
 
-import LQIPImageWrapper from "@/components/LQIPImageWrapper.astro";
-
 Ein Festival wie **Schätze: Weiblich** lebt von Menschen und Institutionen, die unsere Begeisterung für Musik teilen und unsere Ideen mittragen. Wir freuen uns über die vielen Partner:innen, die unser Festival unterstützen, und sagen herzlich Danke.
 
 ## Sponsor:innen und Förderer:innen
 
-<LQIPImageWrapper image={kulturreferatImage} class="partner-image">
-  <Picture
-    src={kulturreferatImage}
-    alt="Geförgert von der Landeshauptstadt München Kulturreferat"
-    title="Geförgert von der Landeshauptstadt München Kulturreferat"
-    formats={["avif", "webp"]}
-    widths={[320, 480, 640, 800, 1024, 1200]}
-    sizes="(max-width: 1023px) 240px, 400px"
-    class="h-full w-full object-cover"
-  />
-</LQIPImageWrapper>
+<ResponsiveImage
+  image={kulturreferatImage}
+  alt="Geförgert von der Landeshauptstadt München Kulturreferat"
+  credit=""
+  sizes="(max-width: 1023px) 240px, 400px"
+  class="partner-image"
+/>
 
-<LQIPImageWrapper image={chbeckImage} class="partner-image mt-8">
-  <Picture
-    src={chbeckImage}
-    alt="C.H.Beck Kulturstiftung"
-    title="C.H.Beck Kulturstiftung"
-    formats={["avif", "webp"]}
-    widths={[320, 480, 640, 800, 1024, 1200]}
-    sizes="(max-width: 1023px) 240px, 400px"
-    class="h-full w-full object-cover"
-  />
-</LQIPImageWrapper>
+<ResponsiveImage
+  image={chbeckImage}
+  alt="C.H.Beck Kulturstiftung"
+  credit=""
+  sizes="(max-width: 1023px) 240px, 400px"
+  class="partner-image mt-8"
+/>
 
 ## Kooperationspartner:innen
 
@@ -43,29 +33,21 @@ Ein Festival wie **Schätze: Weiblich** lebt von Menschen und Institutionen, die
 
 <Icon name="muc-sym" class="mt-8" />
 
-<LQIPImageWrapper image={scopeImage} class="partner-image mt-8">
-  <Picture
-    src={scopeImage}
-    alt="scope – Spielraum für aktuelle Musik"
-    title="scope – Spielraum für aktuelle Musik"
-    formats={["avif", "webp"]}
-    widths={[320, 480, 640, 800, 1024, 1200]}
-    sizes="(max-width: 1023px) 240px, 400px"
-    class="h-full w-full object-cover"
-  />
-</LQIPImageWrapper>
+<ResponsiveImage
+  image={scopeImage}
+  alt="scope – Spielraum für aktuelle Musik"
+  credit=""
+  sizes="(max-width: 1023px) 240px, 400px"
+  class="partner-image mt-8"
+/>
 
-<LQIPImageWrapper image={GEDOKMuenchenImage} class="partner-image mt-8">
-  <Picture
-    src={GEDOKMuenchenImage}
-    alt="C.H.Beck Kulturstiftung"
-    title="C.H.Beck Kulturstiftung"
-    formats={["avif", "webp"]}
-    widths={[320, 480, 640, 800, 1024, 1200]}
-    sizes="(max-width: 1023px) 240px, 400px"
-    class="h-full w-full object-cover"
-  />
-</LQIPImageWrapper>
+<ResponsiveImage
+  image={GEDOKMuenchenImage}
+  alt="GEDOK München"
+  credit=""
+  sizes="(max-width: 1023px) 240px, 400px"
+  class="partner-image mt-8"
+/>
 
 <div class="delim-diamond" />
 

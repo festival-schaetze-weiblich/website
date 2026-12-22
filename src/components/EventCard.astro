@@ -1,5 +1,4 @@
 ---
-import { Picture } from "astro:assets";
 import type { CollectionEntry } from "astro:content";
 import slugify from "slugify";
 
@@ -10,7 +9,7 @@ import {
   wallClockNow,
 } from "@/lib/wall-clock";
 
-import LQIPImageWrapper from "./LQIPImageWrapper.astro";
+import ResponsiveImage from "./ResponsiveImage.astro";
 
 interface Props {
   event: CollectionEntry<"events">;
@@ -158,19 +157,12 @@ const groupedOccurrences = Object.values(
     id={slug}
     class="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-12"
   >
-    <LQIPImageWrapper image={event.data.image?.path} class="aspect-3/2">
-      {event.data.image && (
-        <Picture
-          src={event.data.image.path}
-          alt={event.data.image.alt}
-          title={event.data.image.alt}
-          formats={["avif", "webp"]}
-          widths={[320, 480, 640, 800, 1024, 1200]}
-          sizes="(max-width: 1023px) calc(100vw - 40px), (max-width: 1279px) calc(33vw - 64px), 389px"
-          class="h-full w-full object-cover"
-        />
-      )}
-    </LQIPImageWrapper>
+    <ResponsiveImage
+      image={event.data.image?.path}
+      alt={event.data.image?.alt}
+      class="aspect-3/2"
+      sizes="(max-width: 1023px) calc(100vw - 40px), (max-width: 1279px) calc(33vw - 64px), 389px"
+    />
 
     <div
       class:list={[
