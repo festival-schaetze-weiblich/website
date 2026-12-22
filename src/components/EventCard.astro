@@ -1,8 +1,10 @@
 ---
+import { TZDate } from "@date-fns/tz";
 import { Picture } from "astro:assets";
 import type { CollectionEntry } from "astro:content";
 import slugify from "slugify";
 
+import { EVENT_TIMEZONE } from "@/lib/constants";
 import { url } from "@/lib/url";
 
 import LQIPImageWrapper from "./LQIPImageWrapper.astro";
@@ -24,19 +26,20 @@ const slug = slugify(event.data.title, {
 const dateFormatter = new Intl.DateTimeFormat("de-DE", {
   day: "2-digit",
   month: "2-digit",
-  timeZone: "Europe/Berlin",
+  year: "2-digit",
+  timeZone: EVENT_TIMEZONE,
 });
 
 const weekdayFormatter = new Intl.DateTimeFormat("de-DE", {
   weekday: "short",
-  timeZone: "Europe/Berlin",
+  timeZone: EVENT_TIMEZONE,
 });
 
 const timeFormatter = new Intl.DateTimeFormat("de-DE", {
   hour: "2-digit",
   minute: "2-digit",
   hourCycle: "h23",
-  timeZone: "Europe/Berlin",
+  timeZone: EVENT_TIMEZONE,
 });
 
 // Get a consistent YYYY-MM-DD date for comparisons.
@@ -45,7 +48,7 @@ const getDateKey = (date: Date) => {
     year: "numeric",
     month: "2-digit",
     day: "2-digit",
-    timeZone: "Europe/Berlin",
+    timeZone: EVENT_TIMEZONE,
   }).formatToParts(date);
   const get = (type: string) => parts.find((part) => part.type === type)!.value;
   return `${get("year")}-${get("month")}-${get("day")}`;
@@ -55,8 +58,8 @@ const today = getDateKey(new Date());
 
 const occurrences = event.data.occurrences
   .map(({ start, end }) => {
-    const startDate = new Date(start);
-    const endDate = end ? new Date(end) : null;
+    const startDate = TZDate.tz(EVENT_TIMEZONE, start);
+    const endDate = end ? TZDate.tz(EVENT_TIMEZONE, end) : null;
     const dateKey = getDateKey(startDate);
 
     return {

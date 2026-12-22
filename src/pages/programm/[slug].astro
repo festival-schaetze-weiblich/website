@@ -1,4 +1,5 @@
 ---
+import { TZDate } from "@date-fns/tz";
 import type { GetStaticPaths } from "astro";
 import { Picture } from "astro:assets";
 import { getCollection, render } from "astro:content";
@@ -8,6 +9,7 @@ import LQIPImageWrapper from "@/components/LQIPImageWrapper.astro";
 import TriangulatedImage from "@/components/TriangulatedImage.astro";
 import heroImageFallback from "@/content/pages/das-festival/mitwirkende/fernanda-von-sachsen-1.jpg";
 import Layout from "@/layouts/Layout.astro";
+import { EVENT_TIMEZONE } from "@/lib/constants";
 import { getFNV1aHash } from "@/lib/fnv1a";
 import { url } from "@/lib/url";
 import { isDateToday } from "@/lib/utils";
@@ -31,29 +33,31 @@ export const getStaticPaths = (async () => {
 const { event, slug } = Astro.props;
 const { Content } = await render(event);
 
+const noDetailsImageEvents = ["1203-1000"];
+
 const dateFormatter = new Intl.DateTimeFormat("de-DE", {
   day: "2-digit",
   month: "2-digit",
-  timeZone: "Europe/Berlin",
+  timeZone: EVENT_TIMEZONE,
 });
 
 const weekdayFormatter = new Intl.DateTimeFormat("de-DE", {
   weekday: "short",
-  timeZone: "Europe/Berlin",
+  timeZone: EVENT_TIMEZONE,
 });
 
 const timeFormatter = new Intl.DateTimeFormat("de-DE", {
   hour: "2-digit",
   minute: "2-digit",
   hourCycle: "h23",
-  timeZone: "Europe/Berlin",
+  timeZone: EVENT_TIMEZONE,
 });
 
 const fullDateFormatter = new Intl.DateTimeFormat("de-DE", {
   day: "numeric",
   month: "short",
   year: "numeric",
-  timeZone: "Europe/Berlin",
+  timeZone: EVENT_TIMEZONE,
 });
 
 const ticketLinkFormatter = new Intl.DateTimeFormat("de-DE", {
@@ -62,15 +66,15 @@ const ticketLinkFormatter = new Intl.DateTimeFormat("de-DE", {
   hour: "2-digit",
   minute: "2-digit",
   hourCycle: "h23",
-  timeZone: "Europe/Berlin",
+  timeZone: EVENT_TIMEZONE,
 });
 
 const now = new Date();
 
 const occurrences = event.data.occurrences
   .map(({ start, end }) => {
-    const startDate = new Date(start);
-    const endDate = end ? new Date(end) : null;
+    const startDate = TZDate.tz(EVENT_TIMEZONE, start);
+    const endDate = end ? TZDate.tz(EVENT_TIMEZONE, end) : null;
 
     return {
       start,
@@ -216,7 +220,7 @@ const secondaryUpcomingOccurrences = upcomingOccurrences.filter(
         )}
       </div>
 
-      {event.data.image && (
+      {event.data.image && noDetailsImageEvents.some((x) => x !== event.id) && (
         <LQIPImageWrapper
           image={event.data.image.path}
           class="col-span-2 row-start-1 aspect-3/2 max-w-150 justify-self-end lg:col-span-1 lg:col-start-2"
@@ -243,7 +247,7 @@ const secondaryUpcomingOccurrences = upcomingOccurrences.filter(
           >
             Tickets
             {event.data.tickets.length > 1 &&
-              `für ${ticketLinkFormatter.format(new Date(occurrences[i].start))}`}
+              `für ${ticketLinkFormatter.format(TZDate.tz(EVENT_TIMEZONE, occurrences[i].start))}`}
           </a>
         ))}
       </div>
@@ -254,7 +258,7 @@ const secondaryUpcomingOccurrences = upcomingOccurrences.filter(
       <Content />
     </section>
 
-    <div id="tickets" class="mt-9 space-y-3">
+    <div id="tickets" class="mt-9 space-y-3 sm:hidden">
       {event.data.tickets.map((ticketUrl, i) => (
         <a
           href={ticketUrl}
@@ -264,7 +268,7 @@ const secondaryUpcomingOccurrences = upcomingOccurrences.filter(
         >
           Tickets
           {event.data.tickets.length > 1 &&
-            `für ${ticketLinkFormatter.format(new Date(occurrences[i].start))}`}
+            `für ${ticketLinkFormatter.format(TZDate.tz(EVENT_TIMEZONE, occurrences[i].start))}`}
         </a>
       ))}
     </div>

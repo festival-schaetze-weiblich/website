@@ -1,10 +1,12 @@
 ---
+import { TZDate } from "@date-fns/tz";
 import { getCollection } from "astro:content";
 
 import EventCard from "@/components/EventCard.astro";
 import TriangulatedImage from "@/components/TriangulatedImage.astro";
 import heroImage from "@/content/pages/das-festival/mitwirkende/fernanda-von-sachsen-1.jpg";
 import Layout from "@/layouts/Layout.astro";
+import { EVENT_TIMEZONE } from "@/lib/constants";
 
 const events = await getCollection("events");
 const now = Date.now();
@@ -12,7 +14,9 @@ const now = Date.now();
 const sortedEvents = events.sort((a, b) => {
   const getNextOccurrence = (event: typeof a) =>
     event.data.occurrences
-      .map((occurrence) => new Date(occurrence.start).getTime())
+      .map((occurrence) =>
+        TZDate.tz(EVENT_TIMEZONE, occurrence.start).getTime(),
+      )
       .filter((timestamp) => timestamp >= now)
       .sort((a, b) => a - b)[0] ?? Infinity;
 
