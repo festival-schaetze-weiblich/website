@@ -1,0 +1,38 @@
+---
+import { SEO } from "astro-seo";
+
+import { url } from "@/lib/url";
+
+export interface Props {
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+}
+
+const { title, description, noindex = false } = Astro.props;
+
+const SITE_NAME = "Festival der Komponistinnen";
+
+const origin = Astro.site ?? Astro.url;
+const canonical = new URL(Astro.url.pathname, origin).href;
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta http-equiv="X-UA-Compatible" content="ie=edge" />
+
+<SEO
+  title={title}
+  titleTemplate={`%s | ${SITE_NAME}`}
+  titleDefault={SITE_NAME}
+  description={description}
+  canonical={canonical}
+  noindex={noindex}
+  nofollow={noindex}
+  extend={{
+    link: [
+      { rel: "icon", href: url("/favicon.svg"), type: "image/svg+xml" },
+      { rel: "icon", href: url("/favicon.ico") },
+    ],
+  }}
+/>

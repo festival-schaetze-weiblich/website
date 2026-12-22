@@ -9,4 +9,11 @@ export default defineConfig(
 
   ...tseslint.configs.recommended,
   ...astro.configs.recommended,
+
+  {
+    rules: {
+      // Exdenting imported astro props
+      "@typescript-eslint/no-empty-object-type": "off",
+    },
+  },
 );
