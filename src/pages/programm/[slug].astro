@@ -35,6 +35,7 @@ const { event, slug } = Astro.props;
 const { Content } = await render(event);
 
 const noDetailsImageEvents = ["1203-1000"];
+const noDetailsTicketsEvents = ["1403-1100"];
 
 const dateFormatter = new Intl.DateTimeFormat("de-DE", {
   day: "2-digit",
@@ -222,7 +223,7 @@ const secondaryUpcomingOccurrences = upcomingOccurrences.filter(
         )}
       </div>
 
-      {event.data.image && noDetailsImageEvents.some((x) => x !== event.id) && (
+      {event.data.image && !noDetailsImageEvents.includes(event.id) && (
         <ResponsiveImage
           image={event.data.image.path}
           alt={event.data.image.alt}
@@ -232,18 +233,19 @@ const secondaryUpcomingOccurrences = upcomingOccurrences.filter(
       )}
 
       <div class="col-start-2 row-start-2 hidden w-fit space-y-3 justify-self-end sm:block lg:col-start-3 lg:row-start-1">
-        {event.data.tickets.map((ticketUrl, i) => (
-          <a
-            href={ticketUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="arrow-link flex"
-          >
-            Tickets
-            {event.data.tickets.length > 1 &&
-              `für ${ticketLinkFormatter.format(occurrences[i].startDate)}`}
-          </a>
-        ))}
+        {!noDetailsTicketsEvents.includes(event.id) &&
+          event.data.tickets.map((ticketUrl, i) => (
+            <a
+              href={ticketUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="arrow-link flex"
+            >
+              Tickets
+              {event.data.tickets.length > 1 &&
+                ` für ${ticketLinkFormatter.format(occurrences[i].startDate)}`}
+            </a>
+          ))}
       </div>
     </section>
 
@@ -253,18 +255,19 @@ const secondaryUpcomingOccurrences = upcomingOccurrences.filter(
     </section>
 
     <div id="tickets" class="mt-9 space-y-3 sm:hidden">
-      {event.data.tickets.map((ticketUrl, i) => (
-        <a
-          href={ticketUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="arrow-link flex w-fit"
-        >
-          Tickets
-          {event.data.tickets.length > 1 &&
-            `für ${ticketLinkFormatter.format(occurrences[i].startDate)}`}
-        </a>
-      ))}
+      {!noDetailsTicketsEvents.includes(event.id) &&
+        event.data.tickets.map((ticketUrl, i) => (
+          <a
+            href={ticketUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="arrow-link flex w-fit"
+          >
+            Tickets
+            {event.data.tickets.length > 1 &&
+              ` für ${ticketLinkFormatter.format(occurrences[i].startDate)}`}
+          </a>
+        ))}
     </div>
   </article>
 </Layout>
