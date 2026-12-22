@@ -31,8 +31,10 @@ const canonical = new URL(Astro.url.pathname, origin).href;
   nofollow={noindex}
   extend={{
     link: [
-      { rel: "icon", href: url("/favicon.svg"), type: "image/svg+xml" },
-      { rel: "icon", href: url("/favicon.ico") },
+      { rel: "icon", href: url("/icon.svg"), type: "image/svg+xml" },
+      { rel: "icon", href: url("/favicon.ico"), sizes: "32x32" },
+      { rel: "apple-touch-icon", href: url("/apple-touch-icon.png") },
+      { rel: "manifest", href: url("/site.webmanifest") },
     ],
   }}
 />
