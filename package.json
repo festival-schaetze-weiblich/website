@@ -5,7 +5,7 @@
   "license": "MIT",
   "scripts": {
     "astro": "astro",
-    "dev": "astro dev",
+    "dev": "astro dev --host 0.0.0.0",
     "build": "astro build",
     "preview": "astro preview",
     "lint": "eslint .",
