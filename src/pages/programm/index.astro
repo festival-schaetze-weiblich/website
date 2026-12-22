@@ -1,27 +1,29 @@
 ---
-import { TZDate } from "@date-fns/tz";
 import { getCollection } from "astro:content";
 
 import EventCard from "@/components/EventCard.astro";
 import TriangulatedImage from "@/components/TriangulatedImage.astro";
 import heroImage from "@/content/pages/das-festival/mitwirkende/fernanda-von-sachsen-1.jpg";
 import Layout from "@/layouts/Layout.astro";
-import { EVENT_TIMEZONE } from "@/lib/constants";
+import {
+  parseWallClock,
+  wallClockDateKey,
+  wallClockNow,
+} from "@/lib/wall-clock";
 
 const events = await getCollection("events");
-const now = Date.now();
+const todayKey = wallClockDateKey(wallClockNow());
 
-const sortedEvents = events.sort((a, b) => {
-  const getNextOccurrence = (event: typeof a) =>
-    event.data.occurrences
-      .map((occurrence) =>
-        TZDate.tz(EVENT_TIMEZONE, occurrence.start).getTime(),
-      )
-      .filter((timestamp) => timestamp >= now)
-      .sort((a, b) => a - b)[0] ?? Infinity;
+const nextOccurrence = (event: (typeof events)[number]) =>
+  event.data.occurrences
+    .filter(({ start }) => start.slice(0, 10) >= todayKey)
+    .map(({ start }) => parseWallClock(start).getTime())
+    .reduce((min, time) => Math.min(min, time), Infinity);
 
-  return getNextOccurrence(a) - getNextOccurrence(b);
-});
+const sortedEvents = events
+  .map((event) => ({ event, next: nextOccurrence(event) }))
+  .sort((a, b) => (a.next === b.next ? 0 : a.next - b.next))
+  .map(({ event }) => event);
 ---
 
 <Layout title="Programm">

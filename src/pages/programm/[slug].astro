@@ -1,5 +1,4 @@
 ---
-import { TZDate } from "@date-fns/tz";
 import type { GetStaticPaths } from "astro";
 import { Picture } from "astro:assets";
 import { getCollection, render } from "astro:content";
@@ -9,10 +8,13 @@ import LQIPImageWrapper from "@/components/LQIPImageWrapper.astro";
 import TriangulatedImage from "@/components/TriangulatedImage.astro";
 import heroImageFallback from "@/content/pages/das-festival/mitwirkende/fernanda-von-sachsen-1.jpg";
 import Layout from "@/layouts/Layout.astro";
-import { EVENT_TIMEZONE } from "@/lib/constants";
 import { getFNV1aHash } from "@/lib/fnv1a";
 import { url } from "@/lib/url";
-import { isDateToday } from "@/lib/utils";
+import {
+  parseWallClock,
+  wallClockDateKey,
+  wallClockNow,
+} from "@/lib/wall-clock";
 
 export const getStaticPaths = (async () => {
   const events = await getCollection("events");
@@ -38,26 +40,26 @@ const noDetailsImageEvents = ["1203-1000"];
 const dateFormatter = new Intl.DateTimeFormat("de-DE", {
   day: "2-digit",
   month: "2-digit",
-  timeZone: EVENT_TIMEZONE,
+  timeZone: "UTC",
 });
 
 const weekdayFormatter = new Intl.DateTimeFormat("de-DE", {
   weekday: "short",
-  timeZone: EVENT_TIMEZONE,
+  timeZone: "UTC",
 });
 
 const timeFormatter = new Intl.DateTimeFormat("de-DE", {
   hour: "2-digit",
   minute: "2-digit",
   hourCycle: "h23",
-  timeZone: EVENT_TIMEZONE,
+  timeZone: "UTC",
 });
 
 const fullDateFormatter = new Intl.DateTimeFormat("de-DE", {
   day: "numeric",
   month: "short",
   year: "numeric",
-  timeZone: EVENT_TIMEZONE,
+  timeZone: "UTC",
 });
 
 const ticketLinkFormatter = new Intl.DateTimeFormat("de-DE", {
@@ -66,15 +68,16 @@ const ticketLinkFormatter = new Intl.DateTimeFormat("de-DE", {
   hour: "2-digit",
   minute: "2-digit",
   hourCycle: "h23",
-  timeZone: EVENT_TIMEZONE,
+  timeZone: "UTC",
 });
 
-const now = new Date();
+const now = wallClockNow();
+const todayKey = wallClockDateKey(now);
 
 const occurrences = event.data.occurrences
   .map(({ start, end }) => {
-    const startDate = TZDate.tz(EVENT_TIMEZONE, start);
-    const endDate = end ? TZDate.tz(EVENT_TIMEZONE, end) : null;
+    const startDate = parseWallClock(start);
+    const endDate = end ? parseWallClock(end) : null;
 
     return {
       start,
@@ -85,7 +88,7 @@ const occurrences = event.data.occurrences
       weekday: weekdayFormatter.format(startDate).replace(".", ""),
       startTime: timeFormatter.format(startDate),
       endTime: endDate ? timeFormatter.format(endDate) : null,
-      isToday: isDateToday(start),
+      isToday: start.slice(0, 10) === todayKey, // assuming start is wall clock
     };
   })
   .sort((a, b) => a.startDate.getTime() - b.startDate.getTime());
@@ -247,7 +250,7 @@ const secondaryUpcomingOccurrences = upcomingOccurrences.filter(
           >
             Tickets
             {event.data.tickets.length > 1 &&
-              `für ${ticketLinkFormatter.format(TZDate.tz(EVENT_TIMEZONE, occurrences[i].start))}`}
+              `für ${ticketLinkFormatter.format(occurrences[i].startDate)}`}
           </a>
         ))}
       </div>
@@ -268,7 +271,7 @@ const secondaryUpcomingOccurrences = upcomingOccurrences.filter(
         >
           Tickets
           {event.data.tickets.length > 1 &&
-            `für ${ticketLinkFormatter.format(TZDate.tz(EVENT_TIMEZONE, occurrences[i].start))}`}
+            `für ${ticketLinkFormatter.format(occurrences[i].startDate)}`}
         </a>
       ))}
     </div>

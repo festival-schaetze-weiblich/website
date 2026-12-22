@@ -1,11 +1,14 @@
 ---
-import { TZDate } from "@date-fns/tz";
 import { Picture } from "astro:assets";
 import type { CollectionEntry } from "astro:content";
 import slugify from "slugify";
 
-import { EVENT_TIMEZONE } from "@/lib/constants";
 import { url } from "@/lib/url";
+import {
+  parseWallClock,
+  wallClockDateKey,
+  wallClockNow,
+} from "@/lib/wall-clock";
 
 import LQIPImageWrapper from "./LQIPImageWrapper.astro";
 
@@ -27,40 +30,28 @@ const dateFormatter = new Intl.DateTimeFormat("de-DE", {
   day: "2-digit",
   month: "2-digit",
   year: "2-digit",
-  timeZone: EVENT_TIMEZONE,
+  timeZone: "UTC",
 });
 
 const weekdayFormatter = new Intl.DateTimeFormat("de-DE", {
   weekday: "short",
-  timeZone: EVENT_TIMEZONE,
+  timeZone: "UTC",
 });
 
 const timeFormatter = new Intl.DateTimeFormat("de-DE", {
   hour: "2-digit",
   minute: "2-digit",
   hourCycle: "h23",
-  timeZone: EVENT_TIMEZONE,
+  timeZone: "UTC",
 });
 
-// Get a consistent YYYY-MM-DD date for comparisons.
-const getDateKey = (date: Date) => {
-  const parts = new Intl.DateTimeFormat("en", {
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-    timeZone: EVENT_TIMEZONE,
-  }).formatToParts(date);
-  const get = (type: string) => parts.find((part) => part.type === type)!.value;
-  return `${get("year")}-${get("month")}-${get("day")}`;
-};
-
-const today = getDateKey(new Date());
+const today = wallClockDateKey(wallClockNow());
 
 const occurrences = event.data.occurrences
   .map(({ start, end }) => {
-    const startDate = TZDate.tz(EVENT_TIMEZONE, start);
-    const endDate = end ? TZDate.tz(EVENT_TIMEZONE, end) : null;
-    const dateKey = getDateKey(startDate);
+    const startDate = parseWallClock(start);
+    const endDate = end ? parseWallClock(end) : null;
+    const dateKey = start.slice(0, 10);
 
     return {
       start,
@@ -127,10 +118,10 @@ const groupedOccurrences = Object.values(
         const previous = groups[groups.length - 1];
 
         if (previous && previous.scheduleKey === scheduleKey) {
-          const previousDate = new Date(
+          const previousDate = parseWallClock(
             `${previous.dates[previous.dates.length - 1].dateKey}T12:00:00Z`,
           );
-          const currentDate = new Date(`${day.dateKey}T12:00:00Z`);
+          const currentDate = parseWallClock(`${day.dateKey}T12:00:00Z`);
 
           const diff =
             (currentDate.getTime() - previousDate.getTime()) /
@@ -198,7 +189,7 @@ const groupedOccurrences = Object.values(
             <time datetime={group.dates[0].start} class="font-display text-3xl">
               {group.dates.length > 1
                 ? `${group.dates[0].date} – ${dateFormatter.format(
-                    new Date(
+                    parseWallClock(
                       `${group.dates[group.dates.length - 1].dateKey}T12:00:00Z`,
                     ),
                   )}`
