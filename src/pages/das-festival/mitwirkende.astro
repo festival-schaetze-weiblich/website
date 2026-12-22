@@ -21,7 +21,7 @@ const collection = (await getCollection("pages"))
   .sort((a, b) => getLastName(a.id).localeCompare(getLastName(b.id), "de"));
 ---
 
-<Layout>
+<Layout title="Mitwirkende">
   <TriangulatedImage
     image={heroImage}
     alt="Florence Price"

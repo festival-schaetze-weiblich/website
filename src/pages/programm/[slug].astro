@@ -113,7 +113,7 @@ const secondaryUpcomingOccurrences = upcomingOccurrences.filter(
 );
 ---
 
-<Layout>
+<Layout title={event.data.title}>
   <TriangulatedImage
     image={event.data.image?.path || heroImageFallback}
     alt={event.data.image?.alt || "Fernanda von Sachsen © Christina Koerte"}
