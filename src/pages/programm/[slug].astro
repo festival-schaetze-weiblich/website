@@ -9,6 +9,7 @@ import TriangulatedImage from "@/components/TriangulatedImage.astro";
 import heroImageFallback from "@/content/pages/das-festival/mitwirkende/fernanda-von-sachsen-1.jpg";
 import Layout from "@/layouts/Layout.astro";
 import { getFNV1aHash } from "@/lib/fnv1a";
+import { url } from "@/lib/url";
 import { isDateToday } from "@/lib/utils";
 
 export const getStaticPaths = (async () => {
@@ -127,7 +128,7 @@ const secondaryUpcomingOccurrences = upcomingOccurrences.filter(
 
   <article class="section-container">
     <a
-      href={`${import.meta.env.BASE_URL}/programm/#${slug}`}
+      href={url(`/programm/#${slug}`)}
       aria-label={`Zurück zur Programmübersicht, zum Event ${event.data.title}`}
       class="mb-5 block w-fit text-lg font-semibold"
     >
@@ -202,14 +203,16 @@ const secondaryUpcomingOccurrences = upcomingOccurrences.filter(
                 ))}
               </div>
             </details>
-
-            <a
-              href="#tickets"
-              class="bg-action text-on-action mb-5 ml-auto flex w-fit px-3 py-1 font-medium sm:hidden"
-            >
-              Zu den Tickets ↓
-            </a>
           </>
+        )}
+
+        {event.data.tickets.length > 0 && (
+          <a
+            href="#tickets"
+            class="bg-action text-on-action ml-auto flex w-fit px-3 py-1 font-medium sm:hidden"
+          >
+            Zu den Tickets ↓
+          </a>
         )}
       </div>
 
@@ -246,7 +249,7 @@ const secondaryUpcomingOccurrences = upcomingOccurrences.filter(
       </div>
     </section>
 
-    <section class="prose-content">
+    <section class="prose-content [&_img]:max-w-150">
       <h1 class="mt-6">{event.data.title}</h1>
       <Content />
     </section>

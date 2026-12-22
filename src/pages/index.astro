@@ -4,6 +4,7 @@ import { getEntry, render } from "astro:content";
 import TriangulatedImage from "@/components/TriangulatedImage.astro";
 import heroImage from "@/content/pages/das-festival/komponistinnen/florence-price-1.png";
 import Layout from "@/layouts/Layout.astro";
+import { url } from "@/lib/url";
 
 const entry = await getEntry("pages", "index");
 if (!entry) throw new Error("`index` entry not found");
@@ -11,17 +12,17 @@ const { Content } = await render(entry);
 
 const links = [
   {
-    href: `${import.meta.env.BASE_URL}/das-festival`,
+    href: url("/das-festival"),
     label: "Die Idee",
     class: "bg-brand-yellow text-brand-purple",
   },
   {
-    href: `${import.meta.env.BASE_URL}/programm`,
+    href: url("/programm"),
     label: "Programm",
     class: "bg-brand-purple text-brand-yellow",
   },
   {
-    href: `${import.meta.env.BASE_URL}/das-festival/komponistinnen`,
+    href: url("/das-festival/komponistinnen"),
     label: "Komponistinnen",
     class: "bg-brand-pink text-brand-purple",
   },

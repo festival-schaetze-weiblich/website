@@ -1,34 +1,36 @@
 ---
+import { url } from "@/lib/url";
+
 type NavLink = { href: string; label: string; children?: NavLink[] };
 
 const links: NavLink[] = [
   {
-    href: `${import.meta.env.BASE_URL}/das-festival`,
+    href: url("/das-festival"),
     label: "Das Festival",
     children: [
       {
-        href: `${import.meta.env.BASE_URL}/das-festival/mitwirkende`,
+        href: url("/das-festival/mitwirkende"),
         label: "Mitwirkende",
       },
       {
-        href: `${import.meta.env.BASE_URL}/das-festival/mitmachen`,
+        href: url("/das-festival/mitmachen"),
         label: "Mitmachen",
       },
       {
-        href: `${import.meta.env.BASE_URL}/das-festival/komponistinnen`,
+        href: url("/das-festival/komponistinnen"),
         label: "Komponistinnen",
       },
       {
-        href: `${import.meta.env.BASE_URL}/das-festival/unterstuetzen`,
+        href: url("/das-festival/unterstuetzen"),
         label: "Unterstützen",
       },
     ],
   },
-  { href: `${import.meta.env.BASE_URL}/programm`, label: "Programm" },
-  { href: `${import.meta.env.BASE_URL}/konferenz`, label: "Konferenz" },
-  { href: `${import.meta.env.BASE_URL}/partner`, label: "Partner:innen" },
-  { href: `${import.meta.env.BASE_URL}/team`, label: "Team" },
-  { href: `${import.meta.env.BASE_URL}/kontakt`, label: "Kontakt" },
+  { href: url("/programm"), label: "Programm" },
+  { href: url("/konferenz"), label: "Konferenz" },
+  { href: url("/partner"), label: "Partner:innen" },
+  { href: url("/team"), label: "Team" },
+  { href: url("/kontakt"), label: "Kontakt" },
 ];
 
 const pathname = Astro.url.pathname.replace(/\/$/, "") || "/";
@@ -39,7 +41,7 @@ const isActive = (href: string) =>
 <header class="text-brand-purple sticky top-0 z-40 bg-white" data-site-header>
   <div class="header-container flex items-center justify-between">
     <a
-      href={import.meta.env.BASE_URL}
+      href={url("/")}
       class:list={[
         "text-lg sm:text-xl lg:text-2xl",
         "font-display leading-tight text-balance",

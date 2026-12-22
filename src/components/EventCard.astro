@@ -3,6 +3,8 @@ import { Picture } from "astro:assets";
 import type { CollectionEntry } from "astro:content";
 import slugify from "slugify";
 
+import { url } from "@/lib/url";
+
 import LQIPImageWrapper from "./LQIPImageWrapper.astro";
 
 interface Props {
@@ -215,10 +217,7 @@ const groupedOccurrences = Object.values(
 
       <!-- Details page link on mobile -->
       <div class="lg:hidden">
-        <a
-          href={`${import.meta.env.BASE_URL}/programm/${slug}`}
-          class="arrow-link inline-flex"
-        >
+        <a href={url(`/programm/${slug}`)} class="arrow-link inline-flex">
           {ticketsLabel}
         </a>
       </div>
@@ -231,7 +230,7 @@ const groupedOccurrences = Object.values(
 
           <!-- Details page link on desktop -->
           <a
-            href={`${import.meta.env.BASE_URL}/programm/${slug}`}
+            href={url(`/programm/${slug}`)}
             class="arrow-link hidden lg:inline-flex"
           >
             {ticketsLabel}
