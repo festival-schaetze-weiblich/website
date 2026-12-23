@@ -1,4 +1,6 @@
 ---
+import { Icon } from "astro-icon/components";
+
 import { url } from "@/lib/url";
 
 type NavLink = { href: string; label: string; children?: NavLink[] };
@@ -53,9 +55,14 @@ const isActive = (href: string) =>
 
     <!-- Desktop navigation -->
     <nav aria-label="Hauptnavigation" class="hidden self-stretch lg:flex">
-      <ul class="flex items-stretch gap-x-10">
+      <ul class="flex items-stretch gap-x-8 xl:gap-x-10">
         {links.map(({ href, label, children }) => (
-          <li class:list={["flex items-center", children && "has-submenu"]}>
+          <li
+            class:list={[
+              "flex items-center text-nowrap",
+              children && "has-submenu",
+            ]}
+          >
             <a
               href={href}
               class="nav-link inline-block py-2 text-lg hover:opacity-75"
@@ -139,16 +146,14 @@ const isActive = (href: string) =>
                       aria-controls={`mobile-sub-${i}`}
                       data-submenu-toggle
                     >
-                      <svg
-                        class="chevron size-11"
-                        viewBox="0 0 20 20"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="1"
-                        aria-hidden="true"
-                      >
-                        <path d="M5 8l5 5 5-5" />
-                      </svg>
+                      <Icon
+                        name="chevron"
+                        class:list={[
+                          "size-11 rotate-90 in-aria-expanded:rotate-270",
+                          "transition-transform duration-300 ease-in-out",
+                        ]}
+                        aria-hidden
+                      />
                     </button>
                   )}
                 </div>
@@ -377,14 +382,6 @@ const isActive = (href: string) =>
       visibility: inherit;
       transition-delay: 0s;
     }
-  }
-
-  .chevron {
-    transition: transform 0.3s ease;
-  }
-
-  [aria-expanded="true"] > .chevron {
-    transform: rotate(180deg);
   }
 </style>
 

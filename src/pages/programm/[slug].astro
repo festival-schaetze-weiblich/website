@@ -1,5 +1,6 @@
 ---
 import type { GetStaticPaths } from "astro";
+import { Icon } from "astro-icon/components";
 import { getCollection, render } from "astro:content";
 import slugify from "slugify";
 
@@ -137,9 +138,18 @@ const secondaryUpcomingOccurrences = upcomingOccurrences.filter(
     <a
       href={url(`/programm/#${slug}`)}
       aria-label={`Zurück zur Programmübersicht, zum Event ${event.data.title}`}
-      class="mb-5 block w-fit text-lg font-semibold"
+      class="group mb-5 inline-flex w-fit items-center text-lg font-semibold"
     >
-      ← Zurück
+      <Icon
+        name="chevron"
+        stroke-width={2}
+        class:list={[
+          "size-5 rotate-180 group-hover:-translate-x-1",
+          "transition-transform duration-150 ease-in-out",
+        ]}
+        aria-hidden
+      />
+      Zurück
     </a>
 
     <section class="grid grid-cols-2 items-start gap-6 lg:grid-cols-[auto_minmax(0,1fr)_auto] lg:gap-12 lg:pl-20">
@@ -184,19 +194,15 @@ const secondaryUpcomingOccurrences = upcomingOccurrences.filter(
               <summary class="mb-1 flex w-fit cursor-pointer list-none items-center gap-2 text-xl [&::-webkit-details-marker]:hidden">
                 <span>Vergangene Termine</span>
 
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  viewBox="0 0 20 20"
-                  fill="currentColor"
-                  class="size-6 transition-transform duration-200 group-open:rotate-180"
-                  aria-hidden="true"
-                >
-                  <path
-                    fill-rule="evenodd"
-                    d="M5.22 7.47a.75.75 0 0 1 1.06 0L10 11.19l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 8.53a.75.75 0 0 1 0-1.06Z"
-                    clip-rule="evenodd"
-                  />
-                </svg>
+                <Icon
+                  name="chevron"
+                  stroke-width={1.5}
+                  class:list={[
+                    "size-6 rotate-90 group-open:rotate-270",
+                    "transition-transform duration-200 ease-in-out",
+                  ]}
+                  aria-hidden
+                />
               </summary>
 
               <div>
