@@ -26,6 +26,7 @@ const {
 <LQIPImageWrapper image={image} class:list={["relative", className]}>
   {image && (
     <>
+      <slot />
       <Picture
         src={image}
         alt={alt}
@@ -36,7 +37,12 @@ const {
         class="h-full w-full object-cover"
       />
       {credit.length > 0 && (
-        <div class="absolute inset-x-0 bottom-0 bg-black/40 px-2 py-1.5 leading-tight text-white backdrop-blur-md">
+        <div
+          class:list={[
+            "absolute inset-x-0 bottom-0 truncate px-2 py-1.5 hover:whitespace-normal",
+            "bg-black/40 leading-tight text-white backdrop-blur-md",
+          ]}
+        >
           {credit}
         </div>
       )}
