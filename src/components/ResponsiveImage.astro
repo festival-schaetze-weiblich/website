@@ -39,8 +39,9 @@ const {
       {credit.length > 0 && (
         <div
           class:list={[
-            "absolute inset-x-0 bottom-0 truncate px-2 py-1.5 hover:whitespace-normal",
+            "absolute inset-x-0 bottom-0 px-2 py-1.5",
             "bg-black/40 leading-tight text-white backdrop-blur-md",
+            "[@media(hover:hover)]:truncate [@media(hover:hover)]:hover:whitespace-normal",
           ]}
         >
           {credit}
