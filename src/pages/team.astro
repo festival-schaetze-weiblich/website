@@ -2,8 +2,7 @@
 import { getCollection, render } from "astro:content";
 
 import ArticleImage from "@/components/ArticleImage.astro";
-import TriangulatedImage from "@/components/TriangulatedImage.astro";
-import heroImage from "@/content/pages/team/team.jpg";
+import BannerImage from "@/components/BannerImage.astro";
 import Layout from "@/layouts/Layout.astro";
 
 const order = [
@@ -24,17 +23,7 @@ const collection = (await getCollection("pages"))
 ---
 
 <Layout title="Unser Team">
-  <TriangulatedImage
-    image={heroImage}
-    alt="Unser Team © Albrecht Hesse"
-    title="Unser Team © Albrecht Hesse"
-    pos="0% 26%"
-    posSm="0% 15%"
-    size={150}
-    sizeSm={180}
-    density={0.3}
-    seed={367}
-  />
+  <BannerImage preset="team" />
 
   <section class="section-container space-y-10">
     <h1 class="section-title">Team</h1>

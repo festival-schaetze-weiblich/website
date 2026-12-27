@@ -1,25 +1,28 @@
 ---
 import { Picture } from "astro:assets";
-import type { HTMLAttributes } from "astro/types";
+import type { ComponentProps } from "astro/types";
 
 import LQIPImageWrapper from "./LQIPImageWrapper.astro";
 
-interface Props {
-  image?: ImageMetadata;
+interface Props extends Pick<
+  ComponentProps<typeof Picture>,
+  "class" | "sizes" | "widths" | "fetchpriority"
+> {
+  image: ImageMetadata;
   alt?: string;
   credit?: string;
-  class?: HTMLAttributes<"div">["class"];
-  sizes: string;
-  widths?: number[];
+  showCredit?: boolean;
 }
 
 const {
   image,
   alt = "",
   credit = alt,
+  showCredit = true,
   class: className,
   sizes,
   widths = [320, 480, 640, 800, 1024, 1200],
+  fetchpriority,
 } = Astro.props;
 ---
 
@@ -27,6 +30,7 @@ const {
   {image && (
     <>
       <slot />
+
       <Picture
         src={image}
         alt={alt}
@@ -35,8 +39,10 @@ const {
         widths={widths}
         sizes={sizes}
         class="h-full w-full object-cover"
+        fetchpriority={fetchpriority}
       />
-      {credit.length > 0 && (
+
+      {showCredit && credit.length > 0 && (
         <div
           class:list={[
             "absolute inset-x-0 bottom-0 px-2 py-1.5",

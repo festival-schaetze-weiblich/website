@@ -1,9 +1,8 @@
 ---
 import { getCollection } from "astro:content";
 
+import BannerImage from "@/components/BannerImage.astro";
 import EventCard from "@/components/EventCard.astro";
-import TriangulatedImage from "@/components/TriangulatedImage.astro";
-import heroImage from "@/content/pages/das-festival/mitwirkende/fernanda-von-sachsen-1.jpg";
 import Layout from "@/layouts/Layout.astro";
 import {
   parseWallClock,
@@ -27,17 +26,7 @@ const sortedEvents = events
 ---
 
 <Layout title="Programm">
-  <TriangulatedImage
-    image={heroImage}
-    alt="Fernanda von Sachsen © Christina Koerte"
-    title="Fernanda von Sachsen © Christina Koerte"
-    pos="0% 50%"
-    posSm="0% 15%"
-    size={150}
-    sizeSm={180}
-    density={0.6}
-    seed={209}
-  />
+  <BannerImage preset="programm" />
 
   <section class="section-container [&>article+article]:mt-10">
     <h1 class="section-title">Programm</h1>

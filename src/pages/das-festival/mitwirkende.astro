@@ -2,8 +2,7 @@
 import { getCollection, render } from "astro:content";
 
 import ArticleImage from "@/components/ArticleImage.astro";
-import TriangulatedImage from "@/components/TriangulatedImage.astro";
-import heroImage from "@/content/pages/das-festival/komponistinnen/florence-price-1.png";
+import BannerImage from "@/components/BannerImage.astro";
 import Layout from "@/layouts/Layout.astro";
 
 const ignoredWords = ["le", "von", "van", "de", "der", "den"];
@@ -22,17 +21,7 @@ const collection = (await getCollection("pages"))
 ---
 
 <Layout title="Mitwirkende">
-  <TriangulatedImage
-    image={heroImage}
-    alt="Florence Price © gemeinfrei"
-    title="Florence Price © gemeinfrei"
-    pos="0% 50%"
-    posSm="0% 15%"
-    size={150}
-    sizeSm={180}
-    density={0.6}
-    seed={6}
-  />
+  <BannerImage />
 
   <section class="section-container space-y-10">
     <h1 class="section-title">Mitwirkende</h1>

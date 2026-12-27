@@ -2,8 +2,7 @@
 import { getCollection, render } from "astro:content";
 
 import ArticleImage from "@/components/ArticleImage.astro";
-import TriangulatedImage from "@/components/TriangulatedImage.astro";
-import heroImage from "@/content/pages/das-festival/komponistinnen/luise-adolpha-le-beau.jpg";
+import BannerImage from "@/components/BannerImage.astro";
 import Layout from "@/layouts/Layout.astro";
 
 const collection = (await getCollection("pages"))
@@ -12,17 +11,7 @@ const collection = (await getCollection("pages"))
 ---
 
 <Layout title="Komponistinnen">
-  <TriangulatedImage
-    image={heroImage}
-    alt="Luise Adolpha Le Beau © gemeinfrei"
-    title="Luise Adolpha Le Beau © gemeinfrei"
-    pos="0% 45%"
-    posSm="0% 15%"
-    size={150}
-    sizeSm={180}
-    density={0.6}
-    seed={9}
-  />
+  <BannerImage preset="komponistinnen" />
 
   <section class="section-container space-y-10">
     <h1 class="section-title">Komponistinnen</h1>

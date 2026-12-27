@@ -1,8 +1,7 @@
 ---
 import { getEntry, render } from "astro:content";
 
-import TriangulatedImage from "@/components/TriangulatedImage.astro";
-import heroImage from "@/content/pages/das-festival/komponistinnen/florence-price-1.png";
+import BannerImage from "@/components/BannerImage.astro";
 import Layout from "@/layouts/Layout.astro";
 import { url } from "@/lib/url";
 
@@ -30,17 +29,7 @@ const links = [
 ---
 
 <Layout>
-  <TriangulatedImage
-    image={heroImage}
-    alt="Florence Price © gemeinfrei"
-    title="Florence Price © gemeinfrei"
-    pos="0% 50%"
-    posSm="0% 15%"
-    size={150}
-    sizeSm={180}
-    density={0.6}
-    seed={6}
-  />
+  <BannerImage />
 
   <section class="section-container">
     <h1

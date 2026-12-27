@@ -4,11 +4,9 @@ import { Icon } from "astro-icon/components";
 import { getCollection, render } from "astro:content";
 import slugify from "slugify";
 
+import BannerImage from "@/components/BannerImage.astro";
 import ResponsiveImage from "@/components/ResponsiveImage.astro";
-import TriangulatedImage from "@/components/TriangulatedImage.astro";
-import heroImageFallback from "@/content/pages/das-festival/mitwirkende/fernanda-von-sachsen-1.jpg";
 import Layout from "@/layouts/Layout.astro";
-import { getFNV1aHash } from "@/lib/fnv1a";
 import { url } from "@/lib/url";
 import {
   parseWallClock,
@@ -122,17 +120,7 @@ const secondaryUpcomingOccurrences = upcomingOccurrences.filter(
 ---
 
 <Layout title={event.data.title}>
-  <TriangulatedImage
-    image={event.data.image?.path || heroImageFallback}
-    alt={event.data.image?.alt || "Fernanda von Sachsen © Christina Koerte"}
-    title={event.data.image?.alt || "Fernanda von Sachsen © Christina Koerte"}
-    pos="0% 30%"
-    posSm="0% 15%"
-    size={150}
-    sizeSm={180}
-    density={0.6}
-    seed={getFNV1aHash(event.data.title)}
-  />
+  <BannerImage preset="programm" />
 
   <article class="section-container">
     <a
