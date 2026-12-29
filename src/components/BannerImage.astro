@@ -51,11 +51,11 @@ const { image, pattern: Pattern, alt } = presets[preset];
 
 <ResponsiveImage
   image={image}
-  class="bg-brand-pink h-100 [&_img]:mx-auto [&_img]:w-auto"
-  sizes="800px"
+  class="bg-brand-pink h-100 max-[799px]:h-auto [&_img]:mx-auto [&_img]:w-auto [&_img]:object-contain"
+  sizes="(max-width: 799px) 100vw; 800px"
   alt={alt}
   showCredit={false}
   fetchpriority="high"
 >
-  <Pattern class="pointer-events-none absolute left-1/2 h-full w-auto -translate-x-1/2 in-data-[loaded=false]:invisible" />
+  <Pattern class="pointer-events-none absolute left-1/2 h-full w-auto max-w-full -translate-x-1/2 in-data-[loaded=false]:invisible" />
 </ResponsiveImage>
