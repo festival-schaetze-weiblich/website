@@ -143,6 +143,8 @@
   }
 }
 
+@custom-variant low-res (@media (max-resolution: 1dppx));
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
