@@ -4,6 +4,7 @@ import { getCollection, render } from "astro:content";
 import ArticleImage from "@/components/ArticleImage.astro";
 import BannerImage from "@/components/BannerImage.astro";
 import Layout from "@/layouts/Layout.astro";
+import { url } from "@/lib/url";
 
 const collection = (await getCollection("pages"))
   .filter((page) => page.id.startsWith("das-festival/komponistinnen/"))
@@ -15,6 +16,13 @@ const collection = (await getCollection("pages"))
 
   <section class="section-container space-y-10">
     <h1 class="section-title">Komponistinnen</h1>
+
+    <h2 class="font-display -mt-4 text-xl whitespace-pre-line">
+      von{" "}
+      <a href={url("/team/#susanne-wosnitzka")} class="hover:opacity-75">
+        Susanne Wosnitzka
+      </a>
+    </h2>
 
     {collection.map(async (entry) => {
       const { Content } = await render(entry);
