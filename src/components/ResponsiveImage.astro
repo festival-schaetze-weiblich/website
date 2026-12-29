@@ -8,7 +8,7 @@ interface Props extends Pick<
   ComponentProps<typeof Picture>,
   "class" | "sizes" | "widths" | "fetchpriority"
 > {
-  image: ImageMetadata;
+  image?: ImageMetadata;
   alt?: string;
   credit?: string;
   showCredit?: boolean;
