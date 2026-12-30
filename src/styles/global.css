@@ -122,7 +122,7 @@
   .prose-content {
     @apply space-y-4;
     /* Texts */
-    @apply [&>h1,&>h2]:font-display [&>h1,&>h2,&>h3]:whitespace-pre-line;
+    @apply [&>h1,&>h2]:font-display [&>h1,&>h2,&>h3]:hyphens-auto [&>h1,&>h2,&>h3]:whitespace-pre-line;
     @apply [&>h1]:mt-8 [&>h1]:mb-6 [&>h1]:text-3xl; /* [&>h1:first-of-type]:mt-4 */
     @apply [&>h2]:mt-8 [&>h2]:mb-4 [&>h2]:text-2xl;
     @apply [&>h3]:mt-6 [&>h3]:mb-3 [&>h3]:text-xl [&>h3]:font-medium;
@@ -178,6 +178,6 @@
 }
 
 @utility section-title {
-  @apply font-display text-4xl whitespace-pre-line;
+  @apply font-display text-4xl hyphens-auto whitespace-pre-line;
   @apply mt-4 mb-6;
 }
