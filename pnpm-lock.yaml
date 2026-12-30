@@ -29,6 +29,9 @@ importers:
       astro-seo:
         specifier: ^1.2.0
         version: 1.2.0
+      hast-util-to-text:
+        specifier: ^4.0.5
+        version: 4.0.5
       sass:
         specifier: ^1.109.0
         version: 1.109.0

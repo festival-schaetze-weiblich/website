@@ -30,14 +30,9 @@ const collection = (await getCollection("pages"))
 
     {collection.map(async (entry) => {
       const { Content } = await render(entry);
-      const slug = entry.id
-        .split("/")
-        .pop()
-        ?.replace(/\.mdx?$/, "");
 
       return (
         <article
-          id={slug}
           class:list={[
             "prose-content with-floated-images border-b pb-4",
             "[&_h2+p:has(em)]:-mt-4",

@@ -19,6 +19,7 @@
     "astro": "^7.5.2",
     "astro-icon": "^1.2.0",
     "astro-seo": "^1.2.0",
+    "hast-util-to-text": "^4.0.5",
     "sass": "^1.109.0",
     "sharp": "^0.35.6",
     "slugify": "^1.6.9",

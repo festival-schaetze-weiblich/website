@@ -3,11 +3,12 @@ import mdx from "@astrojs/mdx";
 import tailwindcss from "@tailwindcss/vite";
 import icon from "astro-icon";
 import { defineConfig, fontProviders } from "astro/config";
-import { unified } from "@astrojs/markdown-remark";
+import { rehypeHeadingIds, unified } from "@astrojs/markdown-remark";
 import { remarkImagePlaceholder } from "./src/plugins/remark-image-placeholder";
 import { rehypePrefixBase } from "./src/plugins/rehype-prefix-base";
 
 import sitemap from "@astrojs/sitemap";
+import { rehypeHeadingSlugs } from "./src/plugins/rehype-heading-slugs";
 
 const base = "/";
 
@@ -31,7 +32,11 @@ export default defineConfig({
   markdown: {
     processor: unified({
       remarkPlugins: [remarkImagePlaceholder],
-      rehypePlugins: [[rehypePrefixBase, { base }]],
+      rehypePlugins: [
+        rehypeHeadingIds,
+        rehypeHeadingSlugs,
+        [rehypePrefixBase, { base }],
+      ],
     }),
   },
 
