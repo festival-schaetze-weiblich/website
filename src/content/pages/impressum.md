@@ -8,7 +8,7 @@ Occamstraße 11<br />
 Deutschland
 
 - **E-Mail:** [info@musica-femina-muenchen.de](mailto:info@musica-femina-muenchen.de)
-- **Telefon:** +49 (0)160 97 05 33 23
+- **Telefon:** [+49 (0)160 97 05 33 23](tel:+4916097053323)
 
 ### Vertreten durch
 
