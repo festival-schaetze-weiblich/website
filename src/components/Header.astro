@@ -56,7 +56,7 @@ const isActive = (href: string) =>
     <!-- Desktop navigation -->
     <nav
       aria-label="Hauptnavigation"
-      class="hidden self-stretch min-[1120px]:flex"
+      class="hidden self-stretch py-2 min-[1120px]:flex"
     >
       <ul class="flex items-stretch gap-x-8 xl:gap-x-10">
         {links.map(({ href, label, children }) => (
@@ -68,7 +68,7 @@ const isActive = (href: string) =>
           >
             <a
               href={href}
-              class="nav-link inline-block py-2 text-lg hover:opacity-75"
+              class="nav-link inline-block text-lg hover:opacity-75"
               aria-current={isActive(href) ? "page" : undefined}
             >
               {label}
@@ -78,12 +78,12 @@ const isActive = (href: string) =>
               <div class="submenu absolute top-full right-0 left-0 grid">
                 <div class="submenu__clip min-h-0 overflow-hidden bg-white">
                   <div class="border-brand-purple-soft border-t">
-                    <ul class="header-container flex gap-x-10 py-6">
+                    <ul class="header-container flex gap-x-10 py-5">
                       {children.map((child, i) => (
                         <li style={`--i: ${i}`}>
                           <a
                             href={child.href}
-                            class="nav-link inline-block py-1 text-lg hover:opacity-75"
+                            class="nav-link inline-block text-lg hover:opacity-75"
                             aria-current={
                               isActive(child.href) ? "page" : undefined
                             }
@@ -143,7 +143,7 @@ const isActive = (href: string) =>
                   {children && (
                     <button
                       type="button"
-                      class="mr-0.5 grid w-14 place-items-center -outline-offset-4"
+                      class="mr-0.5 grid size-14 place-items-center -outline-offset-8"
                       aria-label={`${label}: Untermenü`}
                       aria-expanded="false"
                       aria-controls={`mobile-sub-${i}`}
@@ -169,7 +169,7 @@ const isActive = (href: string) =>
                           <li>
                             <a
                               href={child.href}
-                              class="nav-link block py-3 pr-4 pl-20 text-lg"
+                              class="nav-link block p-4 pl-20 text-lg"
                               aria-current={
                                 isActive(child.href) ? "page" : undefined
                               }
@@ -194,6 +194,11 @@ const isActive = (href: string) =>
 <style lang="scss" is:global>
   .nav-link {
     position: relative;
+    outline-offset: 2px;
+
+    #mobile-menu & {
+      outline-offset: -8px;
+    }
 
     &::before {
       content: "";

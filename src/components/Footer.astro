@@ -22,11 +22,11 @@ const isActive = (href: string) =>
 
 <footer class="section-container py-6 lg:py-10">
   <div class="flex flex-col-reverse items-center justify-between sm:flex-row">
-    <div class="flex gap-x-8 text-lg sm:text-xl lg:gap-x-10">
+    <div class="flex gap-x-6 py-2 text-lg sm:text-xl lg:gap-x-8">
       {links.map(({ href, label }) => (
         <a
           href={href}
-          class="nav-link block py-2 hover:opacity-75"
+          class="nav-link block hover:opacity-75"
           aria-current={isActive(href) ? "page" : undefined}
         >
           {label}
@@ -34,17 +34,13 @@ const isActive = (href: string) =>
       ))}
     </div>
 
-    <div
-      class:list={[
-        "flex gap-x-10",
-        "[&>a]:nav-link [&>a]:block [&>a]:py-2 [&>a]:hover:opacity-75",
-      ]}
-    >
+    <div class="flex gap-x-10">
       <a
         href="https://www.instagram.com/festivalderkomponistinnen"
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Festival der Komponistinnen auf Instagram folgen"
+        class="nav-link -mr-2 block p-2 -outline-offset-4! hover:opacity-75"
       >
         <Icon name="instagram" class="size-9 sm:size-10" aria-hidden />
       </a>

@@ -13,17 +13,18 @@ const links = [
   {
     href: url("/das-festival"),
     label: "Die Idee",
-    class: "bg-brand-yellow text-brand-purple",
+    class: "bg-brand-yellow text-brand-purple [&>a]:-outline-offset-8",
   },
   {
     href: url("/programm"),
     label: "Programm",
-    class: "bg-brand-purple text-brand-yellow",
+    class:
+      "bg-brand-purple text-brand-yellow [&>a]:-outline-offset-8 [&>a]:outline-brand-yellow",
   },
   {
     href: url("/das-festival/komponistinnen"),
     label: "Komponistinnen",
-    class: "bg-brand-pink text-brand-purple",
+    class: "bg-brand-pink text-brand-purple [&>a]:-outline-offset-8",
   },
 ];
 ---
@@ -67,7 +68,10 @@ const links = [
         ]}
       >
         {link.label}
-        <span class="text-[1.4em] transition-transform group-hover:translate-x-2">
+        <span
+          class="text-[1.4em] transition-transform select-none group-hover:translate-x-2 group-focus-visible:translate-x-2"
+          aria-hidden
+        >
           ›
         </span>
       </a>
