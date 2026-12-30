@@ -54,7 +54,10 @@ const isActive = (href: string) =>
     </a>
 
     <!-- Desktop navigation -->
-    <nav aria-label="Hauptnavigation" class="hidden self-stretch lg:flex">
+    <nav
+      aria-label="Hauptnavigation"
+      class="hidden self-stretch min-[1120px]:flex"
+    >
       <ul class="flex items-stretch gap-x-8 xl:gap-x-10">
         {links.map(({ href, label, children }) => (
           <li
@@ -102,7 +105,7 @@ const isActive = (href: string) =>
     <!-- Mobile menu button -->
     <button
       type="button"
-      class="-mr-2 grid size-11 place-items-center outline-offset-0 lg:hidden"
+      class="-mr-2 grid size-11 place-items-center outline-offset-0 min-[1120px]:hidden"
       aria-label="Menü"
       aria-expanded="false"
       aria-controls="mobile-menu"
@@ -121,11 +124,11 @@ const isActive = (href: string) =>
   <div>
     <div
       id="mobile-menu"
-      class="menu absolute top-full right-0 left-0 grid lg:hidden"
+      class="menu absolute top-full right-0 left-0 grid min-[1120px]:hidden"
     >
       <div class="menu__clip min-h-0 overflow-hidden bg-white">
         <nav aria-label="Hauptnavigation">
-          <ul class="menu__list">
+          <ul class="menu__list lg:mr-2">
             {links.map(({ href, label, children }, i) => (
               <li style={`--i: ${i}`} data-mobile-item>
                 <div class="flex items-stretch">
